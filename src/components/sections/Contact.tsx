@@ -38,7 +38,7 @@ export function Contact() {
             <Mail aria-hidden="true" className="size-6" />
           </span>
           <h3 className="relative mt-6 text-sm font-semibold text-muted">{t.contact.emailLabel}</h3>
-          {/* TODO: el correo es un placeholder; se cambia en src/content/site.ts. */}
+          {/* El correo se cambia en src/content/site.ts. */}
           <a
             href={mailto}
             className="relative mt-1 block text-xl font-bold break-all text-ink transition-colors hover:text-accent sm:text-2xl"

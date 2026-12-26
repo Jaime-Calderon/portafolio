@@ -1,14 +1,14 @@
-import { Award, Briefcase, GraduationCap, Trophy, Wrench } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, GraduationCap, Wrench } from 'lucide-react'
 import { sectionIds } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { Section } from '../layout/Section.tsx'
 import { Card } from '../ui/Card.tsx'
 import { Tag } from '../ui/Tag.tsx'
 
-/** Perfil completo: formación, experiencia, habilidades y reconocimientos. */
+/** Perfil completo: formación, experiencia, habilidades y certificaciones. */
 export function Profile() {
   const t = useContent()
-  const { education, experience, skills, awards } = t.profile
+  const { education, experience, skills, certifications } = t.profile
 
   return (
     <Section id={sectionIds.profile} heading={t.profile} tone="alt">
@@ -24,19 +24,22 @@ export function Profile() {
                     <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                     {item.status}
                   </span>
+                  {item.description && (
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
+                  )}
                 </li>
               ))}
             </ul>
           </Card>
 
-          <Card icon={Award} title={awards.title}>
+          <Card icon={Award} title={certifications.title}>
             <ul className="space-y-4">
-              {awards.items.map((award, index) => (
-                <li key={`${award.title}-${index}`} className="flex gap-3">
-                  <Trophy aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+              {certifications.items.map((certification, index) => (
+                <li key={`${certification.title}-${index}`} className="flex gap-3">
+                  <BadgeCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
                   <div>
-                    <h4 className="font-semibold text-ink">{award.title}</h4>
-                    <p className="text-sm text-muted">{award.detail}</p>
+                    <h4 className="font-semibold text-ink">{certification.title}</h4>
+                    <p className="text-sm text-muted">{certification.detail}</p>
                   </div>
                 </li>
               ))}

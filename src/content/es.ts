@@ -53,9 +53,8 @@ export const es: Content = {
   about: {
     eyebrow: 'Sobre mí',
     title: 'Información básica',
-    // TODO: personaliza este resumen.
     description:
-      'Combino mi formación en ingeniería con el desarrollo de software para crear sitios y apps claros, rápidos y fáciles de usar.',
+      'Estoy en el último semestre de Ingeniería Mecánica en la Universidad Panamericana y trabajé como backend developer en una startup. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios y apps claros, rápidos y fáciles de usar.',
     locationLabel: 'Ubicación',
     location: 'Ciudad de México, México',
     languagesLabel: 'Lenguajes de programación',
@@ -74,6 +73,7 @@ export const es: Content = {
         title: 'Desarrollo web',
         description:
           'Sitios y aplicaciones web rápidos, responsivos y fáciles de actualizar, para que tus clientes te encuentren y te contacten.',
+        // TODO: confirmar las tecnologías que usas para web (tu CV no las menciona).
         tags: ['React', 'TypeScript', 'Tailwind CSS'],
       },
       {
@@ -176,51 +176,97 @@ export const es: Content = {
   profile: {
     eyebrow: 'Perfil',
     title: 'Formación y experiencia',
-    description:
-      'Mi trayectoria, las herramientas con las que trabajo y mis reconocimientos.',
+    description: 'Mi formación, experiencia, herramientas y certificaciones.',
     education: {
       title: 'Formación',
       items: [
         {
           degree: 'Ingeniería Mecánica',
-          // TODO: agrega tu universidad (si lo dejas vacío, no se muestra).
-          institution: '',
-          status: 'Estudios en curso',
+          institution: 'Universidad Panamericana',
+          // Tu CV dice "2023 - 2024 | Último semestre" y me dijiste "estudios en curso".
+          status: 'Último semestre (en curso)',
+          description:
+            'Diseño mecánico, mecánica de materiales, termodinámica y dinámica, con práctica en análisis estructural, manufactura y desarrollo de prototipos.',
         },
       ],
     },
     experience: {
       title: 'Experiencia',
-      // TODO: reemplazar con tu experiencia real (cargo y periodo, sin nombres de empresa por ahora).
+      // De tu CV. Sin nombres de empresa por ahora: la startup ya venía sin nombre
+      // y del voluntariado omití el nombre de la organización.
       items: [
         {
-          role: 'Cargo por confirmar',
-          period: 'Periodo por confirmar',
-          description: 'Describe aquí tus responsabilidades y logros principales.',
+          role: 'Red Bull SoapBox México',
+          period: '2024',
+          description:
+            'Diseño integral del vehículo en SolidWorks con análisis estructural FEA, fabricación, pruebas y gestión del proyecto para la competencia oficial, transmitida en vivo a nivel nacional.',
         },
         {
-          role: 'Cargo por confirmar',
-          period: 'Periodo por confirmar',
-          description: 'Describe aquí tus responsabilidades y logros principales.',
+          role: 'Backend developer · plataforma web (startup)',
+          period: '2022 – 2023',
+          description:
+            'Desarrollo de funcionalidades backend; mantenimiento, pruebas y optimización del sistema, en coordinación directa con los equipos de diseño y frontend.',
+        },
+        {
+          role: 'Tutor de matemáticas y física',
+          period: '2020 – 2024',
+          description:
+            'Asesorías personalizadas en álgebra, cálculo y física, con ejercicios, guías y explicaciones paso a paso.',
+        },
+        {
+          role: 'Voluntariado · coordinación de grupos juveniles',
+          period: '2011 – 2025',
+          description:
+            'Coordinación y liderazgo de grupos de jóvenes; planeación, organización y ejecución de actividades y eventos.',
         },
       ],
     },
     skills: {
       title: 'Habilidades técnicas',
-      // TODO: confirmar tus habilidades por categoría.
       groups: [
         { category: 'Lenguajes', items: site.programmingLanguages },
-        { category: 'Web', items: ['React', 'Vite', 'Tailwind CSS', 'Node.js'] },
-        { category: 'Móvil', items: ['SwiftUI', 'Jetpack Compose', 'Xcode', 'Android Studio'] },
-        { category: 'Datos y herramientas', items: ['Firebase', 'Git', 'GitHub', 'Figma'] },
+        // TODO: confirmar (tu CV no menciona tecnologías web ni móviles; las supuse por tus servicios).
+        {
+          category: 'Web y móvil',
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],
+        },
+        {
+          category: 'Ingeniería y análisis',
+          items: [
+            'SolidWorks (CSWA)',
+            'ANSYS Workbench',
+            'Análisis FEA',
+            'Modelado 3D y GD&T',
+            'DFM/DFA',
+            'Manufactura y prototipos',
+            'MATLAB',
+            'Microsoft Office',
+          ],
+        },
+        {
+          category: 'Generales',
+          items: [
+            'Resolución de problemas',
+            'Gestión básica de proyectos',
+            'Trabajo multidisciplinario',
+            'Comunicación técnica y enseñanza',
+          ],
+        },
       ],
     },
-    awards: {
-      title: 'Reconocimientos',
-      // TODO: reemplazar con tus reconocimientos reales.
+    certifications: {
+      title: 'Certificaciones',
       items: [
-        { title: 'Reconocimiento por confirmar', detail: 'Institución u organización · Año' },
-        { title: 'Reconocimiento por confirmar', detail: 'Institución u organización · Año' },
+        {
+          title: 'SOLIDWORKS Design Associate (CSWA)',
+          detail: 'ID de certificación: C-UVBXZPE29R',
+        },
+        { title: 'Inglés avanzado', detail: 'Cambridge First Certificate (FCE) y TOEFL' },
+        {
+          title: 'Santander Open Academy',
+          detail:
+            'ChatGPT Fundamentals, Escritura efectiva y persuasiva, Excel y Responsible prompting',
+        },
       ],
     },
   },

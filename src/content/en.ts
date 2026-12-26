@@ -52,9 +52,8 @@ export const en: Content = {
   about: {
     eyebrow: 'About me',
     title: 'At a glance',
-    // TODO: personalize this summary.
     description:
-      'I combine my engineering background with software development to build clear, fast and easy-to-use websites and apps.',
+      'I’m in my final semester of Mechanical Engineering at Universidad Panamericana and worked as a backend developer at a startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites and apps.',
     locationLabel: 'Location',
     location: 'Mexico City, Mexico',
     languagesLabel: 'Programming languages',
@@ -73,6 +72,7 @@ export const en: Content = {
         title: 'Web development',
         description:
           'Fast, responsive websites and web apps that are easy to update, so customers can find you and get in touch.',
+        // TODO: confirm the technologies you use for web (your CV doesn't list them).
         tags: ['React', 'TypeScript', 'Tailwind CSS'],
       },
       {
@@ -173,50 +173,95 @@ export const en: Content = {
   profile: {
     eyebrow: 'Profile',
     title: 'Education and experience',
-    description: 'My background, the tools I work with and my awards.',
+    description: 'My education, experience, tools and certifications.',
     education: {
       title: 'Education',
       items: [
         {
           degree: 'Mechanical Engineering',
-          // TODO: add your university (leave it empty to hide it).
-          institution: '',
-          status: 'In progress',
+          institution: 'Universidad Panamericana',
+          status: 'Final semester (in progress)',
+          description:
+            'Mechanical design, mechanics of materials, thermodynamics and dynamics, with hands-on structural analysis, manufacturing and prototyping.',
         },
       ],
     },
     experience: {
       title: 'Experience',
-      // TODO: replace with your real experience (position and dates, no company names for now).
+      // From your CV. No company names for now.
       items: [
         {
-          role: 'Position TBD',
-          period: 'Dates TBD',
-          description: 'Describe your main responsibilities and achievements here.',
+          role: 'Red Bull SoapBox México',
+          period: '2024',
+          description:
+            'End-to-end vehicle design in SolidWorks with FEA structural analysis, plus fabrication, testing and project management for the official competition, broadcast live nationwide.',
         },
         {
-          role: 'Position TBD',
-          period: 'Dates TBD',
-          description: 'Describe your main responsibilities and achievements here.',
+          role: 'Backend developer · web platform (startup)',
+          period: '2022 – 2023',
+          description:
+            'Built backend features and handled system maintenance, testing and optimization, working directly with the design and frontend teams.',
+        },
+        {
+          role: 'Math and physics tutor',
+          period: '2020 – 2024',
+          description:
+            'One-on-one tutoring in algebra, calculus and physics, with exercises, study guides and step-by-step explanations.',
+        },
+        {
+          role: 'Volunteer · youth group coordination',
+          period: '2011 – 2025',
+          description:
+            'Led and coordinated youth groups; planned, organized and ran group activities and events.',
         },
       ],
     },
     skills: {
       title: 'Technical skills',
-      // TODO: confirm your skills by category.
       groups: [
         { category: 'Languages', items: site.programmingLanguages },
-        { category: 'Web', items: ['React', 'Vite', 'Tailwind CSS', 'Node.js'] },
-        { category: 'Mobile', items: ['SwiftUI', 'Jetpack Compose', 'Xcode', 'Android Studio'] },
-        { category: 'Data & tools', items: ['Firebase', 'Git', 'GitHub', 'Figma'] },
+        // TODO: confirm (your CV doesn't list web or mobile technologies; I inferred them from your services).
+        {
+          category: 'Web & mobile',
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],
+        },
+        {
+          category: 'Engineering & analysis',
+          items: [
+            'SolidWorks (CSWA)',
+            'ANSYS Workbench',
+            'FEA',
+            '3D modeling & GD&T',
+            'DFM/DFA',
+            'Manufacturing & prototyping',
+            'MATLAB',
+            'Microsoft Office',
+          ],
+        },
+        {
+          category: 'General',
+          items: [
+            'Problem solving',
+            'Basic project management',
+            'Cross-functional teamwork',
+            'Technical communication & teaching',
+          ],
+        },
       ],
     },
-    awards: {
-      title: 'Awards',
-      // TODO: replace with your real awards.
+    certifications: {
+      title: 'Certifications',
       items: [
-        { title: 'Award TBD', detail: 'Institution or organization · Year' },
-        { title: 'Award TBD', detail: 'Institution or organization · Year' },
+        {
+          title: 'SOLIDWORKS Design Associate (CSWA)',
+          detail: 'Certification ID: C-UVBXZPE29R',
+        },
+        { title: 'Advanced English', detail: 'Cambridge First Certificate (FCE) and TOEFL' },
+        {
+          title: 'Santander Open Academy',
+          detail:
+            'ChatGPT Fundamentals, Effective and Persuasive Writing, Excel, and Responsible Prompting',
+        },
       ],
     },
   },

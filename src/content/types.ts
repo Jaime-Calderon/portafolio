@@ -52,6 +52,8 @@ export interface EducationItem {
   /** Déjalo vacío ('') para ocultarlo. */
   institution: string
   status: string
+  /** Resumen breve. Déjalo vacío ('') para ocultarlo. */
+  description: string
 }
 
 export interface ExperienceItem {
@@ -65,7 +67,7 @@ export interface SkillGroup {
   items: readonly string[]
 }
 
-export interface AwardItem {
+export interface CertificationItem {
   title: string
   detail: string
 }
@@ -121,7 +123,7 @@ export interface Content {
     education: { title: string; items: readonly EducationItem[] }
     experience: { title: string; items: readonly ExperienceItem[] }
     skills: { title: string; groups: readonly SkillGroup[] }
-    awards: { title: string; items: readonly AwardItem[] }
+    certifications: { title: string; items: readonly CertificationItem[] }
   }
   contact: SectionHeading & {
     emailLabel: string
