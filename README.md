@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# Jaime Calderón — sitio web personal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio de presentación profesional (marca personal) hecho con **React + Vite + TypeScript + Tailwind CSS**.
+Bilingüe (español / inglés) y con tema claro, oscuro y automático.
 
-Currently, two official plugins are available:
+## Verlo en local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requisito: Node.js 20.19+ o 22.12+ (probado con Node 24).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**URL local: <http://localhost:5173/>**
+
+Si el puerto 5173 está ocupado, Vite usa el siguiente libre (5174, 5175…) y la terminal muestra la URL exacta.
+
+## Scripts
+
+| Comando           | Qué hace                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo con recarga instantánea.                                     |
+| `npm run build`   | Revisa los tipos (TypeScript) y genera la versión de producción en `dist/`.         |
+| `npm run preview` | Sirve `dist/` para probar la versión de producción en <http://localhost:4173/>.     |
+| `npm run lint`    | Revisa el código con Oxlint, incluidas reglas de accesibilidad.                     |
+
+## Editar el contenido
+
+Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto escrito a mano.
+
+| Archivo                | Contiene                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| `src/content/es.ts`    | Todos los textos en español.                                                               |
+| `src/content/en.ts`    | Todos los textos en inglés, con la misma estructura.                                       |
+| `src/content/site.ts`  | Lo que no se traduce: nombre, correo, GitHub, ruta del CV, lenguajes de programación, anclas. |
+| `src/content/types.ts` | La forma de los textos. Si agregas un campo, TypeScript te pide llenarlo en ambos idiomas.  |
+
+- **Agregar un proyecto:** copia un bloque de `projects.items` en `es.ts` y en `en.ts`.
+- **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
+- **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
+- **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.
+  El `index.html` toma los de `es.ts` al compilar.
+
+## Estructura
+
+```text
+src/
+├─ content/       Textos y datos (lo que vas a editar)
+├─ components/
+│  ├─ layout/     Menú fijo, pie de página y contenedor de sección
+│  ├─ sections/   Una sección por archivo: Hero, About, Services, Projects, Process, Profile, Contact
+│  ├─ controls/   Selectores de idioma y de tema
+│  └─ ui/         Botones, tarjetas, etiquetas e íconos
+├─ i18n/          Idioma activo (localStorage + idioma del navegador)
+├─ theme/         Tema activo (claro / oscuro / automático)
+├─ hooks/         Sección visible, scroll, media queries y disponibilidad del CV
+├─ lib/           Utilidades (localStorage, unión de clases)
+└─ index.css      Tailwind, paleta de colores y estilos base
+public/           Archivos estáticos: favicon y, cuando lo agregues, el PDF del CV
+```
