@@ -10,6 +10,22 @@
     <meta property="og:title" content="%CONTENT_TITLE%" />
     <meta property="og:description" content="%CONTENT_DESCRIPTION%" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0920" />
+    <script>
+      // Aplica el tema y el idioma guardados ANTES de pintar, para evitar un destello.
+      // Usa las mismas claves que STORAGE_KEYS en src/lib/storage.ts.
+      ;(function () {
+        try {
+          var theme = localStorage.getItem('jc-theme')
+          var dark =
+            theme === 'dark' ||
+            (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          var lang = localStorage.getItem('jc-lang')
+          if (lang === 'es' || lang === 'en') document.documentElement.lang = lang
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
