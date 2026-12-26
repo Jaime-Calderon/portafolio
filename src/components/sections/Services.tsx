@@ -22,7 +22,7 @@ export function Services() {
           return (
             <li
               key={service.title}
-              className="flex flex-col rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-violet-600/10 motion-safe:hover:-translate-y-1"
+              className="flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40"
             >
               <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-violet-600/30">
                 <Icon aria-hidden="true" className="size-6" />

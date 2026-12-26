@@ -127,6 +127,14 @@
   background-size: 3rem 3rem;
 }
 
+/* Cuadrícula blanca para las portadas de proyectos. */
+@utility bg-grid-white {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
