@@ -242,7 +242,7 @@ export const es: Content = {
   },
 
   footer: {
-    rights: 'Todos los derechos reservados.',
+    copyright: (year) => `© ${year} ${site.name}. Todos los derechos reservados.`,
     backToTop: 'Volver arriba',
     githubLabel: 'Perfil de GitHub',
     emailLabel: 'Enviar un correo',

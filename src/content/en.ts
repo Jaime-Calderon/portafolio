@@ -238,7 +238,7 @@ export const en: Content = {
   },
 
   footer: {
-    rights: 'All rights reserved.',
+    copyright: (year) => `© ${year} ${site.name}. All rights reserved.`,
     backToTop: 'Back to top',
     githubLabel: 'GitHub profile',
     emailLabel: 'Send an email',

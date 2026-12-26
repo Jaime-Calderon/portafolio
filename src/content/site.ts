@@ -37,6 +37,9 @@ export const sectionIds = {
   contact: 'contacto',
 } as const satisfies Record<NavKey | 'home', string>
 
+/** Id del contenido principal (destino del enlace "Saltar al contenido"). */
+export const mainContentId = 'contenido'
+
 /** Orden de las secciones en el menú. */
 export const navOrder: readonly NavKey[] = [
   'about',

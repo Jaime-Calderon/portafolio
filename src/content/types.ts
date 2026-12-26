@@ -132,7 +132,8 @@ export interface Content {
     form: { badge: string; title: string; description: string }
   }
   footer: {
-    rights: string
+    /** Recibe el año actual. */
+    copyright: (year: number) => string
     backToTop: string
     githubLabel: string
     emailLabel: string
