@@ -2,6 +2,7 @@ import { Footer } from './components/layout/Footer.tsx'
 import { Header } from './components/layout/Header.tsx'
 import { About } from './components/sections/About.tsx'
 import { Hero } from './components/sections/Hero.tsx'
+import { Process } from './components/sections/Process.tsx'
 import { Projects } from './components/sections/Projects.tsx'
 import { Services } from './components/sections/Services.tsx'
 import { mainContentId } from './content/index.ts'
@@ -15,6 +16,7 @@ export function App() {
         <About />
         <Services />
         <Projects />
+        <Process />
       </main>
       <Footer />
     </>
