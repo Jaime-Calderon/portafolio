@@ -1,0 +1,48 @@
+import type { Language, NavKey } from './types.ts'
+
+/**
+ * Datos que NO cambian con el idioma.
+ * Los textos traducibles están en es.ts y en.ts.
+ */
+export const site = {
+  name: 'Jaime Calderón',
+  initials: 'JC',
+  // TODO: confirmar el correo de contacto (placeholder).
+  email: 'jcalderondo02@gmail.com',
+  // TODO: reemplazar USUARIO-POR-CONFIRMAR por tu usuario de GitHub.
+  githubUrl: 'https://github.com/USUARIO-POR-CONFIRMAR',
+  // TODO: agregar el archivo public/cv-jaime-calderon.pdf (el botón ya apunta aquí).
+  cvUrl: '/cv-jaime-calderon.pdf',
+  // TODO: confirmar tus lenguajes de programación (se muestran en "Sobre mí" y en "Perfil").
+  programmingLanguages: ['TypeScript', 'JavaScript', 'Swift', 'Kotlin', 'HTML', 'CSS'],
+} as const
+
+/** Opciones del selector de idioma: código, etiqueta corta y nombre en su propio idioma. */
+export const languageOptions: readonly { code: Language; label: string; name: string }[] = [
+  { code: 'es', label: 'ES', name: 'Español' },
+  { code: 'en', label: 'EN', name: 'English' },
+]
+
+/**
+ * Anclas de cada sección (/#proyectos, /#contacto…).
+ * No cambian con el idioma para que los enlaces compartidos sigan funcionando.
+ */
+export const sectionIds = {
+  home: 'inicio',
+  about: 'sobre-mi',
+  services: 'servicios',
+  projects: 'proyectos',
+  process: 'proceso',
+  profile: 'perfil',
+  contact: 'contacto',
+} as const satisfies Record<NavKey | 'home', string>
+
+/** Orden de las secciones en el menú. */
+export const navOrder: readonly NavKey[] = [
+  'about',
+  'services',
+  'projects',
+  'process',
+  'profile',
+  'contact',
+]
