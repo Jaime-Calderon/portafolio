@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Lock } from 'lucide-react'
 import { sectionIds, site } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
@@ -24,7 +24,12 @@ export function Projects() {
         {t.projects.items.map((project, index) => (
           <li
             key={project.title}
-            className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-violet-600/10 motion-safe:hover:-translate-y-1"
+            className={cn(
+              'relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface',
+              // Solo las tarjetas con enlace reaccionan al cursor, para no prometer un clic que no existe.
+              project.url &&
+                'transition duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-violet-600/10 motion-safe:hover:-translate-y-1',
+            )}
           >
             <div
               className={cn(
@@ -59,18 +64,25 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              {/* El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte. */}
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-accent underline-offset-4 after:absolute after:inset-0 hover:underline"
-              >
-                {t.projects.viewProject}
-                <span className="sr-only"> {project.title}</span>
-                <ArrowUpRight aria-hidden="true" className="size-4" />
-                <NewTabHint />
-              </a>
+              {project.url ? (
+                // El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte.
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-accent underline-offset-4 after:absolute after:inset-0 hover:underline"
+                >
+                  {t.projects.viewProject}
+                  <span className="sr-only"> {project.title}</span>
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                  <NewTabHint />
+                </a>
+              ) : (
+                <p className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-muted">
+                  <Lock aria-hidden="true" className="size-4 shrink-0" />
+                  {t.projects.privateProject}
+                </p>
+              )}
             </div>
           </li>
         ))}

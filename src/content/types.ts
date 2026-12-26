@@ -36,7 +36,8 @@ export interface ProjectItem {
   title: string
   description: string
   tech: readonly string[]
-  url: string
+  /** Enlace público. Omítelo en proyectos privados: la tarjeta lo indica y no enlaza a nada. */
+  url?: string
   /** Etiqueta opcional sobre la portada, p. ej. "Destacado". */
   badge?: string
 }
@@ -113,6 +114,8 @@ export interface Content {
     items: readonly ProjectItem[]
     techLabel: string
     viewProject: string
+    /** Nota que muestran las tarjetas sin enlace público. */
+    privateProject: string
     githubCta: string
   }
   process: SectionHeading & {

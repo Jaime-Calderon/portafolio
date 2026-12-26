@@ -53,7 +53,7 @@ export const en: Content = {
     eyebrow: 'About me',
     title: 'At a glance',
     description:
-      'I’m in my final semester of Mechanical Engineering at Universidad Panamericana and worked as a backend developer at a startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites and apps.',
+      'I graduated in Mechanical Engineering from Universidad Panamericana and worked as a backend developer at a startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites, apps and custom systems.',
     locationLabel: 'Location',
     location: 'Mexico City, Mexico',
     languagesLabel: 'Programming languages',
@@ -102,28 +102,28 @@ export const en: Content = {
   projects: {
     eyebrow: 'Projects',
     title: 'Recent work',
-    description: 'A selection of projects. More case studies coming soon.',
+    description:
+      'Some projects I’ve built. For confidentiality, I don’t show company names or their clients’ data.',
     techLabel: 'Technologies',
     viewProject: 'View project',
+    privateProject: 'Private project · no public link',
     githubCta: 'See more on GitHub',
+    // Real projects go without product or company names. Without `url`, the card shows as private.
     items: [
-      // TODO: confirm el punto de venta's real description, technologies and link.
+      // TODO: fill in the real features and confirm the technologies.
       {
-        title: 'Punto de venta',
-        badge: 'Featured',
+        title: 'Restaurant point of sale',
+        badge: 'In use',
         description:
-          'Point-of-sale system for restaurants: orders, payments and business management in one place.',
+          'A point-of-sale (POS) system for restaurants, already part of a real business’s daily operations.',
         tech: ['React', 'TypeScript', 'Firebase'],
-        url: `${site.githubUrl}/punto-de-venta`,
       },
-      // TODO: replace this example project.
       {
-        title: 'Restaurant digital menu',
-        badge: 'Example',
+        title: 'Production tracking system',
+        badge: 'Internal tool',
         description:
-          'Example project: a website with an interactive menu, opening hours, location and a booking button.',
-        tech: ['React', 'Tailwind CSS'],
-        url: site.githubUrl,
+          'An internal platform for a medical manufacturing company: it tracks every order from quote to delivery, with quality control, lot-based inventory and a meetings module with minutes and action items.',
+        tech: ['React', 'JavaScript', 'Shared database'],
       },
       // TODO: replace this example project.
       {
@@ -180,7 +180,7 @@ export const en: Content = {
         {
           degree: 'Mechanical Engineering',
           institution: 'Universidad Panamericana',
-          status: 'Final semester (in progress)',
+          status: 'Graduated',
           description:
             'Mechanical design, mechanics of materials, thermodynamics and dynamics, with hands-on structural analysis, manufacturing and prototyping.',
         },
@@ -188,7 +188,7 @@ export const en: Content = {
     },
     experience: {
       title: 'Experience',
-      // From your CV. No company names for now.
+      // From your CV. No company names for now (MJC stays: it's volunteer work, not an employer).
       items: [
         {
           role: 'Red Bull SoapBox México',
@@ -209,7 +209,7 @@ export const en: Content = {
             'One-on-one tutoring in algebra, calculus and physics, with exercises, study guides and step-by-step explanations.',
         },
         {
-          role: 'Volunteer · youth group coordination',
+          role: 'Volunteer · MJC',
           period: '2011 – 2025',
           description:
             'Led and coordinated youth groups; planned, organized and ran group activities and events.',

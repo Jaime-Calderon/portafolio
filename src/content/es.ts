@@ -54,7 +54,7 @@ export const es: Content = {
     eyebrow: 'Sobre mí',
     title: 'Información básica',
     description:
-      'Estoy en el último semestre de Ingeniería Mecánica en la Universidad Panamericana y trabajé como backend developer en una startup. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios y apps claros, rápidos y fáciles de usar.',
+      'Soy egresado de Ingeniería Mecánica de la Universidad Panamericana y trabajé como backend developer en una startup. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios, apps y sistemas a la medida claros, rápidos y fáciles de usar.',
     locationLabel: 'Ubicación',
     location: 'Ciudad de México, México',
     languagesLabel: 'Lenguajes de programación',
@@ -104,28 +104,29 @@ export const es: Content = {
   projects: {
     eyebrow: 'Proyectos',
     title: 'Trabajo reciente',
-    description: 'Una selección de proyectos. Pronto agregaré más casos.',
+    description:
+      'Algunos proyectos que he desarrollado. Por confidencialidad, no muestro nombres de empresas ni datos de sus clientes.',
     techLabel: 'Tecnologías',
     viewProject: 'Ver proyecto',
+    privateProject: 'Proyecto privado · sin enlace público',
     githubCta: 'Ver más en GitHub',
+    // Los proyectos reales van sin nombre de producto ni de empresa (así lo pediste).
+    // Sin `url`, la tarjeta se muestra como proyecto privado.
     items: [
-      // TODO: confirmar descripción, tecnologías y enlace reales de el punto de venta.
+      // TODO: completar con las funciones reales y confirmar las tecnologías.
       {
-        title: 'Punto de venta',
-        badge: 'Destacado',
+        title: 'Punto de venta para restaurantes',
+        badge: 'En uso',
         description:
-          'Sistema de punto de venta para restaurantes: pedidos, cobros y control del negocio en un solo lugar.',
+          'Sistema de punto de venta (POS) para restaurantes que ya se usa en la operación diaria de un negocio real.',
         tech: ['React', 'TypeScript', 'Firebase'],
-        url: `${site.githubUrl}/punto-de-venta`,
       },
-      // TODO: reemplazar este proyecto de ejemplo.
       {
-        title: 'Menú digital para restaurante',
-        badge: 'Ejemplo',
+        title: 'Sistema de seguimiento de producción',
+        badge: 'Uso interno',
         description:
-          'Proyecto de ejemplo: sitio con menú interactivo, horarios, ubicación y botón para reservar.',
-        tech: ['React', 'Tailwind CSS'],
-        url: site.githubUrl,
+          'Plataforma interna para una empresa de manufactura médica: sigue cada pedido de la cotización a la entrega, con control de calidad, almacén por lotes y un módulo de juntas con minutas y pendientes.',
+        tech: ['React', 'JavaScript', 'Base de datos compartida'],
       },
       // TODO: reemplazar este proyecto de ejemplo.
       {
@@ -183,8 +184,9 @@ export const es: Content = {
         {
           degree: 'Ingeniería Mecánica',
           institution: 'Universidad Panamericana',
-          // Tu CV dice "2023 - 2024 | Último semestre" y me dijiste "estudios en curso".
-          status: 'Último semestre (en curso)',
+          // Ya terminaste la carrera (tu CV todavía dice "último semestre").
+          // Si ya te titulaste, puedes cambiarlo a 'Titulado'.
+          status: 'Egresado',
           description:
             'Diseño mecánico, mecánica de materiales, termodinámica y dinámica, con práctica en análisis estructural, manufactura y desarrollo de prototipos.',
         },
@@ -192,8 +194,8 @@ export const es: Content = {
     },
     experience: {
       title: 'Experiencia',
-      // De tu CV. Sin nombres de empresa por ahora: la startup ya venía sin nombre
-      // y del voluntariado omití el nombre de la organización.
+      // De tu CV. Sin nombres de empresa por ahora (la startup ya venía sin nombre).
+      // MJC sí aparece porque es un voluntariado, no un empleador.
       items: [
         {
           role: 'Red Bull SoapBox México',
@@ -214,7 +216,7 @@ export const es: Content = {
             'Asesorías personalizadas en álgebra, cálculo y física, con ejercicios, guías y explicaciones paso a paso.',
         },
         {
-          role: 'Voluntariado · coordinación de grupos juveniles',
+          role: 'Voluntariado · MJC',
           period: '2011 – 2025',
           description:
             'Coordinación y liderazgo de grupos de jóvenes; planeación, organización y ejecución de actividades y eventos.',
