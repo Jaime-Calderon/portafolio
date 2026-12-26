@@ -40,23 +40,24 @@
  * Paleta semántica (morado profundo + azul).
  * Cambia los valores aquí y se actualiza todo el sitio.
  */
+/* Modo claro: azul-blanco (el oscuro es morado-negro). */
 :root {
-  --canvas: #f7f6fd; /* fondo de página */
-  --canvas-alt: #efedfb; /* fondo de secciones alternas */
-  --surface: #ffffff; /* tarjetas */
-  --surface-muted: #f1effb; /* rellenos sutiles dentro de tarjetas */
-  --line: #e4e1f4; /* bordes */
-  --line-strong: #cdc8e9;
-  --ink: #16123b; /* texto principal */
-  --ink-soft: #37335f; /* texto secundario fuerte */
-  --muted: #5e5b7e; /* texto secundario */
+  --canvas: #eef2fe; /* fondo de página */
+  --canvas-alt: #e4eafc; /* fondo de secciones alternas */
+  --surface: #fafbff; /* tarjetas */
+  --surface-muted: #eaeffd; /* rellenos sutiles dentro de tarjetas */
+  --line: #d5ddf6; /* bordes */
+  --line-strong: #b6c3ea;
+  --ink: #121842; /* texto principal */
+  --ink-soft: #2e3766; /* texto secundario fuerte */
+  --muted: #525e8a; /* texto secundario */
   --accent: #6d28d9; /* violeta: enlaces, íconos, estados activos */
   --accent-2: #1d4ed8; /* azul */
-  --accent-soft: #ede9fe; /* fondo de chips */
+  --accent-soft: #e3e7ff; /* fondo de chips */
   --accent-soft-ink: #5b21b6; /* texto sobre accent-soft */
-  --glow-1: rgb(139 92 246 / 0.22);
-  --glow-2: rgb(59 130 246 / 0.18);
-  --grid-line: rgb(22 18 59 / 0.05);
+  --glow-1: rgb(139 92 246 / 0.18);
+  --glow-2: rgb(59 130 246 / 0.26);
+  --grid-line: rgb(30 58 138 / 0.06);
   --brand-text-from: #6d28d9;
   --brand-text-via: #4f46e5;
   --brand-text-to: #2563eb;
