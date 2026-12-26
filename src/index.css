@@ -138,8 +138,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Deja espacio para el menú fijo al saltar a una sección. */
-    scroll-padding-top: 5rem;
+    /* Altura del menú fijo (h-16): cada sección empieza justo debajo de él. */
+    scroll-padding-top: 4rem;
     color-scheme: light;
   }
 

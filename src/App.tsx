@@ -1,6 +1,7 @@
 import { Footer } from './components/layout/Footer.tsx'
 import { Header } from './components/layout/Header.tsx'
 import { About } from './components/sections/About.tsx'
+import { Contact } from './components/sections/Contact.tsx'
 import { Hero } from './components/sections/Hero.tsx'
 import { Process } from './components/sections/Process.tsx'
 import { Profile } from './components/sections/Profile.tsx'
@@ -19,6 +20,7 @@ export function App() {
         <Projects />
         <Process />
         <Profile />
+        <Contact />
       </main>
       <Footer />
     </>
