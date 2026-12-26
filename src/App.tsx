@@ -1,6 +1,8 @@
 import { Footer } from './components/layout/Footer.tsx'
 import { Header } from './components/layout/Header.tsx'
+import { About } from './components/sections/About.tsx'
 import { Hero } from './components/sections/Hero.tsx'
+import { Services } from './components/sections/Services.tsx'
 import { mainContentId } from './content/index.ts'
 
 export function App() {
@@ -9,6 +11,8 @@ export function App() {
       <Header />
       <main id={mainContentId} tabIndex={-1} className="outline-none">
         <Hero />
+        <About />
+        <Services />
       </main>
       <Footer />
     </>
