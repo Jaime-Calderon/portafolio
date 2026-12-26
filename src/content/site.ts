@@ -11,7 +11,7 @@ export const site = {
   email: 'jcalderondo02@gmail.com',
   // TODO: reemplazar USUARIO-POR-CONFIRMAR por tu usuario de GitHub.
   githubUrl: 'https://github.com/USUARIO-POR-CONFIRMAR',
-  // TODO: agregar el archivo public/cv-jaime-calderon.pdf (el botón ya apunta aquí).
+  // PDF del CV. Para actualizarlo, reemplaza public/cv-jaime-calderon.pdf con el mismo nombre.
   cvUrl: '/cv-jaime-calderon.pdf',
   // TODO: confirmar tus lenguajes de programación (se muestran en "Sobre mí" y en "Perfil").
   programmingLanguages: ['TypeScript', 'JavaScript', 'Swift', 'Kotlin', 'HTML', 'CSS'],

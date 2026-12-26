@@ -10,8 +10,8 @@ const TITLE_ID = `${sectionIds.home}-titulo`
 
 export function Hero() {
   const t = useContent()
-  // TODO: el PDF del CV aún no existe. Al copiarlo a public/cv-jaime-calderon.pdf
-  // el botón lo descarga sin cambiar código.
+  // Si el PDF llegara a faltar (p. ej., al renombrarlo), el botón muestra un aviso
+  // en lugar de descargar un archivo roto.
   const cv = useFileAvailability(site.cvUrl, 'pdf')
   const [showCvNotice, setShowCvNotice] = useState(false)
 

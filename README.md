@@ -57,5 +57,5 @@ src/
 ├─ hooks/         Sección visible, scroll, media queries y disponibilidad del CV
 ├─ lib/           Utilidades (localStorage, unión de clases)
 └─ index.css      Tailwind, paleta de colores y estilos base
-public/           Archivos estáticos: favicon y, cuando lo agregues, el PDF del CV
+public/           Archivos estáticos: favicon y el PDF del CV (cv-jaime-calderon.pdf)
 ```
