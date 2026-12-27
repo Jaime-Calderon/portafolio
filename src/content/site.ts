@@ -1,4 +1,4 @@
-import type { Language, NavKey } from './types.ts'
+import type { DemoId, Language, NavKey } from './types.ts'
 
 /**
  * Datos que NO cambian con el idioma.
@@ -60,3 +60,16 @@ export const navOrder: readonly NavKey[] = [
   'profile',
   'contact',
 ]
+
+/**
+ * Anclas de las demos interactivas (/#demo-punto-de-venta…). Abren la pantalla de demos.
+ * Igual que las secciones, no cambian con el idioma.
+ */
+export const demoIds = {
+  pos: 'demo-punto-de-venta',
+  production: 'demo-produccion',
+  rewards: 'demo-recompensas',
+} as const satisfies Record<DemoId, string>
+
+/** Orden de las demos en su pantalla. */
+export const demoOrder: readonly DemoId[] = ['pos', 'production', 'rewards']

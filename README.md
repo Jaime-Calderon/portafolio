@@ -37,6 +37,8 @@ Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto e
 | `src/content/types.ts` | La forma de los textos. Si agregas un campo, TypeScript te pide llenarlo en ambos idiomas.  |
 
 - **Agregar un proyecto:** copia un bloque de `projects.items` en `es.ts` y en `en.ts`.
+- **Demos interactivas:** sus textos y datos ficticios están en `demos`, al final de `es.ts` y `en.ts`.
+  El campo `demo` de cada proyecto decide qué demo abre su botón "Ver demo".
 - **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
 - **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
 - **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.
@@ -51,11 +53,12 @@ src/
 │  ├─ layout/     Menú fijo, pie de página y contenedor de sección
 │  ├─ sections/   Una sección por archivo: Hero, About, Services, Projects, Process, Profile, Contact
 │  ├─ controls/   Selectores de idioma y de tema
+│  ├─ demos/      Pantalla de demos interactivas y una demo por proyecto (se descargan al abrirlas)
 │  └─ ui/         Botones, tarjetas, etiquetas e íconos
 ├─ i18n/          Idioma activo (localStorage + idioma del navegador)
 ├─ theme/         Tema activo (claro / oscuro / automático)
 ├─ hooks/         Sección visible, scroll, media queries y disponibilidad del CV
-├─ lib/           Utilidades (localStorage, unión de clases)
+├─ lib/           Utilidades (localStorage, unión de clases, rutas #demo-… de las demos)
 └─ index.css      Tailwind, paleta de colores y estilos base
 public/           Archivos estáticos: favicon y el PDF del CV (cv-jaime-calderon.pdf)
 ```

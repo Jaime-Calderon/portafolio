@@ -1,3 +1,4 @@
+import { DemoScreen } from './components/demos/DemoScreen.tsx'
 import { Footer } from './components/layout/Footer.tsx'
 import { Header } from './components/layout/Header.tsx'
 import { About } from './components/sections/About.tsx'
@@ -23,6 +24,7 @@ export function App() {
         <Contact />
       </main>
       <Footer />
+      <DemoScreen />
     </>
   )
 }

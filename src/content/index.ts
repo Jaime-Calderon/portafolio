@@ -2,7 +2,15 @@ import { en } from './en.ts'
 import { es } from './es.ts'
 import type { Content, Language } from './types.ts'
 
-export { languageOptions, mainContentId, navOrder, sectionIds, site } from './site.ts'
+export {
+  demoIds,
+  demoOrder,
+  languageOptions,
+  mainContentId,
+  navOrder,
+  sectionIds,
+  site,
+} from './site.ts'
 export type * from './types.ts'
 
 /** Diccionario de textos por idioma. */

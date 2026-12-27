@@ -1,7 +1,8 @@
-import { ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
 import { sectionIds, site } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
+import { demoHref } from '../../lib/demo-route.ts'
 import { Section } from '../layout/Section.tsx'
 import { ButtonLink } from '../ui/Button.tsx'
 import { GitHubIcon } from '../ui/GitHubIcon.tsx'
@@ -26,8 +27,8 @@ export function Projects() {
             key={project.title}
             className={cn(
               'relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface',
-              // Solo las tarjetas con enlace reaccionan al cursor, para no prometer un clic que no existe.
-              project.url &&
+              // Solo las tarjetas con demo o enlace reaccionan al cursor, para no prometer un clic que no existe.
+              (project.demo || project.url) &&
                 'transition duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-violet-600/10 motion-safe:hover:-translate-y-1',
             )}
           >
@@ -64,8 +65,17 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              {project.url ? (
-                // El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte.
+              {/* El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte. */}
+              {project.demo ? (
+                <a
+                  href={demoHref(project.demo)}
+                  className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-accent underline-offset-4 after:absolute after:inset-0 hover:underline"
+                >
+                  {t.projects.viewDemo}
+                  <span className="sr-only"> {project.title}</span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </a>
+              ) : project.url ? (
                 <a
                   href={project.url}
                   target="_blank"
