@@ -9,7 +9,7 @@ export const site = {
   initials: 'JC',
   // Correo de contacto.
   email: 'jcalderondo02@gmail.com',
-  githubUrl: 'https://github.com/USUARIO-POR-CONFIRMAR',
+  githubUrl: 'https://github.com/Jaime-Calderon',
   // PDF del CV. Para actualizarlo, reemplaza public/cv-jaime-calderon.pdf con el mismo nombre.
   cvUrl: '/cv-jaime-calderon.pdf',
   // Lenguajes de programación (se muestran en "Sobre mí" y en "Perfil").
