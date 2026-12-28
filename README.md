@@ -1,76 +1,75 @@
 # Jaime Calderón — sitio web personal
 
-Sitio de presentación profesional (marca personal) hecho con **React + Vite + TypeScript + Tailwind CSS**.
-Bilingüe (español / inglés) y con tema claro, oscuro y automático.
+Mi sitio de presentación profesional. Cuento quién soy, qué servicios ofrezco y cómo trabajo, y
+enseño mis proyectos con **demos interactivas** que se pueden probar ahí mismo.
 
-## Verlo en local
+Hecho con **React, TypeScript, Vite y Tailwind CSS**. Funciona en español e inglés y tiene modo
+claro, oscuro y automático.
 
-Requisito: Node.js 20.19+ o 22.12+ (probado con Node 24).
+## Lo que tiene
+
+- **Secciones:** portada, sobre mí, servicios, proyectos, proceso de trabajo en 4 pasos, perfil
+  (formación, experiencia, habilidades y certificaciones) y contacto.
+- **Bilingüe:** se cambia de idioma sin recargar. La primera vez toma el idioma del navegador y
+  después recuerda el que elegiste.
+- **Tema claro, oscuro y automático:** morado oscuro con tonos azules de noche y azul-blanco de día.
+- **Demos interactivas** de cuatro proyectos, con datos inventados:
+  - **Punto de venta para restaurantes:** mesas, cocina, cobro, corte de caja y estadísticas.
+  - **Seguimiento de producción:** tablero de pedidos, etapas por área, almacén con lotes, bases de
+    datos, juntas con minuta y pendientes.
+  - **Agenda de citas:** el cliente reserva y paga desde el celular, y el negocio ve su agenda, su
+    dinero, sus paquetes y sus clientes.
+  - **App de recompensas:** puntos, canje con código y promociones.
+- Cada demo trae una pestaña **Características** que explica, pantalla por pantalla, qué pasa,
+  por qué está bueno y qué gana el negocio.
+- **Accesible:** se puede usar completo con teclado y lector de pantalla, y respeta la preferencia
+  de menos movimiento.
+- **Ligero:** las demos solo se descargan cuando alguien abre una.
+
+## Cómo correrlo
+
+Requisito: Node.js 20.19 o más reciente.
 
 ```bash
 npm install
 npm run dev
 ```
 
-**URL local: <http://localhost:5173/>**
+Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejemplo
+<http://localhost:5173/#demo-citas>.
 
-Si el puerto 5173 está ocupado, Vite usa el siguiente libre (5174, 5175…) y la terminal muestra la URL exacta.
+| Comando           | Qué hace                                                               |
+| ----------------- | ---------------------------------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo con recarga instantánea.                        |
+| `npm run build`   | Revisa los tipos y genera la versión de producción en `dist/`.         |
+| `npm run preview` | Sirve la versión de producción en <http://localhost:4173/>.            |
+| `npm run lint`    | Revisa el código con Oxlint, incluidas reglas de accesibilidad.        |
 
-## Scripts
-
-| Comando           | Qué hace                                                                            |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| `npm run dev`     | Servidor de desarrollo con recarga instantánea.                                     |
-| `npm run build`   | Revisa los tipos (TypeScript) y genera la versión de producción en `dist/`.         |
-| `npm run preview` | Sirve `dist/` para probar la versión de producción en <http://localhost:4173/>.     |
-| `npm run lint`    | Revisa el código con Oxlint, incluidas reglas de accesibilidad.                     |
-
-## Editar el contenido
-
-Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto escrito a mano.
-
-| Archivo                | Contiene                                                                                   |
-| ---------------------- | ------------------------------------------------------------------------------------------ |
-| `src/content/es.ts`    | Todos los textos en español.                                                               |
-| `src/content/en.ts`    | Todos los textos en inglés, con la misma estructura.                                       |
-| `src/content/site.ts`  | Lo que no se traduce: nombre, correo, GitHub, ruta del CV, lenguajes de programación, anclas. |
-| `src/content/types.ts` | La forma de los textos. Si agregas un campo, TypeScript te pide llenarlo en ambos idiomas.  |
-| `src/content/demo-data.ts` | Números ficticios de las demos (ventas, piezas, meseros). No se traducen y están cuadrados entre sí. |
-
-- **Agregar un proyecto:** copia un bloque de `projects.items` en `es.ts` y en `en.ts`.
-- **Demos interactivas:** sus textos y datos ficticios están en `demos`, al final de `es.ts` y `en.ts`;
-  los números del punto de venta, en `demo-data.ts`. El campo `demo` de cada proyecto decide qué demo
-  abre su botón "Ver demo".
-- **Pestaña "Características" de cada demo:** la presentación va en `features` de cada app, y cada paso
-  trae `what` (lo que pasa), `why` (por qué está bueno) y `gain` (lo que gana el negocio). Las
-  miniaturas son la misma demo en pequeño: se actualizan solas. Enlace directo:
-  `/#demo-punto-de-venta/caracteristicas`.
-- **Demo de la agenda de citas** (proyecto de ejemplo): servicios, paquetes, clientes y citas ficticias en
-  `bookingDemoData` de `demo-data.ts`; nombres y textos en `demos.apps.booking`. Las fechas son las
-  reales (hoy y los 6 días que siguen); la hora de la demo es fija (12:30). Los pasos 1 y 2 se ven en
-  celular y los otros tres en ventana (`frameFor` en `demo-screens.ts`). Enlace: `/#demo-citas`.
-- **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
-- **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
-- **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.
-  El `index.html` toma los de `es.ts` al compilar.
-
-## Estructura
+## Cómo está organizado
 
 ```text
 src/
-├─ content/       Textos y datos (lo que vas a editar)
+├─ content/        Todos los textos y datos: ningún componente trae texto escrito a mano
+│  ├─ es/  en/     Textos de cada idioma: un archivo por sección del sitio y uno por demo
+│  ├─ types/       La forma de los textos (si falta uno en algún idioma, no compila)
+│  ├─ demo-data/   Números ficticios de las demos, cuadrados entre sí
+│  └─ site.ts      Lo que no se traduce: nombre, correo, enlaces
 ├─ components/
-│  ├─ layout/     Menú fijo, pie de página y contenedor de sección
-│  ├─ sections/   Una sección por archivo: Hero, About, Services, Projects, Process, Profile, Contact
-│  ├─ controls/   Selectores de idioma y de tema
-│  ├─ demos/      Pantalla de demos interactivas y una demo por proyecto (se descargan al abrirlas)
-│  └─ ui/         Botones, tarjetas, etiquetas e íconos
-├─ i18n/          Idioma activo (localStorage + idioma del navegador)
-├─ theme/         Tema activo (claro / oscuro / automático)
-├─ hooks/         Sección visible, scroll, media queries y disponibilidad del CV
-├─ lib/           Utilidades (localStorage, unión de clases, rutas #demo-… de las demos)
-└─ index.css      Tailwind, paleta de colores y estilos base
-public/           Archivos estáticos: favicon y el PDF del CV (cv-jaime-calderon.pdf)
-privado/          Plan para proteger tu POS y borradores de contratos (no se sube a git)
-LICENSE           Todos los derechos reservados: nadie puede reusar el código ni los textos del sitio
+│  ├─ layout/      Menú, pie de página y contenedor de sección
+│  ├─ sections/    Una sección del sitio por archivo
+│  ├─ demos/       Pantalla de demos y una carpeta por demo
+│  ├─ controls/    Selectores de idioma y de tema
+│  └─ ui/          Botones, tarjetas, etiquetas e íconos
+├─ i18n/  theme/   Idioma y tema activos
+├─ hooks/  lib/    Utilidades pequeñas
+└─ index.css       Paleta de colores y estilos base
 ```
+
+La explicación completa, con cómo viajan los datos y cómo agregar una sección o una demo, está en
+la [guía del código](docs/GUIA-DEL-CODIGO.md).
+
+## Licencia
+
+Todos los derechos reservados (ver [LICENSE](LICENSE)). El código está publicado para que se pueda
+ver, no para reutilizarlo. Las demos son simulaciones con datos ficticios: no contienen el código
+ni la información de los sistemas reales que representan.
