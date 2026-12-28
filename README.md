@@ -45,6 +45,10 @@ Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto e
   trae `what` (lo que pasa), `why` (por qué está bueno) y `gain` (lo que gana el negocio). Las
   miniaturas son la misma demo en pequeño: se actualizan solas. Enlace directo:
   `/#demo-punto-de-venta/caracteristicas`.
+- **Demo de la agenda de citas** (proyecto de ejemplo): servicios, paquetes, clientes y citas ficticias en
+  `bookingDemoData` de `demo-data.ts`; nombres y textos en `demos.apps.booking`. Las fechas son las
+  reales (hoy y los 6 días que siguen); la hora de la demo es fija (12:30). Los pasos 1 y 2 se ven en
+  celular y los otros tres en ventana (`frameFor` en `demo-screens.ts`). Enlace: `/#demo-citas`.
 - **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
 - **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
 - **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.

@@ -14,14 +14,18 @@ const covers = [
   'from-violet-600 via-indigo-600 to-blue-600',
   'from-indigo-700 via-blue-600 to-sky-500',
   'from-purple-700 via-violet-600 to-indigo-500',
+  'from-blue-700 via-indigo-600 to-violet-500',
 ]
 
 export function Projects() {
   const t = useContent()
+  const count = t.projects.items.length
+  // En tres columnas, 4 o 7 proyectos dejarían una tarjeta sola abajo: con 4, mejor 2 × 2.
+  const columns = count % 3 === 1 && count % 2 === 0 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
 
   return (
     <Section id={sectionIds.projects} heading={t.projects} tone="alt">
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul className={cn('grid gap-6 md:grid-cols-2', columns)}>
         {t.projects.items.map((project, index) => (
           <li
             key={project.title}

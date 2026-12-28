@@ -9,7 +9,7 @@ import { showDemoView, switchDemo, useDemoView } from '../../lib/demo-route.ts'
 import { buttonClasses } from '../ui/button-styles.ts'
 import { DemoFeatures } from './DemoFeatures.tsx'
 import { DemoFrame } from './DemoFrame.tsx'
-import { demoFrames, demoScreens } from './demo-screens.ts'
+import { demoScreens, frameFor } from './demo-screens.ts'
 
 const views: readonly DemoView[] = ['demo', 'features']
 const viewIcons = { demo: MousePointerClick, features: Sparkles } as const
@@ -167,7 +167,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
           </div>
 
           <div className="min-w-0">
-            <DemoFrame variant={demoFrames[app]} title={windowTitle}>
+            <DemoFrame variant={frameFor(app, step)} title={windowTitle}>
               <Screen step={step} goTo={setStep} />
             </DemoFrame>
 

@@ -6,7 +6,7 @@ import type { DemoId } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { DemoFrame } from './DemoFrame.tsx'
 import { demoButton } from './demo-shared.ts'
-import { demoFrames, demoScreens } from './demo-screens.ts'
+import { demoScreens, frameFor } from './demo-screens.ts'
 
 interface DemoFeaturesProps {
   app: DemoId
@@ -169,7 +169,7 @@ interface StepPreviewProps {
 function StepPreview({ app, step, label, onOpen }: StepPreviewProps) {
   const t = useContent().demos
   const Screen = demoScreens[app]
-  const variant = demoFrames[app]
+  const variant = frameFor(app, step)
   const boxRef = useRef<HTMLDivElement>(null)
   const { width, height } = useElementSize(boxRef)
 

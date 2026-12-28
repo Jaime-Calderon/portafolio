@@ -68,6 +68,7 @@ export const navOrder: readonly NavKey[] = [
 export const demoIds = {
   pos: 'demo-punto-de-venta',
   production: 'demo-produccion',
+  booking: 'demo-citas',
   rewards: 'demo-recompensas',
 } as const satisfies Record<DemoId, string>
 
@@ -75,4 +76,4 @@ export const demoIds = {
 export const demoFeaturesSlug = 'caracteristicas'
 
 /** Orden de las demos en su pantalla. */
-export const demoOrder: readonly DemoId[] = ['pos', 'production', 'rewards']
+export const demoOrder: readonly DemoId[] = ['pos', 'production', 'booking', 'rewards']

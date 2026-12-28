@@ -91,7 +91,8 @@ export function DemoScreen() {
             </div>
             <p className="mt-3 max-w-2xl text-muted">{t.description}</p>
 
-            <fieldset className="mt-8">
+            {/* min-w-0: un fieldset no se encoge más que su contenido, y en celular la fila se desliza de lado. */}
+            <fieldset className="mt-8 min-w-0">
               <legend className="sr-only">{t.appsLabel}</legend>
               {/* En celular se desliza de lado; py-3/-my-3 deja aire para que no se recorte la sombra. */}
               <div className="-mx-4 -my-3 flex gap-2 overflow-x-auto px-4 py-3 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:p-0">
