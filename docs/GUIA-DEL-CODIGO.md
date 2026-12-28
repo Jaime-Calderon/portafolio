@@ -10,7 +10,7 @@ El sitio tiene tres capas, y cada una solo habla con la de abajo:
 1. **Contenido** (`src/content/`): todos los textos en los dos idiomas y los números ficticios.
    No tiene nada de pantalla.
 2. **Estado global** (`src/i18n/` y `src/theme/`): qué idioma y qué tema están activos.
-3. **Componentes** (`src/components/`): dibujan la página. Leen sus textos con `useContent()` y
+3. **Pantallas** (`src/pages/` y `src/components/`): dibujan el sitio. Leen sus textos con `useContent()` y
    nunca traen texto escrito a mano.
 
 Así, cambiar una frase nunca obliga a tocar un componente, y agregar un idioma solo pide una
@@ -23,7 +23,7 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
   └─ main.tsx   Carga la tipografía y los estilos y monta todo dentro de:
      ├─ LanguageProvider   idioma activo (guardado en el navegador o el del sistema)
      └─ ThemeProvider      tema activo (claro, oscuro o el del sistema)
-        └─ App.tsx         menú, las ocho secciones, pie de página, las demos y la página "Cotizar"
+        └─ App.tsx         el menú y las cinco páginas
 ```
 
 ## Contenido: `src/content/`
@@ -31,8 +31,8 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
 | Ruta | Qué tiene |
 | ---- | --------- |
 | `index.ts` | La única puerta de entrada: los componentes importan de aquí y de ningún otro archivo. |
-| `site.ts` | Lo que no se traduce: nombre, correo, GitHub, CV, lenguajes de programación y anclas de las secciones. |
-| `es/`, `en/` | Los textos de cada idioma. `sections.ts` tiene las secciones del sitio; `quote.ts`, la página "Cotizar"; `demos.ts`, la pantalla de demos; y hay un archivo por demo. `index.ts` los junta. |
+| `site.ts` | Lo que no se traduce: nombre, correo, GitHub, CV, lenguajes de programación y las direcciones de páginas y secciones. |
+| `es/`, `en/` | Los textos de cada idioma, un archivo por página: `sections.ts` (el menú y la principal), `included.ts`, `faq.ts`, `quote.ts` y `demos.ts`, más uno por demo. `index.ts` los junta. |
 | `types/` | La forma que deben tener los textos. Si un idioma no tiene un texto, el proyecto no compila. |
 | `pricing.ts` | Los precios de "Cotizar": mínimos, tamaños de los extras, pasar los datos que ya tienen, factor, ancho del rango, tiempo y mensualidad. Solo números. |
 | `demo-data/` | Números ficticios (ventas, citas, clientes). No se traducen; los nombres van en `es/` y `en/`, en el mismo orden. |
@@ -43,35 +43,62 @@ igual al de su tipo, para encontrar rápido cada pantalla.
 **Para cambiar un texto:** búscalo en `es/` y en `en/` y cámbialo en los dos.
 **Para agregar un campo:** agrégalo en `types/` y TypeScript te marca los dos idiomas donde falta.
 
-## Componentes: `src/components/`
+## Dónde va cada archivo
 
-| Carpeta | Qué tiene |
-| ------- | --------- |
-| `layout/` | Menú fijo (`Header`), pie de página, `Section`, el contenedor con título que usan todas las secciones, y `PageView`, el marco de las otras páginas (demos y "Cotizar"). |
-| `sections/` | Una sección por archivo, en el orden de la página: `Hero`, `About`, `Services`, `Projects`, `Included` ("Qué incluye"), `Profile`, `Faq`, `Contact`. |
-| `quote/` | La página "Cotizar". |
-| `controls/` | Botones de idioma y de tema. |
-| `ui/` | Piezas pequeñas: botones, tarjetas, etiquetas, íconos. |
-| `demos/` | La pantalla de demos y una carpeta por demo. |
+```text
+src/pages/         Una carpeta por página, con todo lo que solo usa esa página
+├─ home/           La principal: una sección por archivo y PageTeaser, el resumen que lleva a otra página
+├─ included/       "Qué incluye"
+├─ demos/          Las demos, con una carpeta por demo
+├─ faq/            Preguntas frecuentes
+└─ quote/          "Cotizar"; sus pasos están en steps/
+src/components/    Solo lo que usan varias páginas
+├─ layout/         El menú y los marcos: PageView y PageHeader (páginas), Section (secciones) y Footer
+├─ controls/       Botones de idioma y de tema
+└─ ui/             Piezas pequeñas: botones, tarjetas, etiquetas, íconos
+src/hooks/         Lógica de React que usan varias páginas
+src/lib/           Utilidades sin pantalla: direcciones, Firebase, guardar en el navegador
+```
+
+Para que siga ordenado:
+
+1. **¿Lo usa una sola página?** Va en la carpeta de esa página. **¿Lo usan dos o más?** Va en `components/`,
+   `hooks/` o `lib/`. Una página nunca importa de la carpeta de otra.
+2. **Un archivo hace una sola cosa** y se llama como lo que exporta (`FaqPage.tsx` exporta `FaqPage`). Si pasa
+   de unas 300 líneas, o si necesitas una "y" para decir qué hace, pártelo.
+3. **Los cálculos van aparte de la pantalla,** en un `*-model.ts` que se puede probar sin abrir el navegador.
+4. **Si copias y pegas el mismo diseño por segunda vez,** conviértelo en una pieza de `ui/` o `layout/`.
+5. **Los imports van siempre en el mismo orden:** paquetes, lo compartido y al final los vecinos.
 
 ## Las páginas y el menú
 
-El sitio tiene tres páginas: la principal con sus secciones, las demos (`#demo-…`) y "Cotizar"
-(`#cotizar`). El menú es el mismo en todas y marca dónde estás. `src/lib/hash.ts` avisa cuando cambia la
-dirección y `usePage` (`src/hooks/`) dice qué página toca. La principal se queda atrás, sin recibir foco
-ni clics, y por eso conserva su posición al regresar.
+| Página | Dirección | Archivo |
+| ------ | --------- | ------- |
+| Principal | `#inicio` y las de sus secciones | `home/HomePage.tsx` |
+| Qué incluye | `#que-incluye` | `included/IncludedPage.tsx` |
+| Demos | `#demo-…` | `demos/DemosPage.tsx` |
+| Preguntas frecuentes | `#preguntas` | `faq/FaqPage.tsx` |
+| Cotizar | `#cotizar` | `quote/QuotePage.tsx` |
 
-Las secciones del menú están en `navOrder` (`site.ts`). Las preguntas frecuentes (`#preguntas`) no van ahí
-porque el menú ya está lleno: se llega desde el pie de página y desde el final de "Qué incluye".
+`src/lib/page-route.ts` dice qué página toca (`usePage`) y a dónde lleva cada enlace (`pageHref`). La principal
+se queda atrás, sin recibir foco ni clics, y por eso conserva su lugar al regresar. Con un enlace las otras
+páginas empiezan arriba; con el botón "atrás" siguen donde estaban (`src/lib/hash.ts` sabe cuál de los dos fue).
 
-- **Para cambiar una pregunta:** `faq.items` en `sections.ts`, en los dos idiomas. La mensualidad llega de
+El menú es el mismo en todas. `useNavLinks` junta los enlaces; `DesktopNav` y `MobileMenu` los dibujan. En
+computadora, las secciones de la principal salen al abrir "Inicio".
+
+- **Para cambiar una pregunta:** `items` en `faq.ts`, en los dos idiomas. La mensualidad llega de
   `pricing.ts`; no la escribas a mano.
-- **Para cambiar los pasos de trabajo:** `included.workflow.steps`. Los mismos salen al final del resumen de
-  "Cotizar", menos el primero ("Cotiza"), porque ahí la persona ya lo hizo.
+- **Para cambiar los pasos de trabajo:** `workflow.steps` en `included.ts`. Los mismos salen al final del resumen
+  de "Cotizar", menos el primero ("Cotiza"), porque ahí la persona ya lo hizo.
+- **Para cambiar el resumen que sale en la principal:** `teaser`, en esos mismos dos archivos.
+- **Para agregar una página:** su dirección en `pageIds` y `pageTitleIds` (`site.ts`), en `page-route.ts` y en
+  `useNavLinks`; sus textos en `types/`, `es/` y `en/`; y su carpeta en `pages/` con `PageView` y `PageHeader`.
+  Después súmala a `App.tsx`.
 
 ## Cómo funciona "Cotizar"
 
-Se abre con `#cotizar` (`src/lib/quote-route.ts`), se descarga sola al abrirse y sigue montada al
+Está en `src/pages/quote/`. Se descarga sola al abrirse y sigue montada al
 cerrarla, para que nadie pierda su lista por salir a ver una demo.
 
 Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos caminos (`stepsFor` en
@@ -83,16 +110,18 @@ Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos cam
 
 | Archivo | Qué hace |
 | ------- | -------- |
-| `QuoteForm.tsx` | Guarda todo el estado, pasa de un paso a otro, valida y envía. |
+| `QuoteForm.tsx` | Guarda todo el estado, pasa de un paso a otro y envía. |
 | `quote-model.ts` | Las reglas y el cálculo, sin nada de pantalla. Cada cambio devuelve la selección nueva y lo que tuvo que quitar. Sus pruebas están en `tests/` (`npm test`). |
-| `QuoteBuilder.tsx` | El proyecto: quién la usa, las tres columnas y "¿No encuentras lo que buscas?". Las funciones de cada enfoque se despliegan de una en una, y en pantallas angostas también las columnas. |
-| `LookStep.tsx`, `ReviewStep.tsx` | El diseño que se imagina, y lo que necesita quien ya tiene plataforma. |
-| `DataQuestion.tsx` | Si necesita que pases su información actual y dónde la tiene. Es la misma pregunta en los dos caminos. |
-| `BusinessStep.tsx` | Para qué negocio es, cuánto tarda normalmente y la fecha, si lo necesita antes. |
-| `QuoteTotal.tsx`, `RollingNumber.tsx` | La barra de abajo y el rango con números de contador. |
-| `QuoteSummary.tsx` | Lo que quiere, cuánto costaría, lo que falta cotizar, las condiciones y lo que sigue. |
-| `QuoteThanks.tsx` | La pantalla de gracias: a qué correo escribes, el resumen y qué llevar a la videollamada. |
+| `quote-message.ts` | Revisa que no falte nada en cada paso y arma el mensaje que se guarda. |
 | `quote-text.ts` | Convierte la selección en textos para la barra, el resumen y el correo de respaldo. |
+| `QuoteTotal.tsx`, `RollingNumber.tsx` | La barra de abajo y el rango con números de contador. |
+| `QuoteThanks.tsx` | La pantalla de gracias: a qué correo escribes, el resumen y qué llevar a la videollamada. |
+| `steps/ProjectStep.tsx` | El proyecto: quién la usa y las tres columnas (`ProjectColumn`). Las funciones de cada enfoque (`FunctionGroup`) se despliegan de una en una, y en pantallas angostas también las columnas. `WishBox` es "¿No encuentras lo que buscas?". |
+| `steps/LookStep.tsx`, `steps/ReviewStep.tsx` | El diseño que se imagina, y lo que necesita quien ya tiene plataforma. |
+| `steps/DataQuestion.tsx` | Si necesita que pases su información actual y cómo la tiene; "Otro" pide que lo escriba. Es la misma pregunta en los dos caminos. |
+| `steps/BusinessStep.tsx` | Para qué negocio es, cuánto tarda normalmente y la fecha, si lo necesita antes. |
+| `steps/DetailsStep.tsx` | Nombre, correo y mensaje. |
+| `steps/SummaryStep.tsx` | Lo que quiere, cuánto costaría, lo que falta cotizar, las condiciones y lo que sigue. |
 
 - **Para cambiar un precio:** `pricing.ts`. Para mover todos a la vez, cambia `factor`.
 - **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio.
@@ -101,7 +130,8 @@ Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos cam
 - **Para agregar un extra:** súmalo a `QuoteExtra` (`types/quote.ts`), a su enfoque en `pricing.ts`, a los
   textos de los dos idiomas y a la lista de `firestore.rules`.
 - **Lo que se guarda** es `ContactMessage` (`src/lib/firebase.ts`). Si cambia, cambia también
-  `firestore.rules`: rechaza cualquier campo que no conozca.
+  `firestore.rules`, incluido su número de campos: rechaza lo que no conozca. Firebase también rechaza un mensaje
+  si revisarlo pasa de 1,000 operaciones, y uno con todo elegido anda cerca: prueba siempre ese caso.
 - **Sin Firebase configurado,** `npm run dev` finge el envío y lo dice en pantalla. Ya publicado, o si falla
   el guardado, sale un aviso con un enlace para mandar lo mismo por correo.
 
@@ -114,7 +144,7 @@ Las demos se abren con la dirección: `#demo-punto-de-venta`, `#demo-citas`, etc
 dirección, así funcionan el botón de atrás del navegador y los enlaces directos.
 
 ```text
-DemoScreen      La página de demos. Se abre cuando la dirección es #demo-…
+DemosPage       La página de demos. Se abre cuando la dirección es #demo-…
   └─ DemoTour   Se descarga solo al abrir una demo. Pestañas "Demo" y "Características":
      ├─ Demo             pasos a un lado y la app dentro de su marco (ventana o celular)
      └─ DemoFeatures     una tarjeta por pantalla, con una miniatura en vivo de la misma demo
@@ -123,10 +153,10 @@ DemoScreen      La página de demos. Se abre cuando la dirección es #demo-…
 - `demo-screens.ts` es el registro: qué componente es cada demo y qué marco usa en cada paso.
 - `DemoFrame.tsx` dibuja la ventana o el celular. Tiene la misma estructura en los dos casos,
   para que la demo no se reinicie al cambiar de marco (la agenda pasa del celular a la ventana).
-- `demo-shared.ts` tiene lo que usan todas las demos: los formatos de dinero y porcentajes y los
-  estilos de botones.
-- `charts.tsx` tiene las gráficas: tarjetas de cifras, columnas, barras ordenadas y barra
-  dividida. Todas usan los mismos tres colores, revisados para daltonismo.
+- `demo-shared.ts` tiene los estilos de botones y campos de todas las demos. Los formatos de dinero y
+  porcentajes son de todo el sitio: `src/hooks/useFormatters.ts`.
+- `charts.tsx` y `ColumnChart.tsx` tienen las gráficas: tarjetas de cifras, barras ordenadas, barra dividida y
+  columnas. Todas usan los mismos tres colores, revisados para daltonismo.
 
 ### Cada demo
 
@@ -135,7 +165,7 @@ Las cuatro carpetas (`pos/`, `production/`, `booking/`, `rewards/`) siguen la mi
 | Archivo | Qué hace |
 | ------- | -------- |
 | `PosDemo.tsx` (`ProductionDemo`, `BookingDemo`, `RewardsDemo`) | Guarda el estado que comparten todos los pasos, define las acciones y elige qué pantalla mostrar. |
-| Un archivo por pantalla (`PosOrder`, `PosKitchen`…) | Solo dibuja. Recibe datos y funciones; no guarda nada importante. |
+| Un archivo por pantalla (`PosOrder`, `PosKitchen`…) y por pieza grande (`PosMovements`, `BookingAppointment`…) | Solo dibuja. Recibe datos y funciones; no guarda nada importante. |
 | `*-model.ts` | Las reglas y los cálculos, sin nada de pantalla (horarios que caben, totales, cambio en efectivo…). |
 | `*-ui.tsx` | Piezas pequeñas que se repiten en varias pantallas de esa demo (solo producción y citas lo necesitan). |
 
@@ -148,7 +178,7 @@ la agenda y en el dinero del día.
 1. Agrega su id en `DemoId` (`types/demos.ts`), su dirección en `demoIds` y su lugar en
    `demoOrder` (`site.ts`).
 2. Crea su tipo en `types/` y sus textos en `es/` y `en/`, y súmalos en `demos.ts`.
-3. Crea su carpeta en `components/demos/` con la forma de arriba y regístrala en `demo-screens.ts`.
+3. Crea su carpeta en `pages/demos/` con la forma de arriba y regístrala en `demo-screens.ts`.
 4. En `projects.items`, ponle `demo: 'su-id'` al proyecto que la abre.
 
 ## Estilos

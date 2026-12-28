@@ -8,8 +8,10 @@ claro, oscuro y automático.
 
 ## Lo que tiene
 
-- **Secciones:** portada, sobre mí, servicios, proyectos, qué incluye y cómo trabajo, perfil
-  (formación, experiencia, habilidades y certificaciones), preguntas frecuentes y contacto.
+- **Página principal:** portada, sobre mí, servicios, proyectos, perfil (formación, experiencia, habilidades
+  y certificaciones) y contacto.
+- **Qué incluye** y **preguntas frecuentes:** lo que recibe el cliente, cómo trabajo y las dudas de siempre,
+  cada una en su página.
 - **Bilingüe:** se cambia de idioma sin recargar. La primera vez toma el idioma del navegador y
   después recuerda el que elegiste.
 - **Tema claro, oscuro y automático:** morado oscuro con tonos azules de noche y azul-blanco de día.
@@ -38,7 +40,8 @@ npm run dev
 ```
 
 Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejemplo
-<http://localhost:5173/#demo-citas>, y el cotizador está en <http://localhost:5173/#cotizar>.
+<http://localhost:5173/#demo-citas>, y las otras páginas están en
+`#que-incluye`, `#preguntas` y `#cotizar`.
 
 | Comando           | Qué hace                                                               |
 | ----------------- | ---------------------------------------------------------------------- |
@@ -64,14 +67,13 @@ en Firebase Hosting: `npm run build` y luego `firebase deploy`.
 ```text
 src/
 ├─ content/        Todos los textos y datos: ningún componente trae texto escrito a mano
-│  ├─ es/  en/     Textos de cada idioma: un archivo por sección del sitio y uno por demo
+│  ├─ es/  en/     Textos de cada idioma: un archivo por página y uno por demo
 │  ├─ types/       La forma de los textos (si falta uno en algún idioma, no compila)
 │  ├─ demo-data/   Números ficticios de las demos, cuadrados entre sí
 │  └─ site.ts      Lo que no se traduce: nombre, correo, enlaces
-├─ components/
-│  ├─ layout/      Menú, pie de página y contenedor de sección
-│  ├─ sections/    Una sección del sitio por archivo
-│  ├─ demos/       Pantalla de demos y una carpeta por demo
+├─ pages/          Una carpeta por página: home, included, demos, faq y quote
+├─ components/     Solo lo que comparten varias páginas
+│  ├─ layout/      Menú, pie de página y los marcos de páginas y secciones
 │  ├─ controls/    Selectores de idioma y de tema
 │  └─ ui/          Botones, tarjetas, etiquetas e íconos
 ├─ i18n/  theme/   Idioma y tema activos
@@ -79,7 +81,7 @@ src/
 └─ index.css       Paleta de colores y estilos base
 ```
 
-La explicación completa, con cómo viajan los datos y cómo agregar una sección o una demo, está en
+La explicación completa, con cómo viajan los datos, dónde va cada archivo y cómo agregar una página o una demo, está en
 la [guía del código](docs/GUIA-DEL-CODIGO.md).
 
 ## Licencia
