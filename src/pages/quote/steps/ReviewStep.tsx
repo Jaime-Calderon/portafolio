@@ -13,7 +13,7 @@ export function ReviewStep({
 }: {
   id: string
   answers: Answers
-  errors: { need?: string; data?: string }
+  errors: { need?: string; data?: string; dataOther?: string }
   onChange: <K extends 'need' | 'link' | 'data'>(key: K, value: Answers[K]) => void
 }) {
   const content = useContent().quote
@@ -46,7 +46,7 @@ export function ReviewStep({
         id={id}
         data={answers.data}
         optional={content.optional}
-        error={errors.data}
+        errors={errors}
         onChange={(data) => onChange('data', data)}
       />
     </div>

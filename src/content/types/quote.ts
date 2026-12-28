@@ -46,7 +46,7 @@ export interface QuoteWish {
 }
 
 /** Dónde tiene hoy la información que quiere pasar a la plataforma nueva. */
-export type DataSource = 'sheets' | 'system' | 'paper'
+export type DataSource = 'sheets' | 'system' | 'paper' | 'other'
 
 /** Lo que falta elegir para poder mostrar el rango. */
 export type QuoteMissing = 'platform' | 'focus'
@@ -175,6 +175,8 @@ export interface QuoteContent {
     options: Record<DataSource, string>
     /** Las mismas opciones, para la barra y la lista de "por cotizar". */
     items: Record<DataSource, string>
+    /** Campo que sale al elegir "Otro". */
+    other: FieldText
   }
 
   // ─── Diseño ───
@@ -279,6 +281,7 @@ export interface QuoteContent {
     focus: string
     other: string
     data: string
+    dataOther: string
     pickOne: string
     required: string
     email: string

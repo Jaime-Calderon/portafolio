@@ -80,7 +80,7 @@ export const pricing: Pricing = {
   },
 
   // Excel tiene precio fijo hasta `sheetRows` filas ordenadas. Lo demás se revisa antes de cotizarlo.
-  dataTransfer: { sheets: 1000, system: null, paper: null },
+  dataTransfer: { sheets: 1000, system: null, paper: null, other: null },
   sheetRows: 1000,
 
   // El rango va de la suma a la suma × 1.3, redondeado a 500.

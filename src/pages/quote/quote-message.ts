@@ -10,6 +10,7 @@ type ErrorKey =
   | 'stage'
   | 'need'
   | 'data'
+  | 'dataOther'
   | 'platform'
   | 'focus'
   | 'other'
@@ -27,6 +28,7 @@ export function validate(step: QuoteStep, selection: Selection, a: Answers, t: Q
   // Se pregunta en los dos caminos: quien contestó que sí tiene que decir dónde está su información.
   const asksData = step === 'review' || step === 'look'
   if (asksData && a.data.needed && a.data.sources.length === 0) errors.data = t.errors.data
+  if (asksData && a.data.sources.includes('other') && !a.data.other.trim()) errors.dataOther = t.errors.dataOther
   if (step === 'project') {
     // Sin plataforma la columna de enfoque está bloqueada: se pide primero lo primero.
     if (selection.platforms.length === 0) errors.platform = t.errors.platform
@@ -70,6 +72,7 @@ export function buildMessage(
     wishes: selection.wishes.map(({ text, focus }) => ({ text, focus })),
     moveData: answers.data.needed === null ? 'none' : answers.data.needed ? 'yes' : 'no',
     dataSources: [...answers.data.sources],
+    dataOther: answers.data.sources.includes('other') ? answers.data.other.trim() : '',
     estimate: unsure || isReview ? 'none' : isRange ? 'range' : 'quote',
     total: quote.total,
     min: isRange ? quote.min : 0,

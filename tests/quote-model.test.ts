@@ -16,8 +16,10 @@ import {
   toggleFocus,
   togglePlatform,
   toggleUser,
+  type Answers,
   type Selection,
 } from '../src/pages/quote/quote-model.ts'
+import { buildMessage, validate } from '../src/pages/quote/quote-message.ts'
 import { dataLabel, listItems, toQuoteLabels } from '../src/pages/quote/quote-text.ts'
 import { dictionaries, pricing } from '../src/content/index.ts'
 
@@ -107,23 +109,50 @@ test('el factor también mueve el precio de Excel', () => {
 
 test('contestar "No" borra lo elegido y resta su precio', () => {
   const yes = toggleDataSource(toggleDataSource(answerData(emptyAnswers.data, true), 'paper'), 'sheets')
-  assert.deepEqual(yes, { needed: true, sources: ['sheets', 'paper'] })
+  assert.deepEqual(yes, { needed: true, sources: ['sheets', 'paper'], other: '' })
   const no = answerData(yes, false)
-  assert.deepEqual(no, { needed: false, sources: [] })
+  assert.deepEqual(no, { needed: false, sources: [], other: '' })
   assert.equal(getQuote(workshop, no.sources).total, 8500)
 })
 
 test('la respuesta se lee en la barra y en el resumen', () => {
   const t = dictionaries.es.quote
-  const data = { needed: true, sources: ['sheets', 'system'] } as const
+  const data = { needed: true, sources: ['sheets', 'system'], other: '' } as const
   const chips = (isRange: boolean) =>
     listItems(emptySelection, data, isRange, t).map((item) => [item.id, item.toQuote])
-  assert.deepEqual(chips(true), [['sheets', false], ['system', true]])
-  assert.deepEqual(chips(false), [['sheets', true], ['system', true]])
+  assert.deepEqual(chips(true), [['data-sheets', false], ['data-system', true]])
+  assert.deepEqual(chips(false), [['data-sheets', true], ['data-system', true]])
   assert.deepEqual(toQuoteLabels(emptySelection, data, true, t), ['Pasar datos de otro sistema'])
   assert.equal(dataLabel(data, t), 'Excel o Google Sheets, Otro sistema o app')
-  assert.equal(dataLabel({ needed: false, sources: [] }, t), 'No')
+  assert.equal(dataLabel({ needed: false, sources: [], other: '' }, t), 'No')
   assert.equal(dataLabel(emptyAnswers.data, t), '')
+})
+
+test('"Otro" pide su texto, no suma y queda por cotizar', () => {
+  const t = dictionaries.es.quote
+  const empty: Answers = { ...emptyAnswers, stage: 'idea', data: { needed: true, sources: ['sheets', 'other'], other: '  ' } }
+  assert.deepEqual(validate('look', workshop, empty, t), { dataOther: t.errors.dataOther })
+  assert.deepEqual(validate('look', workshop, { ...empty, data: { ...empty.data, sources: [] } }, t), { data: t.errors.data })
+
+  const answers = { ...empty, data: { ...empty.data, other: ' mensajes de WhatsApp ' } }
+  const quote = getQuote(workshop, answers.data.sources)
+  assert.deepEqual(validate('look', workshop, answers, t), {})
+  assert.equal(quote.total, 9500)
+  assert.deepEqual(toQuoteLabels(workshop, answers.data, true, t), ['Pasar otros datos (mensajes de WhatsApp)'])
+  assert.equal(dataLabel(answers.data, t), 'Excel o Google Sheets, Otro (mensajes de WhatsApp)')
+  assert.equal(buildMessage(workshop, quote, false, answers, 'es').dataOther, 'mensajes de WhatsApp')
+
+  // Si se quita la opción, lo escrito ya no se manda.
+  const without = { ...answers, data: toggleDataSource(answers.data, 'other') }
+  assert.deepEqual(without.data.sources, ['sheets'])
+  assert.equal(buildMessage(workshop, quote, false, without, 'es').dataOther, '')
+})
+
+test('"Otro" en el enfoque y "Otro" en los datos no se confunden en la barra', () => {
+  const data = { needed: true, sources: ['other'], other: 'fotos' } as const
+  const items = listItems(pick({ focuses: ['other'], other: 'rentas' }), data, false, dictionaries.es.quote)
+  assert.deepEqual(items.map((item) => item.label), ['rentas', 'Pasar otros datos (fotos)'])
+  assert.equal(new Set(items.map((item) => item.id)).size, 2)
 })
 
 // ─── Caminos ───

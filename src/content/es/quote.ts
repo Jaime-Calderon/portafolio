@@ -151,12 +151,15 @@ export const quote: QuoteContent = {
       sheets: 'Excel o Google Sheets',
       system: 'Otro sistema o app',
       paper: 'Libreta o papel',
+      other: 'Otro',
     },
     items: {
       sheets: 'Pasar datos de Excel',
       system: 'Pasar datos de otro sistema',
       paper: 'Pasar datos de libreta',
+      other: 'Pasar otros datos',
     },
+    other: { label: 'Escribe cómo la tienes', placeholder: 'Ej. mensajes de WhatsApp o fotos' },
   },
 
   // ─── Diseño ───
@@ -305,6 +308,7 @@ export const quote: QuoteContent = {
     focus: 'Elige al menos un enfoque.',
     other: 'Cuéntame en una frase qué necesitas.',
     data: 'Elige al menos una opción.',
+    dataOther: 'Cuéntame en una frase cómo la tienes.',
     pickOne: 'Elige una opción.',
     required: 'Este campo es obligatorio.',
     email: 'Revisa tu correo, parece que le falta algo.',

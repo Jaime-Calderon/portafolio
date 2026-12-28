@@ -99,7 +99,8 @@ export default function QuoteForm({
 
   const update = <K extends keyof Answers>(key: K, value: Answers[K]) => {
     setAnswers((prev) => ({ ...prev, [key]: value }))
-    setErrors((prev) => ({ ...prev, [key]: undefined }))
+    // La pregunta de sus datos tiene dos avisos: falta elegir y falta escribir.
+    setErrors((prev) => ({ ...prev, [key]: undefined, ...(key === 'data' && { dataOther: undefined }) }))
   }
 
   const goTo = (index: number) => {
@@ -214,7 +215,7 @@ export default function QuoteForm({
             {step === 'review' && (
               <ReviewStep id={id} answers={answers} errors={errors} onChange={update} />
             )}
-            {step === 'look' && <LookStep id={id} answers={answers} error={errors.data} onChange={update} />}
+            {step === 'look' && <LookStep id={id} answers={answers} errors={errors} onChange={update} />}
             {step === 'project' && (
               <ProjectStep
                 id={id}

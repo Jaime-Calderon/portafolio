@@ -49,6 +49,8 @@ export interface ContactMessage {
   /** Si pidió pasar su información actual ('none' si no contestó) y dónde la tiene; solo con 'yes' hay lista. */
   moveData: 'yes' | 'no' | 'none'
   dataSources: DataSource[]
+  /** Lo que escribió en la opción "Otro" de sus datos. */
+  dataOther: string
   /** Lo que vio al final: un rango, "Por cotizar", o nada si no estaba seguro o ya tiene plataforma. */
   estimate: 'range' | 'quote' | 'none'
   /** Suma exacta de lo elegido, en pesos. La persona nunca la ve; en pantalla solo sale el rango. */

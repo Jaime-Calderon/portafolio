@@ -37,6 +37,8 @@ export interface DataTransfer {
   /** null si no contestó. */
   needed: boolean | null
   sources: readonly DataSource[]
+  /** Lo que se escribió en "Otro"; solo cuenta si está elegido. */
+  other: string
 }
 
 /** Todo lo que se contesta fuera de la selección del proyecto. */
@@ -62,7 +64,7 @@ export const emptyAnswers: Answers = {
   stage: null,
   need: '',
   link: '',
-  data: { needed: null, sources: [] },
+  data: { needed: null, sources: [], other: '' },
   style: null,
   notes: '',
   business: '',
@@ -77,7 +79,7 @@ export const emptyAnswers: Answers = {
 export const stageOrder: readonly ContactStage[] = ['idea', 'design', 'existing']
 export const styleOrder: readonly QuoteStyle[] = ['minimal', 'colorful', 'elegant', 'warm', 'serious', 'open']
 
-export const dataSourceOrder: readonly DataSource[] = ['sheets', 'system', 'paper']
+export const dataSourceOrder: readonly DataSource[] = ['sheets', 'system', 'paper', 'other']
 
 export const userOrder: readonly QuoteUser[] = ['employees', 'clients']
 export const platformOrder: readonly QuotePlatform[] = ['web', 'ios', 'android']
@@ -97,7 +99,7 @@ const clientOnly: readonly QuoteFocus[] = ['store', 'payments']
 
 /** Los mismos máximos que revisa firestore.rules. */
 export const wishLimits = { count: 5, text: 120 }
-export const limits = { need: 1000, link: 200, notes: 300, business: 120, name: 80, email: 120, message: 2000 }
+export const limits = { need: 1000, link: 200, dataOther: 120, notes: 300, business: 120, name: 80, email: 120, message: 2000 }
 
 // ─── Selección ───
 
@@ -224,7 +226,7 @@ export function removeWish(selection: Selection, index: number): Selection {
 
 /** Contesta si la necesita. Con "No" se borra lo que había elegido. */
 export function answerData(data: DataTransfer, needed: boolean): DataTransfer {
-  return { needed, sources: needed ? data.sources : [] }
+  return needed ? { ...data, needed } : { needed, sources: [], other: '' }
 }
 
 export function toggleDataSource(data: DataTransfer, source: DataSource): DataTransfer {

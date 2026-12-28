@@ -151,12 +151,15 @@ export const quote: QuoteContent = {
       sheets: 'Excel or Google Sheets',
       system: 'Another system or app',
       paper: 'Notebook or paper',
+      other: 'Other',
     },
     items: {
       sheets: 'Move data from Excel',
       system: 'Move data from another system',
       paper: 'Move data from a notebook',
+      other: 'Move other data',
     },
+    other: { label: 'Tell me how you keep it', placeholder: 'E.g. WhatsApp messages or photos' },
   },
 
   // ─── Diseño ───
@@ -305,6 +308,7 @@ export const quote: QuoteContent = {
     focus: 'Pick at least one focus.',
     other: 'Tell me in one sentence what you need.',
     data: 'Pick at least one option.',
+    dataOther: 'Tell me in one sentence how you keep it.',
     pickOne: 'Pick an option.',
     required: 'This field is required.',
     email: 'Please check your email, something seems to be missing.',

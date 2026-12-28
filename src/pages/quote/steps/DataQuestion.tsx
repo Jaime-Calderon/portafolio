@@ -1,6 +1,6 @@
 import { useContent } from '../../../i18n/useLanguage.ts'
-import { OptionGrid } from '../form-fields.tsx'
-import { answerData, dataSourceOrder, toggleDataSource, type DataTransfer } from '../quote-model.ts'
+import { OptionGrid, TextField } from '../form-fields.tsx'
+import { answerData, dataSourceOrder, limits, toggleDataSource, type DataTransfer } from '../quote-model.ts'
 
 const answerOrder = ['no', 'yes'] as const
 
@@ -9,15 +9,15 @@ export function DataQuestion({
   id,
   data,
   optional,
-  error,
+  errors,
   onChange,
 }: {
-  /** Prefijo de los ids: si falta elegir, el formulario manda el foco a `${id}-data`. */
+  /** Prefijo de los ids: si falta algo, el formulario manda el foco a `${id}-data` o `${id}-dataOther`. */
   id: string
   data: DataTransfer
   /** "Opcional", donde el paso no lo dice ya en su encabezado. */
   optional?: string
-  error?: string
+  errors: { data?: string; dataOther?: string }
   onChange: (data: DataTransfer) => void
 }) {
   const t = useContent().quote.data
@@ -55,13 +55,25 @@ export function DataQuestion({
           <OptionGrid
             type="checkbox"
             id={`${id}-data`}
-            className="sm:grid-cols-3"
             order={dataSourceOrder}
             textOf={(source) => ({ label: t.options[source] })}
             isChecked={(source) => data.sources.includes(source)}
             onToggle={(source) => onChange(toggleDataSource(data, source))}
-            error={error}
+            error={errors.data}
           />
+          {data.sources.includes('other') && (
+            <div className="mt-4 motion-safe:animate-fade-up">
+              <TextField
+                id={`${id}-dataOther`}
+                label={t.other.label}
+                placeholder={t.other.placeholder}
+                value={data.other}
+                maxLength={limits.dataOther}
+                onChange={(other) => onChange({ ...data, other })}
+                error={errors.dataOther}
+              />
+            </div>
+          )}
         </fieldset>
       )}
     </fieldset>

@@ -33,10 +33,8 @@ service cloud.firestore {
     function funcionValida(lista, i) {
       return lista.size() <= i
         || (lista[i].keys().hasOnly(['text', 'focus'])
-          && lista[i].keys().hasAll(['text', 'focus'])
           && textoObligatorio(lista[i].text, 120)
-          && lista[i].focus in ['internal', 'admin', 'pos', 'loyalty', 'agenda', 'store',
-                                'payments', 'none']);
+          && lista[i].focus.matches('internal|admin|pos|loyalty|agenda|store|payments|none'));
     }
 
     function proyectoValido(m) {
@@ -56,11 +54,12 @@ service cloud.firestore {
         && funcionValida(m.wishes, 3) && funcionValida(m.wishes, 4);
     }
 
-    // Solo quien contestó que sí dice dónde tiene su información.
+    // Solo quien contestó que sí dice cómo tiene su información; "Otro" siempre lleva su texto.
     function datosValidos(m) {
       return m.moveData in ['yes', 'no', 'none']
-        && listaDe(m.dataSources, ['sheets', 'system', 'paper'])
-        && (m.moveData == 'yes' ? m.dataSources.size() > 0 : m.dataSources.size() == 0);
+        && listaDe(m.dataSources, ['sheets', 'system', 'paper', 'other'])
+        && (m.moveData == 'yes' ? m.dataSources.size() > 0 : m.dataSources.size() == 0)
+        && ('other' in m.dataSources ? textoObligatorio(m.dataOther, 120) : m.dataOther == '');
     }
 
     function disenoValido(m) {
@@ -98,17 +97,15 @@ service cloud.firestore {
 
     // ─── Mensaje completo ───
 
+    // Los 30 campos, ni uno más ni uno menos. Se cuentan en lugar de repetir la lista: Firebase
+    // rechaza el mensaje si revisarlo pasa de 1,000 operaciones, y uno con todo elegido anda cerca.
     function mensajeValido(m) {
-      return m.keys().hasOnly(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
-                               'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes', 'moveData', 'dataSources',
-                               'estimate', 'total', 'min', 'max', 'monthly', 'weeksMin', 'weeksMax',
-                               'style', 'designNotes', 'business', 'neededBy', 'name', 'email', 'message',
-                               'language', 'createdAt'])
-        && m.keys().hasAll(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
-                            'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes', 'moveData', 'dataSources',
-                            'estimate', 'total', 'min', 'max', 'monthly', 'weeksMin', 'weeksMax',
-                            'style', 'designNotes', 'business', 'neededBy', 'name', 'email', 'message',
-                            'language', 'createdAt'])
+      return m.keys().size() == 30
+        && m.keys().hasOnly(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
+                             'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes',
+                             'moveData', 'dataSources', 'dataOther', 'estimate', 'total', 'min', 'max',
+                             'monthly', 'weeksMin', 'weeksMax', 'style', 'designNotes', 'business',
+                             'neededBy', 'name', 'email', 'message', 'language', 'createdAt'])
         && m.stage in ['idea', 'design', 'existing']
         && proyectoValido(m)
         && datosValidos(m)

@@ -1,4 +1,4 @@
-import { pricing, site, type Content, type QuoteContent } from '../../content/index.ts'
+import { pricing, site, type Content, type DataSource, type QuoteContent } from '../../content/index.ts'
 import type { ContactMessage } from '../../lib/firebase.ts'
 import { dataToQuote, extrasOf, type Answers, type DataTransfer, type Selection } from './quote-model.ts'
 
@@ -13,10 +13,16 @@ export interface ListItem {
   toQuote?: boolean
 }
 
+/** En "Otro" se agrega lo que escribió la persona: "Otro (mensajes de WhatsApp)". */
+function withOther(names: Record<DataSource, string>, source: DataSource, other: string): string {
+  const text = source === 'other' ? other.trim() : ''
+  return text ? `${names[source]} (${text})` : names[source]
+}
+
 /** Todo lo elegido, en una sola lista corta. El dueño no sale porque siempre está. */
 export function listItems(
   selection: Selection,
-  { sources }: DataTransfer,
+  { sources, other }: DataTransfer,
   isRange: boolean,
   t: QuoteContent,
 ): ListItem[] {
@@ -39,7 +45,8 @@ export function listItems(
   )
   const pending = dataToQuote(sources, isRange)
   for (const source of sources) {
-    items.push({ id: source, label: t.data.items[source], toQuote: pending.includes(source) })
+    const label = withOther(t.data.items, source, other)
+    items.push({ id: `data-${source}`, label, toQuote: pending.includes(source) })
   }
   return items
 }
@@ -87,21 +94,21 @@ export function wishLabels(selection: Selection, t: QuoteContent): string[] {
 }
 
 /** Lo que contestó sobre su información actual: dónde la tiene, "No", o vacío si no contestó. */
-export function dataLabel({ needed, sources }: DataTransfer, t: QuoteContent): string {
+export function dataLabel({ needed, sources, other }: DataTransfer, t: QuoteContent): string {
   if (needed === null) return ''
-  return needed ? sources.map((source) => t.data.options[source]).join(', ') : t.data.no
+  return needed ? sources.map((source) => withOther(t.data.options, source, other)).join(', ') : t.data.no
 }
 
 /** Lo que no tiene precio: el enfoque "Otro", las funciones pedidas con palabras y los datos sin precio fijo. */
 export function toQuoteLabels(
   selection: Selection,
-  { sources }: DataTransfer,
+  { sources, other }: DataTransfer,
   isRange: boolean,
   t: QuoteContent,
 ): string[] {
-  const other = selection.focuses.includes('other') ? selection.other.trim() : ''
-  const data = dataToQuote(sources, isRange).map((source) => t.data.items[source])
-  return [...(other ? [other] : []), ...wishLabels(selection, t), ...data]
+  const focus = selection.focuses.includes('other') ? selection.other.trim() : ''
+  const data = dataToQuote(sources, isRange).map((source) => withOther(t.data.items, source, other))
+  return [...(focus ? [focus] : []), ...wishLabels(selection, t), ...data]
 }
 
 /** "15 de enero de 2027". */
@@ -168,9 +175,10 @@ export function buildMailto(
     const pending = dataToQuote(data.dataSources, data.estimate === 'range')
     lines.push(
       `${labels.data}:`,
-      ...data.dataSources.map(
-        (source) => `- ${t.data.options[source]}${pending.includes(source) ? ` (${t.total.toQuote})` : ''}`,
-      ),
+      ...data.dataSources.map((source) => {
+        const label = withOther(t.data.options, source, data.dataOther)
+        return `- ${label}${pending.includes(source) ? ` (${t.total.toQuote})` : ''}`
+      }),
     )
   }
   if (data.stage !== 'existing') lines.push(`${labels.estimate}: ${estimate}`)

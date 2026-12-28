@@ -8,20 +8,20 @@ import { StyleCard } from './StyleCard.tsx'
 interface LookStepProps {
   id: string
   answers: Answers
-  /** Falta decir dónde tiene su información. */
-  error?: string
+  /** Lo que falta decir de su información. */
+  errors: { data?: string; dataOther?: string }
   onChange: <K extends keyof Answers>(key: K, value: Answers[K]) => void
 }
 
 /** Paso opcional: sus datos actuales y el diseño. Si ya tiene un diseño, no se le pregunta la estética. */
-export function LookStep({ id, answers, error, onChange }: LookStepProps) {
+export function LookStep({ id, answers, errors, onChange }: LookStepProps) {
   const content = useContent().quote
   const t = content.look
   const kind = answers.stage === 'design' ? 'design' : 'idea'
 
   return (
     <div className="grid gap-8">
-      <DataQuestion id={id} data={answers.data} error={error} onChange={(data) => onChange('data', data)} />
+      <DataQuestion id={id} data={answers.data} errors={errors} onChange={(data) => onChange('data', data)} />
 
       {kind === 'idea' && (
         <fieldset aria-labelledby={`${id}-style-title`} className="min-w-0">
