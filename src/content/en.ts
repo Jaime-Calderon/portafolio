@@ -306,37 +306,89 @@ export const en: Content = {
     next: 'Next',
     nextApp: (name) => `Next: ${name}`,
     loading: 'Loading the demo…',
+    viewsLabel: 'Demo view',
+    views: { demo: 'Demo', features: 'Features' },
+    whatLabel: 'What happens',
+    whyLabel: 'Why it’s good',
+    gainLabel: 'What your business gets',
+    tryStep: 'Try it in the demo',
+    cta: {
+      title: 'Can you picture something like this in your business?',
+      description:
+        'We’ll talk over a video call about how you work, and I’ll send you a proposal with clear packages. I adapt it to your business, not the other way around.',
+      contact: 'Let’s talk',
+      tryDemo: 'Try the demo',
+    },
+    legal: (year) =>
+      `© ${year} ${site.name}. These demos are simulations with made-up data, built for this site: they don’t include the code or the information of the real systems.`,
     locale: 'en-US',
     apps: {
       pos: {
         tab: 'Point of sale',
         windowTitle: 'Point of sale · Demo Restaurant',
+        features: {
+          audience: 'For restaurants, cafés and bars',
+          headline: 'Your restaurant in order, from the first ticket to the cash count',
+          summary:
+            'A point of sale built for a real restaurant, where it’s used every day. Servers take the order, the kitchen sees it instantly, checkout needs no calculator, and the owner knows how the day went even when they’re not there.',
+          highlights: [
+            'Used every day in a real restaurant',
+            'The shift report reaches the owner on WhatsApp',
+            'Stats to make decisions with data',
+          ],
+        },
         steps: [
           {
             title: 'Tables and orders',
             description: 'Pick a table, set the number of guests and build the check in seconds.',
             hint: 'Tap a dish to add it to the check.',
+            what:
+              'The server picks the table, enters how many guests there are and taps the dishes. The check builds itself, with quantities and a subtotal, and you can see at a glance which tables are busy.',
+            why:
+              'Goodbye to paper tickets nobody can read and checks added up by hand: every dish already has its price, so the total always adds up.',
+            gain: 'You serve faster during the rush, and no dish gets lost in a pile of notes.',
           },
           {
             title: 'Kitchen',
             description: 'The ticket shows up on the kitchen screen on its own, with its wait time.',
             hint: 'Mark a ticket as ready.',
+            what:
+              'As soon as the server sends the order, the ticket shows up on the kitchen screen with its table and how long it’s been waiting. When the dish is out, the kitchen marks it as ready.',
+            why:
+              'No shouting and no lost slips: the kitchen sees every ticket in one place and knows which one has waited longest.',
+            gain: 'Dishes come out more evenly and your guests wait less (and complain less).',
           },
           {
             title: 'Payment',
             description: 'Cash, card or bank transfer, with tip and change calculation.',
             hint: 'Choose the payment method and tip, then charge.',
+            what:
+              'Choose cash, card or transfer, and the tip. If they pay cash, tap how much they handed you and the system tells you the exact change.',
+            why: 'No calculator and no mistakes with change, even when someone pays with a $500 bill at 11 p.m.',
+            gain: 'Every peso is recorded with its payment method, which is why the cash count almost does itself.',
           },
           {
             title: 'Cash count',
             description:
               'The live end-of-shift report: sales, cash drawer, cash movements and activity log. When the shift closes, the owner gets it on WhatsApp.',
             hint: 'Log a cash payout, count the drawer and close the shift.',
+            what:
+              'During the shift you see live sales, tips, discounts and how much cash should be in the drawer. You log cash in and out with a reason, count the drawer and close the shift. When you close it, the summary reaches the owner on WhatsApp.',
+            why:
+              'If money is missing or over, you see it right away, not at the end of the month. And the log shows who did what and when.',
+            gain:
+              'You sleep well: you know what came in, what went out and whether the drawer balances, even on days you didn’t go to the restaurant.',
           },
           {
             title: 'Stats',
             description: 'Sales by hour and by day, best sellers, each server and a comparison with the previous period.',
             hint: 'Change the period and sort the products by pieces or by sales.',
+            what:
+              'Sales by hour, day or week, compared with the previous period. You see what sells most, what earns most, what hardly anyone orders and how much each server sells. Reports also come out as PDFs.',
+            why:
+              'The numbers tell you things you can’t see at a glance, like how the most ordered dish isn’t always the one that earns the most.',
+            gain:
+              'You decide with data: how many people to schedule for the rush, which dish to promote and which one to drop from the menu.',
           },
         ],
         tablesLabel: 'Tables',
@@ -538,36 +590,75 @@ export const en: Content = {
       production: {
         tab: 'Production tracking',
         windowTitle: 'Production · Demo Workshop',
+        features: {
+          audience: 'For workshops, factories and made-to-order businesses',
+          headline: 'Every order, from quote to delivery, without losing track',
+          summary:
+            'An internal system to know where each order stands, who has it, what material is missing and what was agreed in the meeting. In the demo it’s a wood furniture workshop, but the same idea works for any business that makes things to order.',
+          highlights: [
+            'Clear statuses: on track, at risk or late',
+            'Minutes that write themselves',
+            'Inventory, purchasing and action items, connected',
+          ],
+        },
         steps: [
           {
             title: 'Board and statuses',
             description: 'Every order, the stage it’s in and whether it’s on track, at risk, late or on hold.',
             hint: 'Filter by status or tap an order to see its tracking.',
+            what:
+              'Every order on one board, sorted by status: on track, at risk, late and on hold. Each card shows the client, the current stage and the due date, and a filter shows only what worries you.',
+            why: 'At a glance you know what’s going well and what’s getting stuck, without asking team by team.',
+            gain: 'You hear about a delay before your client does, and you give dates you can actually meet.',
           },
           {
             title: 'Stage tracking',
             description: 'Each stage has an owning team, and only that team can close it. Everything goes into the log.',
             hint: 'Switch teams and complete the stage, or put the order on hold.',
+            what:
+              'Each order moves through its stages, from quote to delivery, and each stage has a responsible team: only that team can close it. If something gets stuck, the order goes on hold with a reason, and everything stays in the log.',
+            why: 'Nobody skips steps or signs off on something that isn’t theirs, and every hold is explained.',
+            gain: 'Fewer “wait, who had that?” moments: each team knows what’s theirs and you see where work piles up.',
           },
           {
             title: 'Lot-based inventory',
             description: 'Stock by lot, with minimum-level alerts. The oldest lot is always used first.',
             hint: 'Log usage or ask Purchasing for what’s missing.',
+            what:
+              'Stock is tracked by lot, and each material has a minimum. When you log usage, the system uses the oldest lot first, and if something drops below its minimum, it’s flagged and one button asks Purchasing for more.',
+            why:
+              'Old material doesn’t sit forgotten at the back of the warehouse, and the alert warns you before something runs out.',
+            gain: 'Less waste, fewer last-minute purchases and fewer orders stalled for lack of material.',
           },
           {
             title: 'Databases',
             description: 'Clients, suppliers, products and materials in one place, with search.',
             hint: 'Search for a record or add a new one.',
+            what:
+              'Clients, suppliers, products and materials in one place, with a search that doesn’t care about accents. Adding a record takes seconds, and the materials table comes straight from the inventory.',
+            why:
+              'No more spreadsheets scattered across five computers: everyone checks the same information, always up to date.',
+            gain: 'You find a phone number, a price or a supplier in seconds, and nobody works with old data.',
           },
           {
             title: 'Meeting and minutes',
             description: 'Attendance, agenda and agreements from the weekly meeting. The minutes write themselves.',
             hint: 'Mark who came, add an agreement and generate the minutes.',
+            what:
+              'In the weekly meeting you mark who came, check off the agenda and write down the agreements. One button generates the full minutes, ready to copy and send.',
+            why:
+              'What gets agreed is written down on the spot, not left in someone’s memory, and nobody has to type up the minutes afterwards.',
+            gain:
+              'Shorter meetings and agreements that actually get done, because everyone knows what was said and who committed to what.',
           },
           {
             title: 'Action items',
             description: 'Every action item with an owner and a due date. Overdue ones stand out, and open ones roll over to the next meeting.',
             hint: 'Close, reassign or add an action item.',
+            what:
+              'Every action item has an owner and a due date. Overdue ones stand out, the ones from the last meeting are flagged, and you can filter them by team or reassign them. When the meeting closes, whatever is still open moves to the next one.',
+            why: 'No action item gets lost between meetings, and it’s clear who has what.',
+            gain: 'Your team gets more done without you chasing anyone.',
           },
         ],
         areas: ['Sales', 'Design', 'Purchasing', 'Workshop', 'Quality'],
@@ -886,22 +977,45 @@ export const en: Content = {
       rewards: {
         tab: 'Rewards app',
         windowTitle: 'Demo Café',
+        features: {
+          audience: 'For cafés, restaurants and shops with regular customers',
+          headline: 'Bring your customers back, and make them want to come back',
+          summary:
+            'A loyalty app for iOS and Android: your customers earn points with every purchase, trade them for rewards and hear about your promotions. It’s a sample project, so you can picture it with your brand.',
+          highlights: [
+            'Points with every purchase',
+            'Redeem with a code at the counter',
+            'Promotions straight to their phone',
+          ],
+        },
         steps: [
           {
             title: 'Points card',
             description:
               'Customers earn points with every purchase and see how close they are to their reward.',
             hint: 'Simulate a purchase to earn points.',
+            what:
+              'Every purchase adds points to the customer’s card, and a bar shows how far they are from their next reward.',
+            why: 'Seeing the reward so close makes people want to come back. And no more paper cards lost in a wallet.',
+            gain: 'Customers come back more often, and you finally know who your regulars are.',
           },
           {
             title: 'Redeem rewards',
             description: 'They trade points for rewards with a code they show at the register.',
             hint: 'Redeem an available reward.',
+            what:
+              'The customer picks a reward and the app gives them a code to show at the counter. The points come off right away.',
+            why: 'Redeeming is as easy as showing a phone: no stamps, no slips and no arguments.',
+            gain: 'Rewarding your customers doesn’t slow down the line.',
           },
           {
             title: 'Promotions',
             description: 'Alerts and promotions that bring them back more often.',
             hint: 'Simulate a notification.',
+            what:
+              'You send news and promotions that reach your customers as a notification on their phone, like double points or a birthday treat.',
+            why: 'You talk directly to people who already know you and like what you sell.',
+            gain: 'You fill slow hours with a well-timed promo, like a 2-for-1 from 5 to 7.',
           },
         ],
         tabs: ['Card', 'Rewards', 'Promos'],

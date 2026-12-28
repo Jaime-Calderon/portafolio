@@ -3,6 +3,7 @@ import { es } from './es.ts'
 import type { Content, Language } from './types.ts'
 
 export {
+  demoFeaturesSlug,
   demoIds,
   demoOrder,
   languageOptions,

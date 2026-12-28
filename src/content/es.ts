@@ -311,38 +311,90 @@ export const es: Content = {
     next: 'Siguiente',
     nextApp: (name) => `Siguiente: ${name}`,
     loading: 'Cargando la demo…',
+    viewsLabel: 'Vista de la demo',
+    views: { demo: 'Demo', features: 'Características' },
+    whatLabel: 'Lo que pasa',
+    whyLabel: 'Por qué está bueno',
+    gainLabel: 'Lo que gana tu negocio',
+    tryStep: 'Probarlo en la demo',
+    cta: {
+      title: '¿Te imaginas algo así en tu negocio?',
+      description:
+        'Platicamos por videollamada sobre cómo trabajas y te mando una propuesta con paquetes claros. Lo adapto a tu negocio, no al revés.',
+      contact: 'Platiquemos',
+      tryDemo: 'Probar la demo',
+    },
+    legal: (year) =>
+      `© ${year} ${site.name}. Las demos son simulaciones con datos ficticios, hechas para este sitio: no incluyen el código ni la información de los sistemas reales.`,
     locale: 'es-MX',
     apps: {
       pos: {
         tab: 'Punto de venta',
         windowTitle: 'Punto de venta · Restaurante Demo',
+        features: {
+          audience: 'Para restaurantes, cafeterías y bares',
+          headline: 'Tu restaurante en orden, de la primera comanda al corte de caja',
+          summary:
+            'Un punto de venta hecho para un restaurante real, donde ya se usa todos los días. Los meseros toman la orden, la cocina la ve al instante, el cobro sale sin calculadora y el dueño sabe cómo le fue aunque no esté ahí.',
+          highlights: [
+            'Ya se usa a diario en un restaurante',
+            'El corte le llega al dueño por WhatsApp',
+            'Estadísticas para decidir con datos',
+          ],
+        },
         steps: [
           {
             title: 'Mesas y pedido',
             description: 'Elige la mesa, cuántos comensales son y arma la cuenta en segundos.',
             hint: 'Toca un platillo para agregarlo a la cuenta.',
+            what:
+              'El mesero elige la mesa, anota cuántos comensales son y toca los platillos. La cuenta se arma sola, con cantidades y subtotal, y de un vistazo se ve qué mesas están ocupadas.',
+            why:
+              'Adiós a las comandas en papel que nadie entiende y a las cuentas sumadas a mano: cada platillo ya trae su precio, así que el total siempre cuadra.',
+            gain: 'Atiendes más rápido en la hora pico y ningún platillo se pierde entre papelitos.',
           },
           {
             title: 'Cocina',
             description: 'La comanda llega sola a la pantalla de cocina, con su tiempo de espera.',
             hint: 'Marca una comanda como lista.',
+            what:
+              'En cuanto el mesero manda la orden, la comanda aparece en la pantalla de cocina con su mesa y el tiempo que lleva esperando. Cuando el platillo sale, cocina la marca como lista.',
+            why:
+              'Nada de gritos ni papelitos perdidos: en cocina ven todas las comandas en un solo lugar y saben cuál lleva más tiempo.',
+            gain: 'Los platillos salen más parejos y tus clientes esperan menos (y se quejan menos).',
           },
           {
             title: 'Cobro',
             description: 'Efectivo, tarjeta o transferencia, con propina y cálculo del cambio.',
             hint: 'Elige la forma de pago y la propina, y cobra.',
+            what:
+              'Eliges efectivo, tarjeta o transferencia y la propina. Si pagan en efectivo, tocas con cuánto pagaron y el sistema te dice el cambio exacto.',
+            why:
+              'Cero calculadora y cero errores con el cambio, aunque te paguen con un billete de $500 a las 11 de la noche.',
+            gain: 'Cada peso queda registrado con su forma de pago, y por eso el corte sale casi solo.',
           },
           {
             title: 'Corte de caja',
             description:
               'El corte del turno en vivo: ventas, cajón de efectivo, movimientos y bitácora. Al cerrar, le llega al dueño por WhatsApp.',
             hint: 'Registra una salida de caja, cuenta el efectivo y cierra el turno.',
+            what:
+              'Durante el turno ves en vivo las ventas, las propinas, los descuentos y cuánto efectivo debería haber en el cajón. Registras entradas y salidas con su motivo, cuentas el efectivo y cierras el turno. Al cerrar, el resumen le llega al dueño por WhatsApp.',
+            why:
+              'Si falta o sobra dinero, lo ves en ese momento y no a fin de mes. Y la bitácora dice quién hizo qué y a qué hora.',
+            gain:
+              'Duermes tranquilo: sabes cuánto entró, cuánto salió y si el cajón cuadra, aunque ese día no hayas ido al restaurante.',
           },
           {
             title: 'Estadísticas',
             description:
               'Ventas por hora y por día, lo más vendido, cada mesero y la comparación contra el periodo anterior.',
             hint: 'Cambia el periodo y ordena los productos por piezas o por ventas.',
+            what:
+              'Ventas por hora, por día o por semana, comparadas con el periodo anterior. Ves lo más pedido, lo que más dinero deja, lo que casi nadie pide y cuánto vende cada mesero. Los reportes también salen en PDF.',
+            why:
+              'Los números te cuentan cosas que a simple vista no se ven, como que lo que más se pide no siempre es lo que más deja.',
+            gain: 'Decides con datos: cuánta gente poner en la hora pico, qué platillo promover y cuál sacar del menú.',
           },
         ],
         tablesLabel: 'Mesas',
@@ -545,39 +597,78 @@ export const es: Content = {
       production: {
         tab: 'Seguimiento de producción',
         windowTitle: 'Producción · Taller Demo',
+        features: {
+          audience: 'Para talleres, fábricas y negocios que trabajan sobre pedido',
+          headline: 'Cada pedido, de la cotización a la entrega, sin perderle la pista',
+          summary:
+            'Un sistema interno para saber en qué va cada pedido, quién lo tiene, qué material falta y qué se acordó en la junta. En la demo es un taller de muebles de madera, pero la misma idea funciona en cualquier negocio que produce sobre pedido.',
+          highlights: [
+            'Estados claros: en tiempo, en riesgo o atrasado',
+            'Minutas que se arman solas',
+            'Almacén, compras y pendientes conectados',
+          ],
+        },
         steps: [
           {
             title: 'Tablero y estados',
             description:
               'Todos los pedidos, la etapa en la que va cada uno y si van en tiempo, en riesgo, atrasados o en pausa.',
             hint: 'Filtra por estado o toca un pedido para ver su seguimiento.',
+            what:
+              'Todos los pedidos en un tablero, acomodados por estado: en tiempo, en riesgo, atrasados y en pausa. Cada tarjeta dice el cliente, la etapa en la que va y la fecha de entrega, y con un filtro ves solo lo que te preocupa.',
+            why: 'De un vistazo sabes qué va bien y qué se está atorando, sin tener que preguntar área por área.',
+            gain: 'Te enteras de un retraso antes que tu cliente y le das fechas que sí puedes cumplir.',
           },
           {
             title: 'Seguimiento por etapas',
             description:
               'Cada etapa tiene un área responsable y solo esa área puede cerrarla. Todo queda en la bitácora.',
             hint: 'Cambia de área y completa la etapa, o pausa el pedido.',
+            what:
+              'Cada pedido avanza por sus etapas, de la cotización a la entrega, y cada etapa tiene un área responsable: solo esa área puede cerrarla. Si algo se atora, el pedido se pausa con su motivo, y todo queda en la bitácora.',
+            why: 'Nadie se salta pasos ni da por terminado algo que no le toca, y cada pausa queda explicada.',
+            gain: 'Menos "¿y eso quién lo tenía?": cada área sabe lo que le toca y tú ves dónde se junta el trabajo.',
           },
           {
             title: 'Almacén por lotes',
             description: 'Existencias por lote, con alertas de mínimo. Siempre se usa primero el lote más antiguo.',
             hint: 'Registra un consumo o pide a Compras lo que falta.',
+            what:
+              'Las existencias se llevan por lote, cada material con su mínimo. Al registrar un consumo, el sistema gasta primero el lote más antiguo, y si algo baja del mínimo, se marca en alerta y con un botón se le pide a Compras.',
+            why:
+              'El material viejo no se queda olvidado al fondo del almacén, y la alerta avisa antes de que algo se acabe.',
+            gain: 'Menos merma, menos compras de última hora y menos pedidos detenidos por falta de material.',
           },
           {
             title: 'Bases de datos',
             description: 'Clientes, proveedores, productos y materiales en un solo lugar, con búsqueda.',
             hint: 'Busca un registro o agrega uno nuevo.',
+            what:
+              'Clientes, proveedores, productos y materiales en un solo lugar, con un buscador al que no le importan los acentos. Agregar un registro toma segundos, y la tabla de materiales sale directo del almacén.',
+            why:
+              'Se acabaron los Excel regados en cinco computadoras: todos consultan la misma información, siempre al día.',
+            gain: 'Encuentras un teléfono, un precio o un proveedor en segundos, y nadie trabaja con datos viejos.',
           },
           {
             title: 'Junta y minuta',
             description: 'Asistencia, orden del día y acuerdos de la junta semanal. La minuta se arma sola.',
             hint: 'Marca quién vino, agrega un acuerdo y genera la minuta.',
+            what:
+              'En la junta semanal marcas quién vino, palomeas el orden del día y anotas los acuerdos. Con un botón se genera la minuta completa, lista para copiar y mandar.',
+            why:
+              'Lo que se acuerda queda por escrito en ese momento, no en la memoria de alguien, y nadie tiene que pasar la minuta en limpio después.',
+            gain:
+              'Juntas más cortas y acuerdos que sí se cumplen, porque todos saben qué se dijo y quién se comprometió.',
           },
           {
             title: 'Pendientes',
             description:
               'Cada pendiente con responsable y fecha. Los vencidos resaltan y los abiertos pasan a la siguiente junta.',
             hint: 'Cierra, reasigna o agrega un pendiente.',
+            what:
+              'Cada pendiente tiene responsable y fecha. Los vencidos resaltan, los que vienen de la junta pasada se marcan, y puedes filtrarlos por área o reasignarlos. Al cerrar la junta, lo que quedó abierto pasa a la siguiente.',
+            why: 'Ningún pendiente se pierde entre una junta y otra, y queda claro quién tiene qué.',
+            gain: 'Tu equipo cumple más sin que tengas que andar persiguiendo a nadie.',
           },
         ],
         areas: ['Ventas', 'Diseño', 'Compras', 'Taller', 'Calidad'],
@@ -897,22 +988,46 @@ export const es: Content = {
       rewards: {
         tab: 'App de recompensas',
         windowTitle: 'Café Demo',
+        features: {
+          audience: 'Para cafeterías, restaurantes y tiendas con clientes frecuentes',
+          headline: 'Que tus clientes regresen, y que regresen por gusto',
+          summary:
+            'Una app de lealtad para iOS y Android: tus clientes juntan puntos con cada compra, los cambian por premios y se enteran de tus promociones. Es un proyecto de ejemplo para que veas cómo se vería con tu marca.',
+          highlights: [
+            'Puntos con cada compra',
+            'Canje con código en caja',
+            'Promociones directo al celular',
+          ],
+        },
         steps: [
           {
             title: 'Tarjeta de puntos',
             description:
               'Tus clientes suman puntos con cada compra y ven cuánto les falta para su premio.',
             hint: 'Simula una compra para sumar puntos.',
+            what:
+              'Cada compra suma puntos a la tarjeta del cliente, y una barra le muestra cuánto le falta para su siguiente premio.',
+            why:
+              'Ver el premio tan cerquita da ganas de volver. Y ya no hay tarjetas de cartón que se pierden en la cartera.',
+            gain: 'Clientes que regresan más seguido, y por fin sabes quiénes son tus clientes frecuentes.',
           },
           {
             title: 'Canjear premios',
             description: 'Cambian sus puntos por premios con un código que muestran en caja.',
             hint: 'Canjea un premio disponible.',
+            what:
+              'El cliente elige su premio y la app le da un código para mostrar en caja. Los puntos se descuentan al momento.',
+            why: 'Canjear es tan fácil como enseñar el celular: sin sellos, sin papelitos y sin discusiones.',
+            gain: 'Premiar a tus clientes no te quita tiempo en caja.',
           },
           {
             title: 'Promociones',
             description: 'Avisos y promociones para que regresen más seguido.',
             hint: 'Simula una notificación.',
+            what:
+              'Mandas avisos y promociones que les llegan a tus clientes como notificación en el celular, como puntos dobles o un regalo de cumpleaños.',
+            why: 'Le hablas directo a quien ya te conoce y le gusta lo que vendes.',
+            gain: 'Llenas las horas flojas con una promo bien puesta, como un 2×1 de 5 a 7.',
           },
         ],
         tabs: ['Tarjeta', 'Premios', 'Promos'],

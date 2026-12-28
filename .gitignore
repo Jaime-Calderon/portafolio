@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Documentos privados (plan de protección y borradores de contratos): nunca se suben
+privado/

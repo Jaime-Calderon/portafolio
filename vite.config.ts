@@ -31,4 +31,6 @@ function contentMeta(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), contentMeta()],
+  // Sin sourcemaps: en producción solo se publica código minificado, no el código fuente legible.
+  build: { sourcemap: false },
 })

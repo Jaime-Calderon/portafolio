@@ -47,11 +47,30 @@ export interface ProjectItem {
 /** Demos interactivas de los proyectos: versiones rápidas con datos ficticios. */
 export type DemoId = 'pos' | 'production' | 'rewards'
 
+/** Pestañas de cada demo: la app simulada o sus características explicadas. */
+export type DemoView = 'demo' | 'features'
+
 export interface DemoStep {
   title: string
   description: string
   /** Qué puede hacer quien visita en la pantalla de este paso. */
   hint: string
+  /** Pestaña "Características": lo que pasa en esta pantalla… */
+  what: string
+  /** …por qué está bueno… */
+  why: string
+  /** …y qué gana un negocio que lo usa. */
+  gain: string
+}
+
+/** Presentación de una app en la pestaña "Características". */
+export interface DemoFeaturesContent {
+  /** Para quién es, p. ej. "Para restaurantes, cafeterías y bares". */
+  audience: string
+  headline: string
+  summary: string
+  /** Frases cortas que se muestran como etiquetas. */
+  highlights: readonly string[]
 }
 
 interface DemoAppContent {
@@ -59,6 +78,7 @@ interface DemoAppContent {
   tab: string
   /** Título de la ventana (en la demo de celular, el nombre de la app). */
   windowTitle: string
+  features: DemoFeaturesContent
   steps: readonly DemoStep[]
 }
 
@@ -521,6 +541,17 @@ export interface Content {
     next: string
     nextApp: (name: string) => string
     loading: string
+    /** Pestañas "Demo" y "Características" de cada app. */
+    viewsLabel: string
+    views: Record<DemoView, string>
+    whatLabel: string
+    whyLabel: string
+    gainLabel: string
+    tryStep: string
+    /** Invitación al final de las características. */
+    cta: { title: string; description: string; contact: string; tryDemo: string }
+    /** Pie de la pantalla de demos; recibe el año actual. */
+    legal: (year: number) => string
     /** Formato de números y precios, p. ej. 'es-MX'. */
     locale: string
     apps: {

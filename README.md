@@ -41,6 +41,10 @@ Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto e
 - **Demos interactivas:** sus textos y datos ficticios están en `demos`, al final de `es.ts` y `en.ts`;
   los números del punto de venta, en `demo-data.ts`. El campo `demo` de cada proyecto decide qué demo
   abre su botón "Ver demo".
+- **Pestaña "Características" de cada demo:** la presentación va en `features` de cada app, y cada paso
+  trae `what` (lo que pasa), `why` (por qué está bueno) y `gain` (lo que gana el negocio). Las
+  miniaturas son la misma demo en pequeño: se actualizan solas. Enlace directo:
+  `/#demo-punto-de-venta/caracteristicas`.
 - **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
 - **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
 - **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.
@@ -63,4 +67,6 @@ src/
 ├─ lib/           Utilidades (localStorage, unión de clases, rutas #demo-… de las demos)
 └─ index.css      Tailwind, paleta de colores y estilos base
 public/           Archivos estáticos: favicon y el PDF del CV (cv-jaime-calderon.pdf)
+privado/          Plan para proteger tu POS y borradores de contratos (no se sube a git)
+LICENSE           Todos los derechos reservados: nadie puede reusar el código ni los textos del sitio
 ```

@@ -12,6 +12,7 @@ import { buttonClasses } from '../ui/button-styles.ts'
 const DemoTour = lazy(() => import('./DemoTour.tsx'))
 
 const titleId = 'demos-titulo'
+const CURRENT_YEAR = new Date().getFullYear()
 
 /**
  * Pantalla completa con las demos interactivas. Se abre con los enlaces #demo-… de las
@@ -114,9 +115,13 @@ export function DemoScreen() {
             </fieldset>
 
             <Suspense fallback={<p className="mt-10 text-muted">{t.loading}</p>}>
-              {/* La key reinicia la demo al cambiar de app. */}
+              {/* La key reinicia la demo al cambiar de app (cambiar de pestaña no la reinicia). */}
               <DemoTour key={demo} app={demo} />
             </Suspense>
+
+            <p className="mt-14 border-t border-line pt-6 text-xs leading-relaxed text-muted">
+              {t.legal(CURRENT_YEAR)}
+            </p>
           </div>
         </div>
       )}

@@ -71,5 +71,8 @@ export const demoIds = {
   rewards: 'demo-recompensas',
 } as const satisfies Record<DemoId, string>
 
+/** Se agrega al ancla de una demo para abrir su pestaña de características: #demo-produccion/caracteristicas. */
+export const demoFeaturesSlug = 'caracteristicas'
+
 /** Orden de las demos en su pantalla. */
 export const demoOrder: readonly DemoId[] = ['pos', 'production', 'rewards']
