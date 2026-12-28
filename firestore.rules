@@ -1,0 +1,137 @@
+rules_version = '2';
+
+// Reglas de la base de datos del sitio.
+// Cualquiera puede dejar un mensaje desde la página "Cotizar", pero nadie puede leerlo,
+// cambiarlo ni borrarlo desde el sitio: los mensajes se revisan en la consola de Firebase.
+// Los campos y límites deben coincidir con src/lib/firebase.ts y quote-model.ts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Piezas ───
+
+    function textoHasta(valor, maximo) {
+      return valor is string && valor.size() <= maximo;
+    }
+
+    function textoObligatorio(valor, maximo) {
+      return textoHasta(valor, maximo) && valor.size() > 0;
+    }
+
+    // Lista sin repetidos y solo con opciones conocidas.
+    function listaDe(valor, opciones) {
+      return valor is list && valor.toSet().size() == valor.size() && valor.toSet().hasOnly(opciones);
+    }
+
+    // Pesos enteros. El tope deja espacio para subir precios, pero no cifras absurdas.
+    function pesos(valor) {
+      return valor is int && valor >= 0 && valor <= 500000;
+    }
+
+    // ─── Proyecto y rango ───
+
+    // Una función pedida con palabras; si la lista es más corta, no hay nada que revisar.
+    function funcionValida(lista, i) {
+      return lista.size() <= i
+        || (lista[i].keys().hasOnly(['text', 'focus'])
+          && lista[i].keys().hasAll(['text', 'focus'])
+          && textoObligatorio(lista[i].text, 120)
+          && lista[i].focus in ['internal', 'admin', 'pos', 'loyalty', 'agenda', 'store',
+                                'payments', 'none']);
+    }
+
+    function proyectoValido(m) {
+      return m.unsure is bool
+        && listaDe(m.users, ['employees', 'clients'])
+        && listaDe(m.platforms, ['web', 'ios', 'android'])
+        && m.domain in ['basic', 'own', 'none']
+        && listaDe(m.focuses, ['internal', 'admin', 'pos', 'loyalty', 'agenda', 'store',
+                               'payments', 'other'])
+        && listaDe(m.extras, ['meetings', 'prototypes', 'inventory', 'gantt', 'whiteboard',
+                              'reports', 'cashCut', 'reconciliation', 'kitchen', 'tables',
+                              'promotions', 'birthday', 'staffAvailability', 'reminders',
+                              'recurring'])
+        && textoHasta(m.other, 120)
+        && m.wishes is list && m.wishes.size() <= 5
+        && funcionValida(m.wishes, 0) && funcionValida(m.wishes, 1) && funcionValida(m.wishes, 2)
+        && funcionValida(m.wishes, 3) && funcionValida(m.wishes, 4);
+    }
+
+    // Solo quien contestó que sí dice dónde tiene su información.
+    function datosValidos(m) {
+      return m.moveData in ['yes', 'no', 'none']
+        && listaDe(m.dataSources, ['sheets', 'system', 'paper'])
+        && (m.moveData == 'yes' ? m.dataSources.size() > 0 : m.dataSources.size() == 0);
+    }
+
+    function disenoValido(m) {
+      return m.style in ['minimal', 'colorful', 'elegant', 'warm', 'serious', 'open', 'none']
+        && textoHasta(m.designNotes, 300);
+    }
+
+    // Quien ya tiene plataforma cuenta qué necesita; no lleva selección ni cifras.
+    function revisionValida(m) {
+      return textoObligatorio(m.reviewNeed, 1000) && textoHasta(m.reviewLink, 200)
+        && m.unsure == false && m.estimate == 'none'
+        && m.users.size() == 0 && m.platforms.size() == 0 && m.focuses.size() == 0
+        && m.extras.size() == 0 && m.wishes.size() == 0
+        && m.total == 0 && m.min == 0 && m.max == 0 && m.monthly == 0;
+    }
+
+    // Con rango, el máximo no puede ser menor que el mínimo; sin rango, los dos van en cero.
+    function estimadoValido(m) {
+      return m.reviewNeed == '' && m.reviewLink == ''
+        && pesos(m.total) && pesos(m.min) && pesos(m.max) && pesos(m.monthly)
+        && (m.unsure
+          ? m.estimate == 'none'
+          : m.estimate in ['range', 'quote'] && m.platforms.size() > 0 && m.focuses.size() > 0)
+        && (m.estimate == 'range' ? m.min > 0 && m.max >= m.min : m.min == 0 && m.max == 0);
+    }
+
+    // Con rango hay semanas; sin rango van en cero. La fecha es opcional.
+    function tiempoValido(m) {
+      return m.weeksMin is int && m.weeksMax is int
+        && (m.estimate == 'range'
+          ? m.weeksMin > 0 && m.weeksMax >= m.weeksMin && m.weeksMax <= 520
+          : m.weeksMin == 0 && m.weeksMax == 0)
+        && m.neededBy is string && m.neededBy.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$');
+    }
+
+    // ─── Mensaje completo ───
+
+    function mensajeValido(m) {
+      return m.keys().hasOnly(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
+                               'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes', 'moveData', 'dataSources',
+                               'estimate', 'total', 'min', 'max', 'monthly', 'weeksMin', 'weeksMax',
+                               'style', 'designNotes', 'business', 'neededBy', 'name', 'email', 'message',
+                               'language', 'createdAt'])
+        && m.keys().hasAll(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
+                            'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes', 'moveData', 'dataSources',
+                            'estimate', 'total', 'min', 'max', 'monthly', 'weeksMin', 'weeksMax',
+                            'style', 'designNotes', 'business', 'neededBy', 'name', 'email', 'message',
+                            'language', 'createdAt'])
+        && m.stage in ['idea', 'design', 'existing']
+        && proyectoValido(m)
+        && datosValidos(m)
+        && disenoValido(m)
+        && (m.stage == 'existing' ? revisionValida(m) : estimadoValido(m))
+        && textoObligatorio(m.business, 120)
+        && tiempoValido(m)
+        && textoObligatorio(m.name, 80)
+        && textoObligatorio(m.email, 120)
+        && m.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && textoHasta(m.message, 2000)
+        && m.language in ['es', 'en']
+        && m.createdAt == request.time;
+    }
+
+    match /mensajes/{mensaje} {
+      allow create: if mensajeValido(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Todo lo demás está cerrado.
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
