@@ -40,20 +40,27 @@ export const sectionIds = {
   about: 'sobre-mi',
   services: 'servicios',
   projects: 'proyectos',
-  process: 'proceso',
+  included: 'que-incluye',
   profile: 'perfil',
+  faq: 'preguntas',
   contact: 'contacto',
-} as const satisfies Record<NavKey | 'home', string>
+} as const satisfies Record<NavKey | 'home' | 'faq', string>
+
+/** Ancla de la página "Cotizar" (/#cotizar). Tampoco cambia con el idioma. */
+export const quoteId = 'cotizar'
 
 /** Id del contenido principal (destino del enlace "Saltar al contenido"). */
 export const mainContentId = 'contenido'
 
-/** Orden de las secciones en el menú. */
+/** Ids de los títulos de las otras páginas; reciben el foco al abrirlas. */
+export const pageTitleIds = { demos: 'demos-titulo', quote: 'cotizar-titulo' } as const
+
+/** Orden de las secciones en el menú. Las preguntas frecuentes no van aquí: se enlazan desde el pie de página. */
 export const navOrder: readonly NavKey[] = [
   'about',
   'services',
   'projects',
-  'process',
+  'included',
   'profile',
   'contact',
 ]

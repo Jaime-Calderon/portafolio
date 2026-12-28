@@ -1,9 +1,9 @@
 import { ArrowRight, Check, Eye, Play, Sparkles, TrendingUp } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { sectionIds } from '../../content/index.ts'
 import type { DemoId } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
+import { quoteHref } from '../../lib/quote-route.ts'
 import { DemoFrame } from './DemoFrame.tsx'
 import { demoButton } from './demo-shared.ts'
 import { demoScreens, frameFor } from './demo-screens.ts'
@@ -112,7 +112,7 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
           <p className="mt-3 max-w-2xl leading-relaxed text-pretty text-white/90">{t.cta.description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={`#${sectionIds.contact}`}
+              href={quoteHref}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-violet-800 shadow-lg shadow-indigo-950/20 transition hover:bg-violet-50 focus-visible:outline-white max-sm:grow"
             >
               {t.cta.contact}

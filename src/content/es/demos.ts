@@ -11,11 +11,11 @@ import { rewards } from './rewards.ts'
  * Los textos de cada demo están en su propio archivo (pos.ts, production.ts…).
  */
 export const demos: DemosContent = {
+  open: 'Demos',
   title: 'Demos interactivas',
   description:
     'Versiones rápidas de mis proyectos para que veas lo que pueden hacer. Todo es inventado: no hay nombres de empresas ni datos de clientes.',
   fakeData: 'Datos ficticios',
-  back: 'Volver al sitio',
   appsLabel: 'Elige una demo',
   stepsLabel: 'Funciones de la demo',
   prev: 'Anterior',
@@ -31,7 +31,7 @@ export const demos: DemosContent = {
   cta: {
     title: '¿Te imaginas algo así en tu negocio?',
     description:
-      'Platicamos por videollamada sobre cómo trabajas y te mando una propuesta con paquetes claros. Lo adapto a tu negocio, no al revés.',
+      'Platicamos por videollamada sobre cómo trabajas y te mando una propuesta con las funciones, el tiempo y el precio. Lo adapto a tu negocio, no al revés.',
     contact: 'Platiquemos',
     tryDemo: 'Probar la demo',
   },

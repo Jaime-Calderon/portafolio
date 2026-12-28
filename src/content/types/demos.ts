@@ -53,10 +53,11 @@ export interface DemoAppContent {
 
 /** Pantalla de demos interactivas (se abre desde las tarjetas de proyectos). */
 export interface DemosContent {
+  /** Enlace del menú que abre la página. */
+  open: string
   title: string
   description: string
   fakeData: string
-  back: string
   appsLabel: string
   stepsLabel: string
   prev: string

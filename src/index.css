@@ -14,6 +14,8 @@
 
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-flash: flash 0.7s ease-out both;
 
   @keyframes fade-up {
     from {
@@ -23,6 +25,24 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Lo que se agrega a la lista de "Cotizar". */
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
+
+  /* Destello del rango en cada $1,000 cerrado. */
+  @keyframes flash {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 0;
     }
   }
 
@@ -178,6 +198,11 @@
 
   html.dark {
     color-scheme: dark;
+  }
+
+  /* Con otra página abierta (demos, "Cotizar"), la principal no se desplaza. */
+  html:has([data-page]:not([hidden])) {
+    overflow: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {

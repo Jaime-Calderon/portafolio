@@ -3,7 +3,7 @@ import type { SiteSections } from '../types/index.ts'
 
 /**
  * Textos en inglés de las secciones del sitio, en el orden en que aparecen en la página:
- * menú, portada, sobre mí, servicios, proyectos, proceso, perfil, contacto y pie.
+ * menú, portada, sobre mí, servicios, proyectos, qué incluye, perfil, preguntas, contacto y pie.
  * `site` trae lo que no se traduce (el nombre y los lenguajes de programación).
  */
 export const sections: SiteSections = {
@@ -26,7 +26,7 @@ export const sections: SiteSections = {
     about: 'About',
     services: 'Services',
     projects: 'Projects',
-    process: 'Process',
+    included: 'What’s included',
     profile: 'Profile',
     contact: 'Contact',
   },
@@ -146,37 +146,78 @@ export const sections: SiteSections = {
     ],
   },
 
-  process: {
-    eyebrow: 'Process',
-    title: 'How we work, step by step',
-    description:
-      'A clear process, so you always know where your project stands and what comes next.',
-    stepLabel: 'Step',
-    steps: [
+  included: {
+    eyebrow: 'What’s included',
+    title: 'You keep running your business. I’ll handle the switch.',
+    description: 'You don’t have to start from scratch: we build on what you already use.',
+    cards: [
       {
-        icon: 'call',
-        title: 'Video call',
-        description: 'We talk about your needs, your business and what you want to achieve.',
+        icon: 'transfer',
+        title: 'Bring what you already have',
+        badge: 'Optional',
+        description:
+          'Is everything in a notebook, in Excel or in another system? I can move it to the new one, and we’ll check it together before you start using it. The cost depends on what shape it’s in.',
       },
       {
-        icon: 'proposal',
-        title: 'Proposal with packages',
+        icon: 'preview',
+        title: 'You see it before it’s finished',
         description:
-          'I send you a proposal with clear packages (scope, timeline and cost) so you can pick the one that fits best.',
+          'Halfway through, I show you a test version so you can use it and tell me what to adjust.',
       },
       {
-        icon: 'build',
-        title: 'Development with a midpoint review',
-        description:
-          'I build your project, and halfway through we review it together to make adjustments in time.',
+        icon: 'training',
+        title: 'Your team learns to use it',
+        description: 'I train you and everyone who is going to use it.',
       },
       {
-        icon: 'delivery',
-        title: 'Delivery and training',
+        icon: 'support',
+        title: 'You’re not on your own',
+        description: 'For a month after delivery, I answer questions and fix errors.',
+      },
+      {
+        icon: 'privacy',
+        title: 'Your information is yours',
         description:
-          'I hand everything over up and running and show you how to use and manage it with confidence.',
+          'I don’t share it or use it for anything else. If you ever leave, you take a copy with you.',
       },
     ],
+    workflow: {
+      title: 'How we work',
+      stepLabel: 'Step',
+      steps: [
+        {
+          icon: 'quote',
+          title: 'Get a quote',
+          description: 'Build your project on this site and see a price range, or just email me.',
+        },
+        {
+          icon: 'call',
+          title: 'Video call',
+          description:
+            'We work out the details, in as many calls as it takes until it’s clear what you want.',
+        },
+        {
+          icon: 'proposal',
+          title: 'Proposal and contract',
+          description:
+            'We put the features, the timeline and the final price in writing. I start once you’ve paid 50% up front.',
+        },
+        {
+          icon: 'build',
+          title: 'Development with a midpoint review',
+          description:
+            'I build your project, and halfway through you review it so we can adjust in time.',
+        },
+        {
+          icon: 'delivery',
+          title: 'Delivery and training',
+          description:
+            'You pay the remaining 50%, I hand everything over up and running, and I show you how to use it.',
+        },
+      ],
+    },
+    doubts: 'Still have questions?',
+    faqLink: 'See the FAQ',
   },
 
   profile: {
@@ -274,19 +315,66 @@ export const sections: SiteSections = {
     },
   },
 
+  faq: {
+    eyebrow: 'Frequently asked questions',
+    title: 'Common questions before we start',
+    description: 'Open a question to see the answer. If yours isn’t here, email me.',
+    items: (monthly) => [
+      {
+        question: 'What if I think of another feature?',
+        answer:
+          'No problem. If we haven’t signed yet, we add it to the proposal. If I’ve already started, I tell you what it costs and how much time it adds, and you decide. I don’t do or charge anything extra without your approval.',
+      },
+      {
+        question: 'How late can I ask for changes?',
+        answer:
+          'Before the contract, as many as you like. At the midpoint review we adjust what we already agreed on. A feature that isn’t in the proposal is quoted separately.',
+      },
+      {
+        question: 'What does the month after delivery include?',
+        answer:
+          'Training, questions and fixes for my own errors: if something we agreed on doesn’t work the way the proposal says, I fix it at no cost. It doesn’t include new features or changes to what you already approved.',
+      },
+      {
+        question: 'And after that month?',
+        answer: `You can run the platform on your own or take the monthly plan, from ${monthly} MXN a month: server and backups, updates and fixes, support and small changes.`,
+      },
+      {
+        question: 'How do I pay?',
+        answer:
+          '50% to start and 50% on delivery. The range on this site is an estimate; the final price goes in the proposal.',
+      },
+      {
+        question: 'How long does it take?',
+        answer:
+          'It depends on what you pick; you see an estimate when you get a quote. The clock starts once you’ve made the first payment and given me your material. If something is delayed, the date moves back.',
+      },
+      {
+        question: 'Can I bring the information I already have?',
+        answer:
+          'Yes. A tidy Excel file has a fixed price. I look at a notebook or another system first, because it depends on how much information there is and what shape it’s in. We check it together before you start using the platform.',
+      },
+      {
+        question: 'Are there any other costs?',
+        answer:
+          'There may be costs from other companies, such as the domain, the app stores or card payment fees. I’ll detail them in the proposal.',
+      },
+    ],
+  },
+
   contact: {
     eyebrow: 'Contact',
     title: 'Have a project in mind?',
-    description: 'Tell me what you need and I’ll get back to you as soon as possible.',
+    description: 'Tell me what you need and I’ll get back to you within 2 business days.',
     emailLabel: 'Email',
     emailCta: 'Send an email',
     copyCta: 'Copy email',
     copied: 'Email copied!',
-    form: {
-      badge: 'Coming soon',
-      title: 'Guided form',
+    quote: {
+      title: 'Build your project and see your estimate',
       description:
-        'Soon you’ll be able to describe your project step by step right here and get a tailored proposal.',
+        'Pick who will use it, where and what for. At the end you’ll see a summary with the price range and the next steps.',
+      cta: 'Get a quote',
     },
   },
 

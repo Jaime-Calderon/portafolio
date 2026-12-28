@@ -17,7 +17,13 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
         <p className="text-center text-sm text-muted sm:text-left">{t.footer.copyright(CURRENT_YEAR)}</p>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-center gap-1">
+          <a
+            href={`#${sectionIds.faq}`}
+            className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+          >
+            {t.faq.eyebrow}
+          </a>
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className={iconLink}>
             <GitHubIcon className="size-5" />
             <span className="sr-only">{t.footer.githubLabel}</span>

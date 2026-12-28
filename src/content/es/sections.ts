@@ -3,7 +3,7 @@ import type { SiteSections } from '../types/index.ts'
 
 /**
  * Textos en español de las secciones del sitio, en el orden en que aparecen en la página:
- * menú, portada, sobre mí, servicios, proyectos, proceso, perfil, contacto y pie.
+ * menú, portada, sobre mí, servicios, proyectos, qué incluye, perfil, preguntas, contacto y pie.
  * `site` trae lo que no se traduce (el nombre y los lenguajes de programación).
  */
 export const sections: SiteSections = {
@@ -26,7 +26,7 @@ export const sections: SiteSections = {
     about: 'Sobre mí',
     services: 'Servicios',
     projects: 'Proyectos',
-    process: 'Proceso',
+    included: 'Qué incluye',
     profile: 'Perfil',
     contact: 'Contacto',
   },
@@ -148,38 +148,78 @@ export const sections: SiteSections = {
     ],
   },
 
-  process: {
-    eyebrow: 'Proceso',
-    title: 'Así trabajamos, paso a paso',
-    description:
-      'Un proceso claro para que siempre sepas en qué etapa va tu proyecto y qué sigue.',
-    stepLabel: 'Paso',
-    steps: [
+  included: {
+    eyebrow: 'Qué incluye',
+    title: 'Tú sigues con tu negocio. Yo me encargo del cambio.',
+    description: 'No tienes que empezar de cero: partimos de lo que ya usas.',
+    cards: [
       {
-        icon: 'call',
-        title: 'Videollamada',
+        icon: 'transfer',
+        title: 'Puedes traer lo que ya tienes',
+        badge: 'Opcional',
         description:
-          'Platicamos para conocer tus necesidades, tu negocio y lo que quieres lograr.',
+          '¿Llevas todo en libreta, en Excel o en otro sistema? Lo puedo pasar al nuevo y lo revisamos juntos antes de arrancar. El costo depende de cómo lo tengas.',
       },
       {
-        icon: 'proposal',
-        title: 'Propuesta con paquetes',
+        icon: 'preview',
+        title: 'Lo ves antes de que esté terminado',
         description:
-          'Te envío una propuesta con paquetes claros (alcance, tiempos y costo) para que elijas el que mejor te funcione.',
+          'A la mitad te muestro una versión de prueba para que la uses y me digas qué ajustar.',
       },
       {
-        icon: 'build',
-        title: 'Desarrollo con revisión a la mitad',
-        description:
-          'Construyo tu proyecto y a la mitad lo revisamos juntos para hacer ajustes a tiempo.',
+        icon: 'training',
+        title: 'Tu equipo aprende a usarlo',
+        description: 'Te capacito a ti y a quienes lo vayan a usar.',
       },
       {
-        icon: 'delivery',
-        title: 'Entrega y capacitación',
+        icon: 'support',
+        title: 'No te dejo solo',
+        description: 'Durante un mes después de la entrega resuelvo dudas y corrijo errores.',
+      },
+      {
+        icon: 'privacy',
+        title: 'Tu información es tuya',
         description:
-          'Te entrego todo funcionando y te enseño a usarlo y administrarlo con confianza.',
+          'No la comparto ni la uso para otra cosa. Si un día te vas, te llevas una copia.',
       },
     ],
+    workflow: {
+      title: 'Cómo trabajamos',
+      stepLabel: 'Paso',
+      steps: [
+        {
+          icon: 'quote',
+          title: 'Cotiza',
+          description:
+            'Arma tu proyecto en la página y ve un rango de precio, o escríbeme directo.',
+        },
+        {
+          icon: 'call',
+          title: 'Videollamada',
+          description:
+            'Afinamos los detalles. Hacemos las que hagan falta hasta que quede claro qué quieres.',
+        },
+        {
+          icon: 'proposal',
+          title: 'Propuesta y contrato',
+          description:
+            'Dejamos por escrito las funciones, el tiempo y el precio final. Empiezo con el 50% de anticipo.',
+        },
+        {
+          icon: 'build',
+          title: 'Desarrollo con revisión a la mitad',
+          description: 'Construyo tu proyecto y a la mitad lo revisas para ajustar a tiempo.',
+        },
+        {
+          icon: 'delivery',
+          title: 'Entrega y capacitación',
+          description:
+            'Pagas el 50% restante, te entrego todo funcionando y te enseño a usarlo.',
+        },
+      ],
+    },
+    doubts: '¿Te quedó alguna duda?',
+    faqLink: 'Ver preguntas frecuentes',
   },
 
   profile: {
@@ -279,19 +319,66 @@ export const sections: SiteSections = {
     },
   },
 
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Dudas comunes antes de empezar',
+    description: 'Abre una pregunta para ver su respuesta. Si falta la tuya, escríbeme.',
+    items: (monthly) => [
+      {
+        question: '¿Qué pasa si se me ocurre otra función?',
+        answer:
+          'No hay problema. Si todavía no firmamos, la agregamos a la propuesta. Si ya empezamos, te digo cuánto cuesta y cuánto tiempo suma, y tú decides. No hago ni cobro nada extra sin que lo apruebes.',
+      },
+      {
+        question: '¿Hasta cuándo puedo pedir cambios?',
+        answer:
+          'Antes del contrato, los que quieras. En la revisión de la mitad ajustamos lo que ya acordamos. Una función que no está en la propuesta se cotiza aparte.',
+      },
+      {
+        question: '¿Qué incluye el mes después de la entrega?',
+        answer:
+          'Capacitación, dudas y corrección de errores míos: si algo que acordamos no funciona como quedó en la propuesta, lo arreglo sin costo. No incluye funciones nuevas ni cambios a lo que ya aprobaste.',
+      },
+      {
+        question: '¿Y después de ese mes?',
+        answer: `Puedes quedarte con la plataforma por tu cuenta o tomar la mensualidad, desde ${monthly} al mes: servidor y respaldos, actualizaciones y correcciones, soporte y cambios pequeños.`,
+      },
+      {
+        question: '¿Cómo se paga?',
+        answer:
+          '50% para empezar y 50% a la entrega. El rango de la página es un estimado; el precio final queda en la propuesta.',
+      },
+      {
+        question: '¿Cuánto tarda?',
+        answer:
+          'Depende de lo que elijas; al cotizar ves un estimado. Cuenta desde el anticipo y desde que me entregas tu material. Si algo se retrasa, la fecha se recorre.',
+      },
+      {
+        question: '¿Puedo traer la información que ya tengo?',
+        answer:
+          'Sí. Un Excel ordenado tiene precio fijo. Una libreta u otro sistema los reviso primero, porque depende de cuánta información sea y de cómo esté. Antes de arrancar la revisamos juntos.',
+      },
+      {
+        question: '¿Hay costos aparte?',
+        answer:
+          'Puede haber costos de otras empresas, como el dominio, las tiendas de apps o la comisión por cobrar con tarjeta. Te los detallo en la propuesta.',
+      },
+    ],
+  },
+
   contact: {
     eyebrow: 'Contacto',
     title: '¿Tienes un proyecto en mente?',
-    description: 'Cuéntame qué necesitas y te respondo lo antes posible.',
+    description: 'Cuéntame qué necesitas y te respondo en máximo 2 días hábiles.',
     emailLabel: 'Correo electrónico',
     emailCta: 'Escribir correo',
     copyCta: 'Copiar correo',
     copied: '¡Correo copiado!',
-    form: {
-      badge: 'Próximamente',
-      title: 'Formulario guiado',
+    quote: {
+      title: 'Arma tu proyecto y ve tu estimado',
       description:
-        'Muy pronto podrás describir tu proyecto paso a paso aquí mismo y recibir una propuesta a tu medida.',
+        'Elige quién lo va a usar, en dónde y para qué. Al final ves un resumen con el rango de precio y los siguientes pasos.',
+      cta: 'Cotizar mi proyecto',
     },
   },
 

@@ -1,23 +1,28 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { mainContentId, navOrder, sectionIds, site } from '../../content/index.ts'
+import { mainContentId, navOrder, pageTitleIds, sectionIds, site } from '../../content/index.ts'
 import { useActiveSection } from '../../hooks/useActiveSection.ts'
+import { usePage } from '../../hooks/usePage.ts'
 import { useScrolled } from '../../hooks/useScrolled.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
+import { demosHref } from '../../lib/demo-route.ts'
+import { quoteHref } from '../../lib/quote-route.ts'
 import { LanguageToggle } from '../controls/LanguageToggle.tsx'
 import { ThemeSelector } from '../controls/ThemeSelector.tsx'
+import { ButtonLink } from '../ui/Button.tsx'
 import { Monogram } from '../ui/Monogram.tsx'
 
 const NAV_IDS = navOrder.map((key) => sectionIds[key])
 const MOBILE_MENU_ID = 'menu-movil'
 
 /**
- * Menú fijo arriba: logo, enlaces a las secciones (marca la que se está viendo), idioma y tema.
- * En celular los enlaces se esconden en un menú desplegable.
+ * Menú fijo arriba, el mismo en todas las páginas: logo, secciones, "Demos", idioma, tema y "Cotizar".
+ * Marca lo que se está viendo. En celular los enlaces se esconden en un menú desplegable.
  */
 export function Header() {
   const t = useContent()
+  const page = usePage()
   const activeId = useActiveSection(NAV_IDS)
   const scrolled = useScrolled()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -46,7 +51,15 @@ export function Header() {
     }
   }, [menuOpen])
 
-  const links = navOrder.map((key) => ({ id: sectionIds[key], label: t.nav[key] }))
+  const links = [
+    ...navOrder.map((key) => ({
+      href: `#${sectionIds[key]}`,
+      label: t.nav[key],
+      current: page === 'home' && sectionIds[key] === activeId ? ('true' as const) : undefined,
+    })),
+    { href: demosHref, label: t.demos.open, current: page === 'demos' ? ('page' as const) : undefined },
+  ]
+  const quoteCurrent = page === 'quote' ? 'page' : undefined
 
   return (
     <>
@@ -63,13 +76,21 @@ export function Header() {
           'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300',
           menuOpen
             ? 'border-line bg-canvas'
-            : scrolled
+            : scrolled || page !== 'home'
               ? 'border-line bg-canvas/80 backdrop-blur-xl'
               : 'border-transparent',
+          // Las otras páginas traen su propia barra de desplazamiento: aparta su ancho para que el menú no brinque.
+          page !== 'home' && 'overflow-hidden [scrollbar-gutter:stable]',
         )}
       >
         <a
           href={`#${mainContentId}`}
+          onClick={(event) => {
+            // En las otras páginas cambiar la dirección las cerraría: solo se mueve el foco.
+            if (page === 'home') return
+            event.preventDefault()
+            document.getElementById(pageTitleIds[page])?.focus()
+          }}
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-60 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
         >
           {t.a11y.skipToContent}
@@ -78,25 +99,28 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <a
             href={`#${sectionIds.home}`}
+            onClick={() => setMenuOpen(false)}
             aria-label={t.a11y.homeLink}
             className="flex items-center gap-2.5 rounded-xl"
           >
             <Monogram />
-            <span className="text-base font-bold tracking-tight text-ink">{site.name}</span>
+            {/* Entre 1024 y 1280 px va solo el monograma, para que quepan los enlaces. */}
+            <span className="text-base font-bold tracking-tight whitespace-nowrap text-ink lg:max-xl:hidden">
+              {site.name}
+            </span>
           </a>
 
           <nav aria-label={t.a11y.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {links.map((link) => {
-                const active = link.id === activeId
                 return (
-                  <li key={link.id}>
+                  <li key={link.href}>
                     <a
-                      href={`#${link.id}`}
-                      aria-current={active ? 'true' : undefined}
+                      href={link.href}
+                      aria-current={link.current}
                       className={cn(
-                        'rounded-full px-3 py-2 text-sm font-medium transition-colors',
-                        active
+                        'rounded-full px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors xl:px-2.5',
+                        link.current
                           ? 'bg-accent-soft text-accent-soft-ink'
                           : 'text-ink-soft hover:text-accent',
                       )}
@@ -114,6 +138,13 @@ export function Header() {
             <div className="hidden lg:block">
               <ThemeSelector />
             </div>
+            <ButtonLink
+              href={quoteHref}
+              aria-current={quoteCurrent}
+              className="aria-[current=page]:ring-2 aria-[current=page]:ring-accent/60 max-lg:hidden max-xl:px-4"
+            >
+              {t.quote.open}
+            </ButtonLink>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -131,20 +162,24 @@ export function Header() {
           </div>
         </div>
 
-        <div id={MOBILE_MENU_ID} hidden={!menuOpen} className="border-t border-line lg:hidden">
+        {/* En pantallas bajitas el menú se desliza, para que nada quede fuera. */}
+        <div
+          id={MOBILE_MENU_ID}
+          hidden={!menuOpen}
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line lg:hidden"
+        >
           <nav aria-label={t.a11y.mainNav} className="mx-auto max-w-6xl px-5 pt-3 pb-6 sm:px-8">
             <ul className="grid gap-1">
               {links.map((link) => {
-                const active = link.id === activeId
                 return (
-                  <li key={link.id}>
+                  <li key={link.href}>
                     <a
-                      href={`#${link.id}`}
+                      href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      aria-current={active ? 'true' : undefined}
+                      aria-current={link.current}
                       className={cn(
                         'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
-                        active
+                        link.current
                           ? 'bg-accent-soft text-accent-soft-ink'
                           : 'text-ink-soft hover:bg-surface hover:text-accent',
                       )}
@@ -155,6 +190,14 @@ export function Header() {
                 )
               })}
             </ul>
+            <ButtonLink
+              href={quoteHref}
+              aria-current={quoteCurrent}
+              onClick={() => setMenuOpen(false)}
+              className="mt-4 w-full aria-[current=page]:ring-2 aria-[current=page]:ring-accent/60"
+            >
+              {t.quote.open}
+            </ButtonLink>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <span aria-hidden="true" className="text-sm font-medium text-muted">
                 {t.controls.themeLabel}

@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { demoFeaturesSlug, demoIds, demoOrder, sectionIds } from '../content/index.ts'
+import { demoFeaturesSlug, demoIds, demoOrder } from '../content/index.ts'
 import type { DemoId, DemoView } from '../content/index.ts'
+import { subscribeToHash } from './hash.ts'
 
 /**
  * Navegación de la pantalla de demos con el hash de la URL (/#demo-punto-de-venta…):
- * funciona en cualquier hosting estático, el botón "atrás" la cierra y se puede compartir
+ * funciona en cualquier hosting estático, el botón "atrás" regresa y se puede compartir
  * el enlace directo a una demo o a sus características (/#demo-punto-de-venta/caracteristicas).
  */
 
@@ -31,21 +32,8 @@ export function demoHref(id: DemoId, view: DemoView = 'demo'): string {
   return `#${demoIds[id]}${view === 'features' ? featuresSuffix : ''}`
 }
 
-// ¿Se entró a la demo desde el sitio? Si sí, "Volver" usa el historial y regresa al mismo
-// punto de la página; si se llegó con un enlace directo, lleva a la sección de proyectos.
-let openedFromSite = false
-
-window.addEventListener('hashchange', (event) => {
-  const isDemo = demoFromHash(new URL(event.newURL).hash) !== null
-  const wasDemo = demoFromHash(new URL(event.oldURL).hash) !== null
-  if (isDemo && !wasDemo) openedFromSite = true
-  if (!isDemo) openedFromSite = false
-})
-
-function subscribe(onChange: () => void) {
-  window.addEventListener('hashchange', onChange)
-  return () => window.removeEventListener('hashchange', onChange)
-}
+/** A dónde lleva "Demos" en el menú: la primera. */
+export const demosHref = demoHref('pos')
 
 function getSnapshot(): DemoId | null {
   return demoFromHash(window.location.hash)
@@ -57,12 +45,12 @@ function getViewSnapshot(): DemoView {
 
 /** Demo abierta según la URL, o null si se está viendo el sitio. */
 export function useDemoRoute(): DemoId | null {
-  return useSyncExternalStore(subscribe, getSnapshot)
+  return useSyncExternalStore(subscribeToHash, getSnapshot)
 }
 
 /** Pestaña abierta de la demo según la URL. */
 export function useDemoView(): DemoView {
-  return useSyncExternalStore(subscribe, getViewSnapshot)
+  return useSyncExternalStore(subscribeToHash, getViewSnapshot)
 }
 
 /**
@@ -77,12 +65,4 @@ export function switchDemo(id: DemoId, view: DemoView = viewFromHash(window.loca
 export function showDemoView(view: DemoView) {
   const id = demoFromHash(window.location.hash)
   if (id) window.location.replace(demoHref(id, view))
-}
-
-export function closeDemo() {
-  if (openedFromSite) {
-    window.history.back()
-  } else {
-    window.location.replace(`#${sectionIds.projects}`)
-  }
 }
