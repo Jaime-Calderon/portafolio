@@ -35,10 +35,12 @@ Todo el texto del sitio vive en `src/content`. Los componentes no tienen texto e
 | `src/content/en.ts`    | Todos los textos en inglés, con la misma estructura.                                       |
 | `src/content/site.ts`  | Lo que no se traduce: nombre, correo, GitHub, ruta del CV, lenguajes de programación, anclas. |
 | `src/content/types.ts` | La forma de los textos. Si agregas un campo, TypeScript te pide llenarlo en ambos idiomas.  |
+| `src/content/demo-data.ts` | Números ficticios de las demos (ventas, piezas, meseros). No se traducen y están cuadrados entre sí. |
 
 - **Agregar un proyecto:** copia un bloque de `projects.items` en `es.ts` y en `en.ts`.
-- **Demos interactivas:** sus textos y datos ficticios están en `demos`, al final de `es.ts` y `en.ts`.
-  El campo `demo` de cada proyecto decide qué demo abre su botón "Ver demo".
+- **Demos interactivas:** sus textos y datos ficticios están en `demos`, al final de `es.ts` y `en.ts`;
+  los números del punto de venta, en `demo-data.ts`. El campo `demo` de cada proyecto decide qué demo
+  abre su botón "Ver demo".
 - **Comprobar que no falte nada:** `npm run build` marca error si a un idioma le falta un texto.
 - **Cambiar colores:** variables al inicio de `src/index.css` (`:root` es el modo claro y `.dark` el oscuro).
 - **Título de la pestaña y descripción para buscadores:** campo `meta` de `es.ts` y `en.ts`.

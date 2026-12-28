@@ -69,7 +69,16 @@ export interface PosMenuItem {
   price: number
 }
 
+/** Formas de pago del punto de venta. */
+export type PosPaymentMethod = 'cash' | 'card' | 'transfer'
+
+/** Periodos de las estadísticas del punto de venta (los números están en demo-data.ts). */
+export type PosStatsPeriod = 'shift' | 'week' | 'month'
+
+export type CashMovementType = 'in' | 'out'
+
 export interface PosDemoContent extends DemoAppContent {
+  // Mesas y pedido
   tablesLabel: string
   tableName: (table: number) => string
   free: string
@@ -79,14 +88,18 @@ export interface PosDemoContent extends DemoAppContent {
   lineItem: (quantity: number, item: string) => string
   checkTitle: string
   emptyCheck: string
-  addOne: (item: string) => string
   removeOne: (item: string) => string
+  guestsLabel: string
+  addGuest: string
+  removeGuest: string
   subtotal: string
   total: string
   sendToKitchen: string
   inKitchen: string
   paidBadge: string
   newCheck: string
+
+  // Cocina
   kitchenTitle: string
   justNow: string
   minutesAgo: (minutes: number) => string
@@ -100,27 +113,141 @@ export interface PosDemoContent extends DemoAppContent {
     minutes: number
     items: readonly { id: string; quantity: number }[]
   }[]
+
+  // Cobro
   paymentMethod: string
-  cash: string
-  card: string
+  methods: Record<PosPaymentMethod, string>
   tip: string
   tipOption: (percent: number) => string
+  received: string
+  exact: string
+  changeDue: (amount: string) => string
   charge: (amount: string) => string
   goToOrder: string
   paidTitle: string
   paidDetail: (amount: string, method: string) => string
-  viewReport: string
-  salesToday: string
-  checks: string
-  averageCheck: string
-  topSellers: string
-  unitsSold: (units: string) => string
-  baseSales: number
-  baseChecks: number
-  topSellersData: readonly { id: string; units: number }[]
-  saleIncluded: string
-  saleMissing: string
+  viewShiftCut: string
+
+  // Corte de caja (como el de Finanzas: se calcula en vivo y se congela al cerrar el turno)
+  shiftOpen: string
+  shiftClosed: string
+  live: string
+  /** Hora de apertura ya escrita como se lee en el idioma (13:00, 1:00 PM). */
+  openingTime: string
+  openedBy: string
+  openedAt: (time: string, person: string, cash: string) => string
+  netTotal: string
+  netTotalDetail: (sales: string, outs: string, ins: string) => string
+  sales: string
+  ordersPaid: string
+  cancelled: (count: number) => string
+  averageTicket: string
+  tips: string
+  guests: string
+  perGuest: (amount: string) => string
+  discounts: string
+  byMethod: string
+  drawerTitle: string
+  openingCash: string
+  cashSales: string
+  cashIn: string
+  cashOut: string
+  expectedCash: string
+  countedCash: string
+  countPlaceholder: string
+  countForMe: string
+  difference: string
+  balanced: string
+  over: (amount: string) => string
+  short: (amount: string) => string
+  movementsTitle: string
+  movementTypes: Record<CashMovementType, string>
+  amountLabel: string
+  conceptLabel: string
+  conceptPlaceholder: string
+  addMovement: string
+  /** Movimientos que ya tenía el turno. */
+  baseMovements: readonly { type: CashMovementType; amount: number; concept: string; by: string }[]
+  you: string
+  logTitle: string
+  /** Bitácora que ya tenía el turno (lo que haces en la demo se agrega arriba). */
+  baseLog: readonly { time: string; text: string }[]
+  logSent: (table: string) => string
+  logPaid: (table: string, amount: string, method: string) => string
+  logMovement: (type: string, amount: string, concept: string) => string
+  logClosed: (difference: string) => string
+  closeShift: string
+  closeNeedsCount: string
+  reopenShift: string
+  whatsappTitle: string
+  whatsappHeader: string
+  whatsappOrders: (paid: number, cancelled: number, ticket: string) => string
+
+  // Estadísticas
+  periodsLabel: string
+  periods: Record<PosStatsPeriod, { label: string; previous: string; chartTitle: string; axis: string }>
+  hourLabel: (hour: number) => string
+  /** Lunes a domingo, abreviados. */
+  weekdays: readonly string[]
+  weekLabel: (week: number) => string
+  showTable: string
+  showChart: string
+  peak: string
+  includesDemo: string
+  missingDemo: string
   goToPayment: string
+  productsTitle: string
+  productColumns: { product: string; pieces: string; revenue: string; share: string }
+  sortBy: string
+  sortOptions: { pieces: string; revenue: string }
+  waitersTitle: string
+  waiterName: (index: number) => string
+  checksCount: (count: string) => string
+  insightsTitle: string
+  /** Recibe la hora (turno), el día de 0 = lunes a 6 = domingo (semana) o la semana (mes). */
+  insightPeak: Record<PosStatsPeriod, (key: number, amount: string) => string>
+  insightStar: (name: string, share: string) => string
+  insightEarner: (name: string, amount: string) => string
+  insightStarEarner: (name: string, amount: string) => string
+  insightLow: (name: string, pieces: string) => string
+  pdfTitle: string
+  pdfOptions: readonly string[]
+  pdfNote: string
+}
+
+/** Estado de un pedido en producción (además de la etapa en la que va). */
+export type ProductionStatus = 'onTrack' | 'atRisk' | 'late' | 'paused'
+
+export interface ProductionOrder {
+  code: string
+  client: string
+  product: string
+  /** Posición en `stages` de la etapa actual. */
+  stage: number
+  status: ProductionStatus
+  due: string
+  /** Posición en `pauseReasons`, solo para pedidos en pausa. */
+  pauseReason?: number
+}
+
+export interface ProductionMaterial {
+  name: string
+  unit: string
+  min: number
+  /** Cuánto se gasta con el botón "Usar". */
+  use: number
+  /** Del más antiguo al más nuevo: se consume primero el más antiguo. */
+  lots: readonly { code: string; received: string; quantity: number }[]
+}
+
+export interface ProductionTask {
+  text: string
+  /** Posición en `areas` del responsable. */
+  area: number
+  due: string
+  overdue: boolean
+  /** Viene de la junta anterior. */
+  carried: boolean
 }
 
 export interface ProductionDemoContent extends DemoAppContent {
@@ -129,34 +256,126 @@ export interface ProductionDemoContent extends DemoAppContent {
   stages: readonly { name: string; area: number }[]
   /** Columnas del tablero; cada una agrupa etapas por su posición. */
   columns: readonly { name: string; stages: readonly number[] }[]
-  orders: readonly { code: string; client: string; product: string; stage: number }[]
+
+  // Tablero y estados
+  statuses: Record<ProductionStatus | 'delivered', string>
+  statusFilterLabel: string
+  allOrders: string
+  orders: readonly ProductionOrder[]
+  dueOn: (date: string) => string
+  emptyColumn: string
+
+  // Seguimiento por etapas
   orderLabel: string
   viewAs: string
   currentStage: string
   completeStage: string
   stageCompleted: (stage: string) => string
   notYourTurn: (area: string) => string
-  delivered: string
   deliveredDetail: string
   stageDone: string
   stageCurrent: string
   stagePending: string
+  pause: string
+  resume: string
+  pauseReasonLabel: string
+  pauseReasons: readonly string[]
+  pausedNotice: (reason: string) => string
+  resumedNotice: string
+  pausedHint: string
+  historyTitle: string
+  historyCompleted: (area: string, stage: string) => string
+  historyPaused: (area: string, reason: string) => string
+  historyResumed: (area: string) => string
+  daysAgo: (days: number) => string
+  now: string
+
+  // Almacén
   warehouseAlert: (count: number) => string
   warehouseOk: string
-  materials: readonly { name: string; unit: string; stock: number; min: number; use: number }[]
+  materials: readonly ProductionMaterial[]
+  lotsLabel: string
   minimum: (amount: string) => string
   belowMin: string
   enough: string
   consume: (amount: string) => string
+  fifoUsed: (amount: string, lots: readonly string[]) => string
+  requestPurchase: string
+  purchaseRequested: string
+  purchaseNotice: (material: string) => string
+  /** Pendiente que se crea para Compras al pedir un material. */
+  purchaseTask: (material: string) => string
   resetStock: string
+
+  // Bases de datos
+  databasesLabel: string
+  databases: readonly { name: string; columns: readonly string[]; rows: readonly (readonly string[])[] }[]
+  /** Tabla de materiales: sus filas salen del almacén. */
+  materialsTable: { name: string; columns: readonly string[] }
+  searchLabel: string
+  searchPlaceholder: (table: string) => string
+  recordsCount: (count: number) => string
+  noResults: string
+  newRecord: string
+  newRecordLabel: string
+  save: string
+  recordAdded: (name: string) => string
+  materialsAuto: string
+
+  // Junta y minuta
   meetingTitle: string
+  meetingDate: string
+  attendeesTitle: string
+  present: string
+  absent: string
+  attendance: (present: number, total: number) => string
+  /** Áreas (por posición) que empiezan ausentes. */
+  initialAbsent: readonly number[]
   agendaTitle: string
   agenda: readonly string[]
+  agreementsTitle: string
+  agreements: readonly string[]
+  agreementLabel: string
+  agreementPlaceholder: string
+  addAgreement: string
+  generateMinute: string
+  minuteTitle: (date: string) => string
+  minuteAttendees: string
+  minuteAbsent: string
+  minuteAgenda: string
+  minuteAgreements: string
+  minuteTasks: string
+  minuteTaskLine: (text: string, area: string, due: string, done: boolean) => string
+  covered: string
+  notCovered: string
+  copyMinute: string
+  copied: string
+  previousMeetingsTitle: string
+  previousMeetings: readonly { date: string; summary: string }[]
+
+  // Pendientes
   tasksTitle: string
-  tasks: readonly { text: string; area: number }[]
+  tasks: readonly ProductionTask[]
   tasksDone: (done: number, total: number) => string
+  overdueCount: (count: number) => string
+  filterAll: string
   passTo: string
   passedTo: (area: string) => string
+  overdueLabel: string
+  carriedLabel: string
+  dueLabel: (date: string) => string
+  newTaskLabel: string
+  newTaskPlaceholder: string
+  newTaskArea: string
+  newTaskDue: string
+  /** Fechas para los pendientes nuevos. */
+  dueOptions: readonly string[]
+  addTask: string
+  taskAdded: (area: string) => string
+  closeMeeting: string
+  meetingClosed: (open: number, date: string) => string
+  nextMeetingDate: string
+  meetingClosedBadge: string
 }
 
 export interface RewardsDemoContent extends DemoAppContent {

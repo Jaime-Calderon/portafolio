@@ -12,6 +12,8 @@ export {
   site,
 } from './site.ts'
 export type * from './types.ts'
+export { posDemoData } from './demo-data.ts'
+export type { PosPeriodData } from './demo-data.ts'
 
 /** Diccionario de textos por idioma. */
 export const dictionaries: Record<Language, Content> = { es, en }

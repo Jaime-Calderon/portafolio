@@ -4,28 +4,39 @@ import {
   Check,
   ChefHat,
   CreditCard,
+  Landmark,
+  Lock,
   Minus,
   Plus,
   ReceiptText,
   Send,
-  TrendingUp,
+  Wallet,
 } from 'lucide-react'
 import { useState } from 'react'
+import type { PosPaymentMethod } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
 import { demoButton, useFormatters } from './demo-shared.ts'
 import type { DemoScreenProps } from './demo-shared.ts'
+import { emptyRecorded, paymentMethods } from './pos/pos-model.ts'
+import type { CashMovement, LogEvent, Recorded } from './pos/pos-model.ts'
+import { PosShiftCut } from './pos/PosShiftCut.tsx'
+import { PosStats } from './pos/PosStats.tsx'
 
 const TABLES = [1, 2, 3, 4, 5, 6]
 const TIP_OPTIONS = [0, 10, 15]
+const MAX_GUESTS = 12
 const MINE = 'mine'
 
-type Method = 'cash' | 'card'
+const methodIcons = { cash: Banknote, card: CreditCard, transfer: Landmark } as const
 
-interface Recorded {
-  amount: number
-  checks: number
-  units: Record<string, number>
+/** Opciones de "recibido" en efectivo: redondeos a 50 y 100 y billetes grandes, mayores al total. */
+function cashOptions(total: number) {
+  const candidates = [Math.ceil(total / 50) * 50, Math.ceil(total / 100) * 100, 200, 500, 1000]
+  return [...new Set(candidates)]
+    .filter((value) => value > total)
+    .sort((a, b) => a - b)
+    .slice(0, 3)
 }
 
 interface TicketProps {
@@ -74,19 +85,30 @@ function Ticket({ title, time, lines, ready, highlight, readyLabel, markReadyLab
   )
 }
 
-/** Demo del punto de venta: el pedido viaja de la mesa a la cocina, al cobro y al reporte. */
+/**
+ * Demo del punto de venta: el pedido viaja de la mesa a la cocina y al cobro, y todo
+ * lo que pasa se refleja en el corte de caja del turno y en las estadísticas.
+ */
 export function PosDemo({ step, goTo }: DemoScreenProps) {
   const t = useContent().demos.apps.pos
-  const { money, number } = useFormatters()
+  const { money } = useFormatters()
   const [table, setTable] = useState(4)
   const [category, setCategory] = useState(0)
   const [order, setOrder] = useState<Record<string, number>>({ tacos: 3, horchata: 2 })
+  const [guests, setGuests] = useState(2)
   const [sent, setSent] = useState(false)
   const [ready, setReady] = useState<string[]>([])
-  const [method, setMethod] = useState<Method>('card')
+  const [method, setMethod] = useState<PosPaymentMethod>('card')
   const [tip, setTip] = useState(10)
+  /** Billete con el que pagan en efectivo; null = exacto. */
+  const [received, setReceived] = useState<number | null>(null)
   const [paid, setPaid] = useState(false)
-  const [recorded, setRecorded] = useState<Recorded>({ amount: 0, checks: 0, units: {} })
+  // Lo que alimenta el corte y las estadísticas.
+  const [recorded, setRecorded] = useState<Recorded>(emptyRecorded)
+  const [log, setLog] = useState<LogEvent[]>([])
+  const [movements, setMovements] = useState<CashMovement[]>([])
+  const [counted, setCounted] = useState('')
+  const [closed, setClosed] = useState(false)
 
   const busyTables = t.otherTickets.map((ticket) => ticket.table)
   const menu = t.categories.flatMap((group) => group.items)
@@ -97,20 +119,34 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
   const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
   const tipAmount = Math.round((subtotal * tip) / 100)
   const total = subtotal + tipAmount
-  const methodLabel = method === 'cash' ? t.cash : t.card
+  const billOptions = cashOptions(total)
+  const bill = received !== null && billOptions.includes(received) ? received : null
 
   const change = (id: string, delta: number) =>
     setOrder((current) => ({ ...current, [id]: Math.max(0, (current[id] ?? 0) + delta) }))
 
   const markReady = (key: string) => setReady((list) => [...list, key])
 
+  const send = () => {
+    setSent(true)
+    setLog((events) => [...events, { kind: 'sent', table }])
+  }
+
   const pay = () => {
     setPaid(true)
     setRecorded((previous) => {
       const units = { ...previous.units }
       for (const line of lines) units[line.id] = (units[line.id] ?? 0) + line.quantity
-      return { amount: previous.amount + total, checks: previous.checks + 1, units }
+      return {
+        sales: previous.sales + subtotal,
+        tips: previous.tips + tipAmount,
+        checks: previous.checks + 1,
+        guests: previous.guests + guests,
+        units,
+        methods: { ...previous.methods, [method]: previous.methods[method] + subtotal },
+      }
     })
+    setLog((events) => [...events, { kind: 'paid', table, amount: total, method }])
   }
 
   const newCheck = () => {
@@ -118,9 +154,35 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
     setSent(false)
     setPaid(false)
     setTip(10)
+    setGuests(2)
+    setReceived(null)
     setReady((list) => list.filter((key) => key !== MINE))
     goTo(0)
   }
+
+  if (step === 3) {
+    return (
+      <PosShiftCut
+        recorded={recorded}
+        movements={movements}
+        log={log}
+        counted={counted}
+        closed={closed}
+        onCount={setCounted}
+        onAddMovement={(movement) => {
+          setMovements((list) => [...list, movement])
+          setLog((events) => [...events, { kind: 'movement', movement }])
+        }}
+        onClose={(difference) => {
+          setClosed(true)
+          setLog((events) => [...events, { kind: 'closed', difference }])
+        }}
+        onReopen={() => setClosed(false)}
+      />
+    )
+  }
+
+  if (step === 4) return <PosStats recorded={recorded} goTo={goTo} />
 
   if (step === 1) {
     return (
@@ -144,12 +206,7 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
           ) : (
             <li className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-line p-4 text-center">
               <p className="text-sm text-muted">{t.notSent}</p>
-              <button
-                type="button"
-                disabled={lines.length === 0}
-                onClick={() => setSent(true)}
-                className={cn(demoButton.primary, 'mt-3')}
-              >
+              <button type="button" disabled={lines.length === 0} onClick={send} className={cn(demoButton.primary, 'mt-3')}>
                 <Send aria-hidden="true" className="size-4" />
                 {t.sendNow}
               </button>
@@ -183,11 +240,12 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
             <Check aria-hidden="true" className="size-8" />
           </span>
           <h3 className="mt-4 text-xl font-bold text-ink">{t.paidTitle}</h3>
-          <p className="mt-1 text-muted">{t.paidDetail(money(total), methodLabel)}</p>
+          <p className="mt-1 text-muted">{t.paidDetail(money(total), t.methods[method])}</p>
+          {method === 'cash' && bill !== null && <p className="mt-1 font-semibold text-ink">{t.changeDue(money(bill - total))}</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <button type="button" onClick={() => goTo(3)} className={demoButton.primary}>
-              <TrendingUp aria-hidden="true" className="size-4" />
-              {t.viewReport}
+              <Wallet aria-hidden="true" className="size-4" />
+              {t.viewShiftCut}
             </button>
             <button type="button" onClick={newCheck} className={demoButton.secondary}>
               {t.newCheck}
@@ -244,28 +302,27 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
         <div className="space-y-5">
           <fieldset>
             <legend className="text-sm font-semibold text-ink">{t.paymentMethod}</legend>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              {(['cash', 'card'] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={method === option}
-                  onClick={() => setMethod(option)}
-                  className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition',
-                    method === option
-                      ? 'border-accent bg-accent-soft text-accent-soft-ink'
-                      : 'border-line bg-surface text-ink-soft hover:border-accent/50',
-                  )}
-                >
-                  {option === 'cash' ? (
-                    <Banknote aria-hidden="true" className="size-4" />
-                  ) : (
-                    <CreditCard aria-hidden="true" className="size-4" />
-                  )}
-                  {option === 'cash' ? t.cash : t.card}
-                </button>
-              ))}
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {paymentMethods.map((option) => {
+                const Icon = methodIcons[option]
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={method === option}
+                    onClick={() => setMethod(option)}
+                    className={cn(
+                      'flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2.5 text-center text-xs font-semibold transition @sm:text-sm',
+                      method === option
+                        ? 'border-accent bg-accent-soft text-accent-soft-ink'
+                        : 'border-line bg-surface text-ink-soft hover:border-accent/50',
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                    {t.methods[option]}
+                  </button>
+                )
+              })}
             </div>
           </fieldset>
           <fieldset>
@@ -284,82 +341,47 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
               ))}
             </div>
           </fieldset>
-          <button type="button" onClick={pay} className={cn(demoButton.primary, 'w-full py-3 text-base')}>
-            {t.charge(money(total))}
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  if (step === 3) {
-    const sales = t.baseSales + recorded.amount
-    const checks = t.baseChecks + recorded.checks
-    const stats = [
-      { label: t.salesToday, value: money(sales) },
-      { label: t.checks, value: number(checks) },
-      { label: t.averageCheck, value: money(Math.round(sales / checks)) },
-    ]
-    const sellers = t.topSellersData
-      .map((seller) => ({
-        ...seller,
-        name: nameOf(seller.id),
-        units: seller.units + (recorded.units[seller.id] ?? 0),
-      }))
-      .sort((a, b) => b.units - a.units)
-    const maxUnits = Math.max(1, ...sellers.map((seller) => seller.units))
-
-    return (
-      <div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className={cn(
-                'rounded-xl border bg-surface p-4 transition',
-                recorded.checks > 0 ? 'border-accent/40' : 'border-line',
-              )}
-            >
-              <p className="text-xs font-semibold tracking-wide text-muted uppercase">{stat.label}</p>
-              <p className="mt-1 text-2xl font-bold text-ink tabular-nums">{stat.value}</p>
+          {method === 'cash' && (
+            <fieldset>
+              <legend className="text-sm font-semibold text-ink">{t.received}</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {[null, ...billOptions].map((value) => (
+                  <button
+                    key={value ?? 'exact'}
+                    type="button"
+                    aria-pressed={bill === value}
+                    onClick={() => setReceived(value)}
+                    className={cn(demoButton.chip, bill === value ? demoButton.chipOn : demoButton.chipOff)}
+                  >
+                    {value === null ? t.exact : money(value)}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 min-h-5 text-sm font-semibold text-ink">
+                {bill !== null && t.changeDue(money(bill - total))}
+              </p>
+            </fieldset>
+          )}
+          {closed ? (
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface-muted p-3 text-sm">
+              <span className="flex items-center gap-1.5 font-semibold text-ink">
+                <Lock aria-hidden="true" className="size-4" />
+                {t.shiftClosed}
+              </span>
+              <button
+                type="button"
+                onClick={() => setClosed(false)}
+                className="font-semibold text-accent hover:underline"
+              >
+                {t.reopenShift}
+              </button>
             </div>
-          ))}
-        </div>
-        {recorded.checks > 0 ? (
-          <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
-            <Check aria-hidden="true" className="size-4" />
-            {t.saleIncluded}
-          </p>
-        ) : (
-          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-            {t.saleMissing}
-            <button
-              type="button"
-              onClick={() => goTo(2)}
-              className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
-            >
-              {t.goToPayment}
-              <ArrowRight aria-hidden="true" className="size-3.5" />
+          ) : (
+            <button type="button" onClick={pay} className={cn(demoButton.primary, 'w-full py-3 text-base')}>
+              {t.charge(money(total))}
             </button>
-          </p>
-        )}
-        <h3 className="mt-6 font-semibold text-ink">{t.topSellers}</h3>
-        <ul className="mt-3 space-y-3">
-          {sellers.map((seller) => (
-            <li key={seller.id}>
-              <div className="flex justify-between gap-3 text-sm">
-                <span className="text-ink">{seller.name}</span>
-                <span className="text-muted">{t.unitsSold(number(seller.units))}</span>
-              </div>
-              <div className="mt-1.5 h-2 rounded-full bg-surface-muted">
-                <div
-                  className="h-full rounded-full bg-brand transition-all duration-700"
-                  style={{ width: `${(seller.units / maxUnits) * 100}%` }}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
+          )}
+        </div>
       </div>
     )
   }
@@ -376,7 +398,7 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
               <button
                 key={tableNumber}
                 type="button"
-                disabled={busy || paid}
+                disabled={busy || paid || sent}
                 aria-pressed={active}
                 onClick={() => setTable(tableNumber)}
                 className={cn(
@@ -459,10 +481,36 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
               </span>
             )}
           </div>
+          <div className="mt-3 flex items-center justify-between gap-2 text-sm">
+            <span className="text-muted">{t.guestsLabel}</span>
+            <span className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label={t.removeGuest}
+                disabled={paid || guests <= 1}
+                onClick={() => setGuests((value) => Math.max(1, value - 1))}
+                className="grid size-7 place-items-center rounded-lg border border-line bg-surface text-ink-soft transition hover:border-accent/50 disabled:opacity-40"
+              >
+                <Minus aria-hidden="true" className="size-3.5" />
+              </button>
+              <span className="w-7 text-center font-semibold text-ink tabular-nums" aria-live="polite">
+                {guests}
+              </span>
+              <button
+                type="button"
+                aria-label={t.addGuest}
+                disabled={paid || guests >= MAX_GUESTS}
+                onClick={() => setGuests((value) => Math.min(MAX_GUESTS, value + 1))}
+                className="grid size-7 place-items-center rounded-lg border border-line bg-surface text-ink-soft transition hover:border-accent/50 disabled:opacity-40"
+              >
+                <Plus aria-hidden="true" className="size-3.5" />
+              </button>
+            </span>
+          </div>
           {lines.length === 0 ? (
             <p className="mt-3 flex-1 text-sm text-muted">{t.emptyCheck}</p>
           ) : (
-            <ul className="mt-3 flex-1 space-y-1.5">
+            <ul className="mt-3 flex-1 space-y-1.5 border-t border-line pt-3">
               {lines.map((line) => (
                 <li key={line.id} className="flex items-center gap-2 text-sm">
                   <span className="min-w-0 flex-1 text-ink">{t.lineItem(line.quantity, line.name)}</span>
@@ -494,7 +542,7 @@ export function PosDemo({ step, goTo }: DemoScreenProps) {
               <button
                 type="button"
                 disabled={lines.length === 0 || sent}
-                onClick={() => setSent(true)}
+                onClick={send}
                 className={cn(demoButton.primary, 'mt-3 w-full')}
               >
                 {sent ? (

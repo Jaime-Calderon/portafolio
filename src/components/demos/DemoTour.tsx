@@ -86,7 +86,8 @@ export default function DemoTour({ app }: { app: DemoId }) {
             <MousePointerClick aria-hidden="true" className="size-4 shrink-0 text-accent" />
             {current.hint}
           </p>
-          <div className="flex gap-2">
+          {/* En celular los botones se reparten el ancho; si el de la siguiente app no cabe, baja de línea. */}
+          <div className="flex flex-wrap gap-2 max-sm:w-full">
             <button
               type="button"
               onClick={() => setStep(step - 1)}
@@ -94,7 +95,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
               className={buttonClasses(
                 'secondary',
                 'md',
-                'disabled:pointer-events-none disabled:opacity-40',
+                'max-sm:grow disabled:pointer-events-none disabled:opacity-40',
               )}
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
@@ -103,7 +104,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
             <button
               type="button"
               onClick={() => (isLast ? switchDemo(nextApp) : setStep(step + 1))}
-              className={buttonClasses('primary', 'md')}
+              className={buttonClasses('primary', 'md', 'max-sm:grow')}
             >
               {isLast ? t.nextApp(t.apps[nextApp].tab) : t.next}
               <ArrowRight aria-hidden="true" className="size-4" />

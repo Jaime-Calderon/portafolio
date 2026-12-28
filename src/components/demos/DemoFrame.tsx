@@ -34,7 +34,8 @@ export function DemoFrame({ variant, title, children }: DemoFrameProps) {
         </span>
         <span className="truncate text-xs font-semibold text-muted">{title}</span>
       </div>
-      <div className="min-h-[28rem] p-4 sm:p-6">{children}</div>
+      {/* @container: las demos acomodan sus columnas según el ancho de esta ventana, no el de la pantalla. */}
+      <div className="@container min-h-[28rem] p-4 sm:p-6">{children}</div>
     </div>
   )
 }
