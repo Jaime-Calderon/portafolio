@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import {
+  addWish,
+  answerData,
+  dataToQuote,
+  emptyAnswers,
+  emptySelection,
+  fitOf,
+  getQuote,
+  minDate,
+  stepsFor,
+  toPrepare,
+  toggleDataSource,
+  toggleExtra,
+  toggleFocus,
+  togglePlatform,
+  toggleUser,
+  type Selection,
+} from '../src/components/quote/quote-model.ts'
+import { dataLabel, listItems, toQuoteLabels } from '../src/components/quote/quote-text.ts'
+import { dictionaries, pricing } from '../src/content/index.ts'
+
+/** Pruebas del cálculo y las reglas de "Cotizar". Se corren con `npm test`. */
+
+const pick = (changes: Partial<Selection>): Selection => ({ ...emptySelection, ...changes })
+
+// ─── Casos con cifras exactas ───
+
+test('empleados, web básica, interno con juntas e inventario', () => {
+  const quote = getQuote(
+    pick({
+      users: ['employees'],
+      platforms: ['web'],
+      focuses: ['internal'],
+      extras: ['meetings', 'inventory'],
+    }),
+  )
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 8500, min: 8500, max: 11000, monthly: 0, weeks: { min: 4, max: 5 } })
+})
+
+test('clientes, web con dominio propio y programa de clientes', () => {
+  const quote = getQuote(
+    pick({ users: ['clients'], platforms: ['web'], domain: 'own', focuses: ['loyalty'] }),
+  )
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 6500, min: 6500, max: 8500, monthly: 1000, weeks: { min: 3, max: 4 } })
+})
+
+test('clientes, las dos apps, programa de clientes, tienda y cobro', () => {
+  const quote = getQuote(
+    pick({
+      users: ['clients'],
+      platforms: ['ios', 'android'],
+      focuses: ['loyalty', 'store', 'payments'],
+    }),
+  )
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 17000, min: 17000, max: 22000, monthly: 1000, weeks: { min: 7, max: 9 } })
+})
+
+// ─── Pasar la información que ya tiene ───
+
+const workshop = pick({
+  users: ['employees'],
+  platforms: ['web'],
+  focuses: ['internal'],
+  extras: ['meetings', 'inventory'],
+})
+
+test('empleados, web básica, interno con juntas e inventario, y Excel', () => {
+  const quote = getQuote(workshop, ['sheets'])
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 9500, min: 9500, max: 12500, monthly: 0, weeks: { min: 4, max: 5 } })
+  assert.deepEqual(dataToQuote(['sheets'], true), [])
+})
+
+test('lo mismo con libreta: no suma y queda por cotizar', () => {
+  const quote = getQuote(workshop, ['paper'])
+  assert.deepEqual([quote.total, quote.min, quote.max], [8500, 8500, 11000])
+  assert.deepEqual(dataToQuote(['paper'], true), ['paper'])
+})
+
+test('clientes, las dos apps, programa, tienda y cobro, con Excel y otro sistema', () => {
+  const quote = getQuote(
+    pick({ users: ['clients'], platforms: ['ios', 'android'], focuses: ['loyalty', 'store', 'payments'] }),
+    ['sheets', 'system'],
+  )
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 18000, min: 18000, max: 23500, monthly: 1000, weeks: { min: 8, max: 10 } })
+  assert.deepEqual(dataToQuote(['sheets', 'system'], true), ['system'])
+})
+
+test('sin rango no se suma nada y todo queda por cotizar', () => {
+  const onlyOther = pick({ platforms: ['web'], focuses: ['other'] })
+  assert.equal(getQuote(onlyOther, ['sheets']).total, getQuote(onlyOther).total)
+  // Quien ya tiene plataforma no lleva selección.
+  assert.equal(getQuote(emptySelection, ['sheets']).total, 0)
+  assert.deepEqual(dataToQuote(['sheets', 'paper'], false), ['sheets', 'paper'])
+})
+
+test('el factor también mueve el precio de Excel', () => {
+  const { factor } = pricing
+  try {
+    pricing.factor = 2
+    assert.equal(getQuote(workshop, ['sheets']).total, 19000)
+  } finally {
+    pricing.factor = factor
+  }
+})
+
+test('contestar "No" borra lo elegido y resta su precio', () => {
+  const yes = toggleDataSource(toggleDataSource(answerData(emptyAnswers.data, true), 'paper'), 'sheets')
+  assert.deepEqual(yes, { needed: true, sources: ['sheets', 'paper'] })
+  const no = answerData(yes, false)
+  assert.deepEqual(no, { needed: false, sources: [] })
+  assert.equal(getQuote(workshop, no.sources).total, 8500)
+})
+
+test('la respuesta se lee en la barra y en el resumen', () => {
+  const t = dictionaries.es.quote
+  const data = { needed: true, sources: ['sheets', 'system'] } as const
+  const chips = (isRange: boolean) =>
+    listItems(emptySelection, data, isRange, t).map((item) => [item.id, item.toQuote])
+  assert.deepEqual(chips(true), [['sheets', false], ['system', true]])
+  assert.deepEqual(chips(false), [['sheets', true], ['system', true]])
+  assert.deepEqual(toQuoteLabels(emptySelection, data, true, t), ['Pasar datos de otro sistema'])
+  assert.equal(dataLabel(data, t), 'Excel o Google Sheets, Otro sistema o app')
+  assert.equal(dataLabel({ needed: false, sources: [] }, t), 'No')
+  assert.equal(dataLabel(emptyAnswers.data, t), '')
+})
+
+// ─── Caminos ───
+
+test('quien ya tiene plataforma no pasa por las funciones ni por el diseño', () => {
+  assert.deepEqual(stepsFor('existing'), ['start', 'review', 'business', 'details', 'summary'])
+  assert.deepEqual(stepsFor('idea'), ['start', 'project', 'look', 'business', 'details', 'summary'])
+  assert.deepEqual(stepsFor('design'), stepsFor('idea'))
+})
+
+// ─── Cuándo hay rango y mensualidad ───
+
+test('el acceso de empleados y clientes no se acumula', () => {
+  const base = { platforms: ['web'], focuses: ['agenda'] } as const
+  const clients = getQuote(pick({ ...base, users: ['clients'] }))
+  const both = getQuote(pick({ ...base, users: ['employees', 'clients'] }))
+  assert.equal(both.total, clients.total)
+})
+
+test('sin plataforma o sin enfoque no hay rango', () => {
+  assert.deepEqual(getQuote(emptySelection).missing, ['platform', 'focus'])
+  const quote = getQuote(pick({ platforms: ['web'] }))
+  assert.equal(quote.status, 'incomplete')
+  assert.deepEqual([quote.min, quote.max], [0, 0])
+})
+
+test('"Otro" solo queda por cotizar y acompañado no suma', () => {
+  const alone = getQuote(pick({ platforms: ['web'], focuses: ['other'] }))
+  assert.deepEqual([alone.status, alone.min, alone.max], ['quote', 0, 0])
+  const together = getQuote(pick({ platforms: ['web'], focuses: ['agenda', 'other'] }))
+  assert.deepEqual([together.status, together.total], ['range', 3500])
+})
+
+test('una app lleva mensualidad aunque solo la use el dueño', () => {
+  assert.equal(getQuote(pick({ platforms: ['ios'], focuses: ['agenda'] })).monthly, 1000)
+})
+
+// ─── Lo que un cambio quita de rebote ───
+
+test('quitar clientes quita tienda y cobro con sus extras, y conserva lo demás', () => {
+  const { selection, removed } = toggleUser(
+    pick({
+      users: ['clients'],
+      platforms: ['web'],
+      focuses: ['agenda', 'store', 'payments'],
+      extras: ['reminders', 'recurring'],
+    }),
+    'clients',
+  )
+  assert.deepEqual(selection.focuses, ['agenda'])
+  assert.deepEqual(selection.extras, ['reminders'])
+  assert.deepEqual(removed, { focuses: ['store', 'payments'], extras: ['recurring'], domain: false })
+})
+
+test('tienda y cobro no se pueden elegir sin clientes', () => {
+  const before = pick({ platforms: ['web'] })
+  assert.equal(toggleFocus(before, 'store').selection, before)
+})
+
+test('quitar un enfoque quita solo sus extras', () => {
+  const { selection, removed } = toggleFocus(
+    pick({ platforms: ['web'], focuses: ['internal', 'pos'], extras: ['gantt', 'tables'] }),
+    'internal',
+  )
+  assert.deepEqual([selection.focuses, selection.extras], [['pos'], ['tables']])
+  assert.deepEqual(removed?.extras, ['gantt'])
+})
+
+test('quitar la página web quita el dominio propio y conserva los enfoques', () => {
+  const { selection, removed } = togglePlatform(
+    pick({ platforms: ['web'], domain: 'own', focuses: ['agenda'] }),
+    'web',
+  )
+  assert.deepEqual([selection.domain, selection.focuses, removed?.domain], ['basic', ['agenda'], true])
+})
+
+test('un cambio que no quita nada no avisa', () => {
+  assert.equal(toggleUser(emptySelection, 'employees').removed, null)
+  assert.equal(toggleFocus(pick({ focuses: ['store'] }), 'store').removed, null)
+})
+
+test('los extras quedan en el orden de la página', () => {
+  const selection = toggleExtra(toggleExtra(emptySelection, 'tables'), 'meetings')
+  assert.deepEqual(selection.extras, ['meetings', 'tables'])
+})
+
+test('las funciones pedidas ignoran vacíos y se detienen en cinco', () => {
+  let selection = addWish(emptySelection, { text: '   ', focus: 'none' })
+  assert.equal(selection.wishes.length, 0)
+  for (let i = 0; i < 7; i++) selection = addWish(selection, { text: ` f${i} `, focus: 'none' })
+  assert.equal(selection.wishes.length, 5)
+  assert.equal(selection.wishes[0]?.text, 'f0')
+})
+
+// ─── Pantalla de gracias ───
+
+test('pide solo lo que aplica para la videollamada', () => {
+  assert.deepEqual(toPrepare({ ...emptyAnswers, stage: 'existing' }, true), ['platform', 'problems'])
+  assert.deepEqual(toPrepare({ ...emptyAnswers, stage: 'design' }, false), ['design', 'today'])
+  assert.deepEqual(toPrepare({ ...emptyAnswers, stage: 'idea' }, true), ['today', 'toQuote'])
+})
+
+// ─── Tiempo ───
+
+test('el tiempo siempre es un rango y solo sale si hay precio', () => {
+  assert.deepEqual(getQuote(pick({ platforms: ['web'], focuses: ['internal'] })).weeks, { min: 2, max: 3 })
+  assert.equal(getQuote(pick({ platforms: ['web'], focuses: ['other'] })).weeks, null)
+  assert.equal(getQuote(emptySelection).weeks, null)
+})
+
+test('la fecha se compara con lo más que tarda normalmente', () => {
+  const today = new Date(2026, 11, 28, 23, 30)
+  const weeks = { min: 3, max: 4 }
+  assert.equal(minDate(today), '2026-12-29')
+  assert.equal(fitOf('', weeks, today), 'none')
+  assert.equal(fitOf('2027-01-24', weeks, today), 'rush')
+  assert.equal(fitOf('2027-01-25', weeks, today), 'usual')
+  assert.equal(fitOf('2027-01-10', null, today), 'unknown')
+})
