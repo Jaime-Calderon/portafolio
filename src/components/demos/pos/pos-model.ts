@@ -1,6 +1,33 @@
-import type { CashMovementType, PosPaymentMethod, PosPeriodData } from '../../../content/index.ts'
+import type { CashMovementType, PosMenuItem, PosPaymentMethod, PosPeriodData } from '../../../content/index.ts'
+
+/**
+ * Reglas y cálculos del punto de venta, sin nada de pantalla: mesas, propinas, billetes para el
+ * cambio y cómo se suma lo que cobras en la demo a los números ficticios del turno.
+ */
+
+// ─── Mesas, propinas y formas de pago ───
+
+export const TABLES = [1, 2, 3, 4, 5, 6]
+export const TIP_OPTIONS = [0, 10, 15]
+export const MAX_GUESTS = 12
+/** Clave de la comanda de la demo en la cocina (las demás son `ticket-0`, `ticket-1`…). */
+export const MY_TICKET = 'mine'
 
 export const paymentMethods: readonly PosPaymentMethod[] = ['cash', 'card', 'transfer']
+
+/** Un renglón de la cuenta: el platillo y cuántos van. */
+export type OrderLine = PosMenuItem & { quantity: number }
+
+/** Opciones de "recibido" en efectivo: redondeos a 50 y 100 y billetes grandes, mayores al total. */
+export function cashOptions(total: number) {
+  const candidates = [Math.ceil(total / 50) * 50, Math.ceil(total / 100) * 100, 200, 500, 1000]
+  return [...new Set(candidates)]
+    .filter((value) => value > total)
+    .sort((a, b) => a - b)
+    .slice(0, 3)
+}
+
+// ─── Lo cobrado en la demo ───
 
 /** Lo que se cobra en la demo; se suma a los números ficticios de content/demo-data/pos.ts. */
 export interface Recorded {
@@ -37,6 +64,8 @@ export type LogEvent =
   | { kind: 'paid'; table: number; amount: number; method: PosPaymentMethod }
   | { kind: 'movement'; movement: CashMovement }
   | { kind: 'closed'; difference: number }
+
+// ─── Estadísticas por periodo ───
 
 export interface PeriodTotals {
   series: readonly { key: number; sales: number }[]

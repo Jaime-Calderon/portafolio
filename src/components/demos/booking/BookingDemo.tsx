@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
-import type { BookingMethod, BookingPayOption } from '../../content/index.ts'
-import type { DemoScreenProps } from './demo-shared.ts'
-import { BookingAgenda } from './booking/BookingAgenda.tsx'
-import { BookingBook } from './booking/BookingBook.tsx'
-import { BookingConfirm } from './booking/BookingConfirm.tsx'
+import type { BookingMethod, BookingPayOption } from '../../../content/index.ts'
+import type { DemoScreenProps } from '../demo-shared.ts'
+import { BookingAgenda } from './BookingAgenda.tsx'
+import { BookingBook } from './BookingBook.tsx'
+import { BookingConfirm } from './BookingConfirm.tsx'
 import {
   balanceOf,
   depositOf,
@@ -17,10 +17,10 @@ import {
   pickStart,
   priceOf,
   slotKey,
-} from './booking/booking-model.ts'
-import type { Appointment, Draft, Payment } from './booking/booking-model.ts'
-import { BookingMoney } from './booking/BookingMoney.tsx'
-import { BookingPackages } from './booking/BookingPackages.tsx'
+} from './booking-model.ts'
+import type { Appointment, Draft, Payment } from './booking-model.ts'
+import { BookingMoney } from './BookingMoney.tsx'
+import { BookingPackages } from './BookingPackages.tsx'
 
 /** La cuenta con la que reserva el celular: Ana, que tiene paquete de faciales. */
 const DEFAULT_ACCOUNT = 0

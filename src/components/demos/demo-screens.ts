@@ -1,11 +1,11 @@
 import type { ComponentType } from 'react'
 import type { DemoId } from '../../content/index.ts'
-import { BookingDemo } from './BookingDemo.tsx'
+import { BookingDemo } from './booking/BookingDemo.tsx'
 import type { DemoFrameVariant } from './DemoFrame.tsx'
 import type { DemoScreenProps } from './demo-shared.ts'
-import { PosDemo } from './PosDemo.tsx'
-import { ProductionDemo } from './ProductionDemo.tsx'
-import { RewardsDemo } from './RewardsDemo.tsx'
+import { PosDemo } from './pos/PosDemo.tsx'
+import { ProductionDemo } from './production/ProductionDemo.tsx'
+import { RewardsDemo } from './rewards/RewardsDemo.tsx'
 
 /** La app simulada de cada demo (la usan el recorrido y las miniaturas de características). */
 export const demoScreens: Record<DemoId, ComponentType<DemoScreenProps>> = {
