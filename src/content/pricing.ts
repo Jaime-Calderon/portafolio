@@ -2,7 +2,7 @@ import type { DataSource, ExtraSize, PricedFocus, QuoteExtra } from './types/ind
 
 /**
  * Precios de la página "Cotizar", en pesos (MXN). Aquí solo hay números: los nombres están
- * en es/quote.ts y en/quote.ts, y el cálculo en components/quote/quote-model.ts.
+ * en es/quote.ts y en/quote.ts, y el cálculo en pages/quote/quote-model.ts.
  */
 
 interface FocusPrice {

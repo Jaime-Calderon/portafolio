@@ -17,8 +17,8 @@ import {
   togglePlatform,
   toggleUser,
   type Selection,
-} from '../src/components/quote/quote-model.ts'
-import { dataLabel, listItems, toQuoteLabels } from '../src/components/quote/quote-text.ts'
+} from '../src/pages/quote/quote-model.ts'
+import { dataLabel, listItems, toQuoteLabels } from '../src/pages/quote/quote-text.ts'
 import { dictionaries, pricing } from '../src/content/index.ts'
 
 /** Pruebas del cálculo y las reglas de "Cotizar". Se corren con `npm test`. */

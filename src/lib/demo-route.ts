@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { demoFeaturesSlug, demoIds, demoOrder } from '../content/index.ts'
-import type { DemoId, DemoView } from '../content/index.ts'
+import { demoFeaturesSlug, demoIds, demoOrder, type DemoId, type DemoView } from '../content/index.ts'
 import { subscribeToHash } from './hash.ts'
 
 /**

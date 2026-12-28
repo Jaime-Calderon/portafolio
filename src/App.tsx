@@ -1,17 +1,17 @@
-import { DemoScreen } from './components/demos/DemoScreen.tsx'
 import { Footer } from './components/layout/Footer.tsx'
 import { Header } from './components/layout/Header.tsx'
-import { About } from './components/sections/About.tsx'
-import { QuoteScreen } from './components/quote/QuoteScreen.tsx'
-import { Contact } from './components/sections/Contact.tsx'
-import { Faq } from './components/sections/Faq.tsx'
-import { Hero } from './components/sections/Hero.tsx'
-import { Included } from './components/sections/Included.tsx'
-import { Profile } from './components/sections/Profile.tsx'
-import { Projects } from './components/sections/Projects.tsx'
-import { Services } from './components/sections/Services.tsx'
 import { mainContentId } from './content/index.ts'
 import { usePage } from './hooks/usePage.ts'
+import { DemosPage } from './pages/demos/DemosPage.tsx'
+import { Faq } from './pages/faq/FaqPage.tsx'
+import { About } from './pages/home/About.tsx'
+import { Contact } from './pages/home/Contact.tsx'
+import { Hero } from './pages/home/Hero.tsx'
+import { Profile } from './pages/home/Profile.tsx'
+import { Projects } from './pages/home/Projects.tsx'
+import { Services } from './pages/home/Services.tsx'
+import { Included } from './pages/included/IncludedPage.tsx'
+import { QuotePage } from './pages/quote/QuotePage.tsx'
 
 /**
  * El sitio completo: el menú, que nunca cambia, y tres páginas: la principal con sus ocho secciones,
@@ -36,8 +36,8 @@ export function App() {
         </main>
         <Footer />
       </div>
-      <DemoScreen />
-      <QuoteScreen />
+      <DemosPage />
+      <QuotePage />
     </>
   )
 }

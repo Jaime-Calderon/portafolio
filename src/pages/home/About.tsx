@@ -1,0 +1,51 @@
+import { ArrowRight, Check, CodeXml, Layers, MapPin } from 'lucide-react'
+import { Section } from '../../components/layout/Section.tsx'
+import { Card } from '../../components/ui/Card.tsx'
+import { Tag } from '../../components/ui/Tag.tsx'
+import { sectionIds, site } from '../../content/index.ts'
+import { useContent } from '../../i18n/useLanguage.ts'
+
+/** Información básica: ubicación, lenguajes de programación y servicios. */
+export function About() {
+  const t = useContent()
+
+  return (
+    <Section id={sectionIds.about} heading={t.about} tone="alt">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6">
+          <Card icon={MapPin} title={t.about.locationLabel}>
+            <p className="text-xl font-semibold text-ink">{t.about.location}</p>
+          </Card>
+
+          <Card icon={CodeXml} title={t.about.languagesLabel}>
+            <ul className="flex flex-wrap gap-2">
+              {site.programmingLanguages.map((language) => (
+                <li key={language}>
+                  <Tag>{language}</Tag>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+
+        <Card icon={Layers} title={t.about.servicesLabel}>
+          <ul className="space-y-2.5">
+            {t.services.items.map((service) => (
+              <li key={service.title} className="flex items-start gap-2.5 text-ink-soft">
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span>{service.title}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={`#${sectionIds.services}`}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            {t.about.servicesLink}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
+        </Card>
+      </div>
+    </Section>
+  )
+}
