@@ -2,7 +2,7 @@ import type { CashMovementType, PosPaymentMethod, PosPeriodData } from '../../..
 
 export const paymentMethods: readonly PosPaymentMethod[] = ['cash', 'card', 'transfer']
 
-/** Lo que se cobra en la demo; se suma a los números ficticios de demo-data.ts. */
+/** Lo que se cobra en la demo; se suma a los números ficticios de content/demo-data/pos.ts. */
 export interface Recorded {
   /** Ventas sin propina. */
   sales: number

@@ -40,7 +40,7 @@ export interface Appointment {
   isNew: boolean
 }
 
-/** Un cobro de hoy (los días anteriores vienen como totales en demo-data.ts). */
+/** Un cobro de hoy (los días anteriores vienen como totales en content/demo-data/booking.ts). */
 export interface Payment {
   id: string
   client: number

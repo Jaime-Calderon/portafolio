@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { es } from './src/content/es.ts'
+import { sections as es } from './src/content/es/sections.ts'
 
 const escapeHtml = (value: string) =>
   value
@@ -11,7 +11,7 @@ const escapeHtml = (value: string) =>
     .replaceAll('"', '&quot;')
 
 /**
- * Inserta el título y la descripción de src/content/es.ts en index.html,
+ * Inserta el título y la descripción de src/content/es/sections.ts en index.html,
  * para que buscadores y vistas previas de enlaces los vean sin ejecutar JavaScript.
  * En el navegador, LanguageProvider los actualiza al idioma activo.
  */

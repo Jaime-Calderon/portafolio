@@ -1,6 +1,6 @@
-import { en } from './en.ts'
-import { es } from './es.ts'
-import type { Content, Language } from './types.ts'
+import { en } from './en/index.ts'
+import { es } from './es/index.ts'
+import type { Content, Language } from './types/index.ts'
 
 export {
   demoFeaturesSlug,
@@ -12,9 +12,9 @@ export {
   sectionIds,
   site,
 } from './site.ts'
-export type * from './types.ts'
-export { bookingDemoData, posDemoData } from './demo-data.ts'
-export type { BookingSeedAppointment, PosPeriodData } from './demo-data.ts'
+export type * from './types/index.ts'
+export { bookingDemoData, posDemoData } from './demo-data/index.ts'
+export type { BookingSeedAppointment, PosPeriodData } from './demo-data/index.ts'
 
 /** Diccionario de textos por idioma. */
 export const dictionaries: Record<Language, Content> = { es, en }

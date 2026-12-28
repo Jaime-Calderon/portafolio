@@ -1,8 +1,8 @@
-import type { DemoId, Language, NavKey } from './types.ts'
+import type { DemoId, Language, NavKey } from './types/index.ts'
 
 /**
  * Datos que NO cambian con el idioma.
- * Los textos traducibles están en es.ts y en.ts.
+ * Los textos traducibles están en las carpetas es/ y en/.
  */
 export const site = {
   name: 'Jaime Calderón',

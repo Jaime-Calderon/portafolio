@@ -1,0 +1,405 @@
+import type { ProductionDemoContent } from '../types/index.ts'
+
+/** Textos en inglés de la demo "Production tracking". */
+export const production: ProductionDemoContent = {
+  // ─── Nombre, presentación y pasos ───
+  tab: 'Production tracking',
+  windowTitle: 'Production · Demo Workshop',
+  features: {
+    audience: 'For workshops, factories and made-to-order businesses',
+    headline: 'Every order, from quote to delivery, without losing track',
+    summary:
+      'An internal system to know where each order stands, who has it, what material is missing and what was agreed in the meeting. In the demo it’s a wood furniture workshop, but the same idea works for any business that makes things to order.',
+    highlights: [
+      'Clear statuses: on track, at risk or late',
+      'Minutes that write themselves',
+      'Inventory, purchasing and action items, connected',
+    ],
+  },
+  steps: [
+    {
+      title: 'Board and statuses',
+      description: 'Every order, the stage it’s in and whether it’s on track, at risk, late or on hold.',
+      hint: 'Filter by status or tap an order to see its tracking.',
+      what:
+        'Every order on one board, sorted by status: on track, at risk, late and on hold. Each card shows the client, the current stage and the due date, and a filter shows only what worries you.',
+      why: 'At a glance you know what’s going well and what’s getting stuck, without asking team by team.',
+      gain: 'You hear about a delay before your client does, and you give dates you can actually meet.',
+    },
+    {
+      title: 'Stage tracking',
+      description: 'Each stage has an owning team, and only that team can close it. Everything goes into the log.',
+      hint: 'Switch teams and complete the stage, or put the order on hold.',
+      what:
+        'Each order moves through its stages, from quote to delivery, and each stage has a responsible team: only that team can close it. If something gets stuck, the order goes on hold with a reason, and everything stays in the log.',
+      why: 'Nobody skips steps or signs off on something that isn’t theirs, and every hold is explained.',
+      gain: 'Fewer “wait, who had that?” moments: each team knows what’s theirs and you see where work piles up.',
+    },
+    {
+      title: 'Lot-based inventory',
+      description: 'Stock by lot, with minimum-level alerts. The oldest lot is always used first.',
+      hint: 'Log usage or ask Purchasing for what’s missing.',
+      what:
+        'Stock is tracked by lot, and each material has a minimum. When you log usage, the system uses the oldest lot first, and if something drops below its minimum, it’s flagged and one button asks Purchasing for more.',
+      why:
+        'Old material doesn’t sit forgotten at the back of the warehouse, and the alert warns you before something runs out.',
+      gain: 'Less waste, fewer last-minute purchases and fewer orders stalled for lack of material.',
+    },
+    {
+      title: 'Databases',
+      description: 'Clients, suppliers, products and materials in one place, with search.',
+      hint: 'Search for a record or add a new one.',
+      what:
+        'Clients, suppliers, products and materials in one place, with a search that doesn’t care about accents. Adding a record takes seconds, and the materials table comes straight from the inventory.',
+      why:
+        'No more spreadsheets scattered across five computers: everyone checks the same information, always up to date.',
+      gain: 'You find a phone number, a price or a supplier in seconds, and nobody works with old data.',
+    },
+    {
+      title: 'Meeting and minutes',
+      description: 'Attendance, agenda and agreements from the weekly meeting. The minutes write themselves.',
+      hint: 'Mark who came, add an agreement and generate the minutes.',
+      what:
+        'In the weekly meeting you mark who came, check off the agenda and write down the agreements. One button generates the full minutes, ready to copy and send.',
+      why:
+        'What gets agreed is written down on the spot, not left in someone’s memory, and nobody has to type up the minutes afterwards.',
+      gain:
+        'Shorter meetings and agreements that actually get done, because everyone knows what was said and who committed to what.',
+    },
+    {
+      title: 'Action items',
+      description: 'Every action item with an owner and a due date. Overdue ones stand out, and open ones roll over to the next meeting.',
+      hint: 'Close, reassign or add an action item.',
+      what:
+        'Every action item has an owner and a due date. Overdue ones stand out, the ones from the last meeting are flagged, and you can filter them by team or reassign them. When the meeting closes, whatever is still open moves to the next one.',
+      why: 'No action item gets lost between meetings, and it’s clear who has what.',
+      gain: 'Your team gets more done without you chasing anyone.',
+    },
+  ],
+
+  // ─── Áreas, etapas y columnas del tablero ───
+  areas: ['Sales', 'Design', 'Purchasing', 'Workshop', 'Quality'],
+  stages: [
+    { name: 'Quote', area: 0 },
+    { name: 'Design and drawings', area: 1 },
+    { name: 'Client approval', area: 0 },
+    { name: 'Material purchase', area: 2 },
+    { name: 'Cutting', area: 3 },
+    { name: 'Assembly', area: 3 },
+    { name: 'Sanding and finish', area: 3 },
+    { name: 'Quality check', area: 4 },
+    { name: 'Delivery', area: 0 },
+  ],
+  columns: [
+    { name: 'Quote and design', stages: [0, 1, 2] },
+    { name: 'Purchasing', stages: [3] },
+    { name: 'Workshop', stages: [4, 5, 6] },
+    { name: 'Quality and delivery', stages: [7, 8] },
+  ],
+
+  // ─── Tablero y estados ───
+  statuses: {
+    onTrack: 'On track',
+    atRisk: 'At risk',
+    late: 'Late',
+    paused: 'On hold',
+    delivered: 'Delivered',
+  },
+  statusFilterLabel: 'Filter by status',
+  allOrders: 'All',
+  orders: [
+    {
+      code: 'ORD-2051',
+      client: 'Demo Restaurant',
+      product: 'Parota dining table',
+      stage: 1,
+      status: 'onTrack',
+      due: 'Jan 15',
+    },
+    {
+      code: 'ORD-2052',
+      client: 'Demo Offices',
+      product: '2 m pine bookcase',
+      stage: 2,
+      status: 'paused',
+      due: 'Jan 9',
+      pauseReason: 1,
+    },
+    {
+      code: 'ORD-2053',
+      client: 'Private client',
+      product: 'Set of 6 oak chairs',
+      stage: 5,
+      status: 'atRisk',
+      due: 'Jan 2',
+    },
+    { code: 'ORD-2054', client: 'Demo Café', product: 'Cedar bar counter', stage: 3, status: 'late', due: 'Dec 28' },
+    {
+      code: 'ORD-2055',
+      client: 'Demo Hotel',
+      product: '8 floating shelves',
+      stage: 6,
+      status: 'onTrack',
+      due: 'Jan 5',
+    },
+    {
+      code: 'ORD-2056',
+      client: 'Private client',
+      product: 'Mahogany front door',
+      stage: 7,
+      status: 'onTrack',
+      due: 'Dec 30',
+    },
+    {
+      code: 'ORD-2057',
+      client: 'Demo Store',
+      product: '40 cutting boards',
+      stage: 4,
+      status: 'atRisk',
+      due: 'Dec 31',
+    },
+    {
+      code: 'ORD-2058',
+      client: 'Demo Studio',
+      product: 'Walnut desk',
+      stage: 0,
+      status: 'onTrack',
+      due: 'Jan 20',
+    },
+  ],
+  dueOn: (date) => `Due: ${date}`,
+  emptyColumn: 'No orders',
+
+  // ─── Seguimiento por etapas ───
+  orderLabel: 'Order',
+  viewAs: 'View as',
+  currentStage: 'Current stage',
+  completeStage: 'Complete stage',
+  stageCompleted: (stage) => `“${stage}” completed.`,
+  notYourTurn: (area) => `This stage belongs to ${area}. Switch teams to complete it.`,
+  deliveredDetail: 'Order delivered: every stage is complete.',
+  stageDone: 'Done',
+  stageCurrent: 'In progress',
+  stagePending: 'Pending',
+  pause: 'Put on hold',
+  resume: 'Resume',
+  pauseReasonLabel: 'Reason for the hold',
+  pauseReasons: ['Waiting for material', 'Waiting for the client', 'Machine under maintenance'],
+  pausedNotice: (reason) => `Order on hold: ${reason.toLowerCase()}.`,
+  resumedNotice: 'Order resumed.',
+  pausedHint: 'Resume the order to continue with its stages.',
+  historyTitle: 'Order log',
+  historyCompleted: (area, stage) => `${area} completed “${stage}”`,
+  historyPaused: (area, reason) => `${area} put the order on hold: ${reason.toLowerCase()}`,
+  historyResumed: (area) => `${area} resumed the order`,
+  daysAgo: (days) => (days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`),
+  now: 'Now',
+
+  // ─── Almacén ───
+  warehouseAlert: (count) => (count === 1 ? '1 material is below minimum' : `${count} materials are below minimum`),
+  warehouseOk: 'Every material is above minimum',
+  materials: [
+    {
+      name: '2.5 m pine board',
+      unit: 'pcs',
+      min: 40,
+      use: 6,
+      lots: [
+        { code: 'L-118', received: 'Dec 2', quantity: 18 },
+        { code: 'L-124', received: 'Dec 16', quantity: 60 },
+      ],
+    },
+    {
+      name: '18 mm birch plywood',
+      unit: 'sheets',
+      min: 12,
+      use: 2,
+      lots: [
+        { code: 'L-120', received: 'Dec 5', quantity: 4 },
+        { code: 'L-127', received: 'Dec 20', quantity: 10 },
+      ],
+    },
+    {
+      name: 'Matte polyurethane varnish',
+      unit: 'L',
+      min: 20,
+      use: 4,
+      lots: [
+        { code: 'L-115', received: 'Nov 28', quantity: 7 },
+        { code: 'L-126', received: 'Dec 18', quantity: 9 },
+      ],
+    },
+    {
+      name: '1½" wood screw',
+      unit: 'pcs',
+      min: 1500,
+      use: 250,
+      lots: [
+        { code: 'L-110', received: 'Nov 20', quantity: 900 },
+        { code: 'L-125', received: 'Dec 17', quantity: 2000 },
+      ],
+    },
+    {
+      name: '120-grit sandpaper',
+      unit: 'sheets',
+      min: 50,
+      use: 10,
+      lots: [{ code: 'L-121', received: 'Dec 9', quantity: 64 }],
+    },
+    {
+      name: 'Soft-close hinge',
+      unit: 'pcs',
+      min: 30,
+      use: 4,
+      lots: [{ code: 'L-119', received: 'Dec 3', quantity: 22 }],
+    },
+  ],
+  lotsLabel: 'Lots',
+  minimum: (amount) => `Minimum: ${amount}`,
+  belowMin: 'Below minimum',
+  enough: 'Enough',
+  consume: (amount) => `Use ${amount}`,
+  fifoUsed: (amount, lots) =>
+    lots.length === 1
+      ? `${amount} used from lot ${lots[0]}, the oldest one.`
+      : `${amount} used from lots ${lots.join(' and ')}, oldest first.`,
+  requestPurchase: 'Ask Purchasing',
+  purchaseRequested: 'Requested',
+  purchaseNotice: (material) => `Request sent to Purchasing: ${material}. It’s now on their action items.`,
+  purchaseTask: (material) => `Restock ${material.toLowerCase()}`,
+  resetStock: 'Reset stock',
+
+  // ─── Bases de datos ───
+  databasesLabel: 'Databases',
+  databases: [
+    {
+      name: 'Clients',
+      columns: ['Name', 'Type', 'City', 'Orders'],
+      rows: [
+        ['Demo Restaurant', 'Restaurant', 'Monterrey', '4'],
+        ['Demo Café', 'Café', 'Querétaro', '2'],
+        ['Demo Hotel', 'Hotel', 'Mérida', '6'],
+        ['Demo Offices', 'Corporate', 'Mexico City', '3'],
+        ['Demo Store', 'Store', 'Puebla', '5'],
+        ['Demo Studio', 'Architecture', 'León', '1'],
+        ['Private client', 'Individual', '—', '9'],
+      ],
+    },
+    {
+      name: 'Suppliers',
+      columns: ['Name', 'Supplies', 'Lead time', 'Rating'],
+      rows: [
+        ['Demo Lumber', 'Pine, oak and parota', '3 days', '4.8'],
+        ['Demo Plywood', 'Plywood and MDF', '5 days', '4.5'],
+        ['Demo Finishes', 'Varnish and stains', '2 days', '4.7'],
+        ['Demo Hardware', 'Hinges and handles', '4 days', '4.2'],
+        ['Demo Supply', 'Screws and sandpaper', '1 day', '4.6'],
+      ],
+    },
+    {
+      name: 'Products',
+      columns: ['Product', 'Category', 'Wood', 'Build time'],
+      rows: [
+        ['Dining table', 'Tables', 'Parota', '15 days'],
+        ['Chair', 'Chairs', 'Oak', '4 days'],
+        ['Bookcase', 'Storage', 'Pine', '8 days'],
+        ['Floating shelf', 'Storage', 'Pine', '2 days'],
+        ['Door', 'Carpentry', 'Mahogany', '10 days'],
+        ['Bar counter', 'Commercial', 'Cedar', '12 days'],
+        ['Cutting board', 'Kitchen', 'Parota', '1 day'],
+        ['Desk', 'Office', 'Walnut', '9 days'],
+      ],
+    },
+  ],
+  materialsTable: { name: 'Materials', columns: ['Material', 'Stock', 'Minimum', 'Lots'] },
+  searchLabel: 'Search',
+  searchPlaceholder: (table) => `Search ${table.toLowerCase()}…`,
+  recordsCount: (count) => (count === 1 ? '1 record' : `${count} records`),
+  noResults: 'No results.',
+  newRecord: 'New record',
+  newRecordLabel: 'Record name',
+  save: 'Save',
+  recordAdded: (name) => `Record added: ${name}.`,
+  materialsAuto: 'This table updates itself with what happens in the inventory.',
+
+  // ─── Junta y minuta ───
+  meetingTitle: 'Weekly meeting',
+  meetingDate: 'Monday, December 28 · 9:00 AM',
+  attendeesTitle: 'Attendees',
+  present: 'Present',
+  absent: 'Absent',
+  attendance: (present, total) => `${present} of ${total} teams`,
+  initialAbsent: [4],
+  agendaTitle: 'Agenda',
+  agenda: [
+    'Order progress and this week’s deliveries',
+    'Materials below minimum and purchasing',
+    'Action items from the last meeting',
+    'Table saw maintenance',
+  ],
+  agreementsTitle: 'Agreements',
+  agreements: [
+    'Prioritize the bar counter for ORD-2054: it’s already late.',
+    'Buy varnish and hinges before Wednesday.',
+  ],
+  agreementLabel: 'New agreement',
+  agreementPlaceholder: 'Write an agreement…',
+  addAgreement: 'Add',
+  generateMinute: 'Generate minutes',
+  minuteTitle: (date) => `Weekly meeting minutes · ${date}`,
+  minuteAttendees: 'Attended',
+  minuteAbsent: 'Absent',
+  minuteAgenda: 'Topics',
+  minuteAgreements: 'Agreements',
+  minuteTasks: 'Action items',
+  minuteTaskLine: (text, area, due, done) => `[${done ? 'x' : ' '}] ${text} — ${area}, due ${due}`,
+  covered: 'Covered',
+  notCovered: 'Not covered',
+  copyMinute: 'Copy minutes',
+  copied: 'Copied!',
+  previousMeetingsTitle: 'Previous meetings',
+  previousMeetings: [
+    { date: 'Monday, December 21', summary: '5 teams · 3 agreements · 6 of 8 action items closed' },
+    { date: 'Monday, December 14', summary: '4 teams · 2 agreements · 7 of 7 action items closed' },
+  ],
+
+  // ─── Pendientes ───
+  tasksTitle: 'Action items',
+  tasks: [
+    {
+      text: 'Confirm the bookcase measurements for ORD-2052 with the client',
+      area: 0,
+      due: 'Dec 23',
+      overdue: true,
+      carried: true,
+    },
+    { text: 'Order matte varnish and hinges', area: 2, due: 'Dec 29', overdue: false, carried: false },
+    { text: 'Sharpen the table saw blades', area: 3, due: 'Dec 30', overdue: false, carried: false },
+    { text: 'Check the finish on the door for ORD-2056', area: 4, due: 'Dec 29', overdue: false, carried: false },
+    { text: 'Send the desk render for ORD-2058', area: 1, due: 'Jan 2', overdue: false, carried: false },
+    { text: 'Get a shipping quote for the ORD-2054 bar counter', area: 2, due: 'Dec 22', overdue: true, carried: true },
+    { text: 'Schedule the shelf delivery for ORD-2055', area: 0, due: 'Jan 5', overdue: false, carried: false },
+  ],
+  tasksDone: (done, total) => `${done} of ${total} closed`,
+  overdueCount: (count) => `${count} overdue`,
+  filterAll: 'All teams',
+  passTo: 'Owner',
+  passedTo: (area) => `Action item handed to ${area}.`,
+  overdueLabel: 'Overdue',
+  carriedLabel: 'From the last meeting',
+  dueLabel: (date) => `Due ${date}`,
+  newTaskLabel: 'New action item',
+  newTaskPlaceholder: 'Write the action item…',
+  newTaskArea: 'Owner',
+  newTaskDue: 'Due',
+  dueOptions: ['Dec 31', 'Jan 4', 'Jan 11'],
+  addTask: 'Add',
+  taskAdded: (area) => `Action item added for ${area}.`,
+  closeMeeting: 'Close meeting',
+  meetingClosed: (open, date) =>
+    open === 0
+      ? 'Meeting closed: no open action items left.'
+      : `Meeting closed. ${open === 1 ? 'The open action item rolls' : `The ${open} open action items roll`} over to the ${date} meeting.`,
+  nextMeetingDate: 'January 4',
+  meetingClosedBadge: 'Meeting closed',
+}
