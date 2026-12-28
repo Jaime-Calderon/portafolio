@@ -8,8 +8,8 @@ claro, oscuro y automático.
 
 ## Lo que tiene
 
-- **Secciones:** portada, sobre mí, servicios, proyectos, proceso de trabajo en 4 pasos, perfil
-  (formación, experiencia, habilidades y certificaciones) y contacto.
+- **Secciones:** portada, sobre mí, servicios, proyectos, qué incluye y cómo trabajo, perfil
+  (formación, experiencia, habilidades y certificaciones), preguntas frecuentes y contacto.
 - **Bilingüe:** se cambia de idioma sin recargar. La primera vez toma el idioma del navegador y
   después recuerda el que elegiste.
 - **Tema claro, oscuro y automático:** morado oscuro con tonos azules de noche y azul-blanco de día.
@@ -22,9 +22,11 @@ claro, oscuro y automático.
   - **App de recompensas:** puntos, canje con código y promociones.
 - Cada demo trae una pestaña **Características** que explica, pantalla por pantalla, qué pasa,
   por qué está bueno y qué gana el negocio.
+- **Cotizador** en `#cotizar`: la persona arma su proyecto y ve subir un rango de precio o, si ya tiene
+  plataforma, cuenta qué necesita. Termina con un resumen, las condiciones y los siguientes pasos.
 - **Accesible:** se puede usar completo con teclado y lector de pantalla, y respeta la preferencia
   de menos movimiento.
-- **Ligero:** las demos solo se descargan cuando alguien abre una.
+- **Ligero:** las demos y el cotizador solo se descargan cuando alguien los abre.
 
 ## Cómo correrlo
 
@@ -36,7 +38,7 @@ npm run dev
 ```
 
 Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejemplo
-<http://localhost:5173/#demo-citas>.
+<http://localhost:5173/#demo-citas>, y el cotizador está en <http://localhost:5173/#cotizar>.
 
 | Comando           | Qué hace                                                               |
 | ----------------- | ---------------------------------------------------------------------- |
@@ -44,6 +46,18 @@ Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejempl
 | `npm run build`   | Revisa los tipos y genera la versión de producción en `dist/`.         |
 | `npm run preview` | Sirve la versión de producción en <http://localhost:4173/>.            |
 | `npm run lint`    | Revisa el código con Oxlint, incluidas reglas de accesibilidad.        |
+| `npm test`        | Prueba el cálculo del cotizador (necesita Node.js 22.18 o más reciente). |
+
+### Cotizador y Firebase
+
+Los precios están en `src/content/pricing.ts`. El cotizador guarda cada proyecto en Firestore
+(colección `mensajes`). Para conectarlo, copia `.env.example` como `.env.local` y pega la configuración de la app web de tu
+proyecto de Firebase. `.env.local` no se sube a GitHub. Sin ese archivo no se guarda nada:
+`npm run dev` finge el envío para poder probar, y el sitio publicado avisa y ofrece mandarlo por correo.
+
+Las reglas de `firestore.rules` solo dejan crear mensajes con los campos esperados; nadie puede
+leerlos desde el sitio, así que se revisan en la consola de Firebase. `firebase.json` publica `dist/`
+en Firebase Hosting: `npm run build` y luego `firebase deploy`.
 
 ## Cómo está organizado
 
