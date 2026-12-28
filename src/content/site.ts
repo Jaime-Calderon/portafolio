@@ -32,7 +32,7 @@ export const languageOptions: readonly { code: Language; label: string; name: st
 ]
 
 /**
- * Anclas de cada sección (/#proyectos, /#contacto…).
+ * Anclas de las secciones de la página principal (/#proyectos, /#contacto…).
  * No cambian con el idioma para que los enlaces compartidos sigan funcionando.
  */
 export const sectionIds = {
@@ -40,33 +40,32 @@ export const sectionIds = {
   about: 'sobre-mi',
   services: 'servicios',
   projects: 'proyectos',
-  included: 'que-incluye',
   profile: 'perfil',
-  faq: 'preguntas',
   contact: 'contacto',
-} as const satisfies Record<NavKey | 'home' | 'faq', string>
+} as const satisfies Record<NavKey | 'home', string>
 
-/** Ancla de la página "Cotizar" (/#cotizar). Tampoco cambia con el idioma. */
-export const quoteId = 'cotizar'
+/**
+ * Anclas de las otras páginas (/#que-incluye, /#cotizar…); las demos tienen las suyas más abajo.
+ * Ningún elemento debe llevar uno de estos ids: el navegador movería la página principal hacia él.
+ */
+export const pageIds = { included: 'que-incluye', faq: 'preguntas', quote: 'cotizar' } as const
 
 /** Id del contenido principal (destino del enlace "Saltar al contenido"). */
 export const mainContentId = 'contenido'
 
 /** Ids de los títulos de las otras páginas; reciben el foco al abrirlas. */
-export const pageTitleIds = { demos: 'demos-titulo', quote: 'cotizar-titulo' } as const
+export const pageTitleIds = {
+  included: 'que-incluye-titulo',
+  demos: 'demos-titulo',
+  faq: 'preguntas-titulo',
+  quote: 'cotizar-titulo',
+} as const
 
-/** Orden de las secciones en el menú. Las preguntas frecuentes no van aquí: se enlazan desde el pie de página. */
-export const navOrder: readonly NavKey[] = [
-  'about',
-  'services',
-  'projects',
-  'included',
-  'profile',
-  'contact',
-]
+/** Orden de las secciones de la página principal en el menú. */
+export const navOrder: readonly NavKey[] = ['about', 'services', 'projects', 'profile', 'contact']
 
 /**
- * Anclas de las demos interactivas (/#demo-punto-de-venta…). Abren la pantalla de demos.
+ * Anclas de las demos interactivas (/#demo-punto-de-venta…). Abren la página de demos.
  * Igual que las secciones, no cambian con el idioma.
  */
 export const demoIds = {

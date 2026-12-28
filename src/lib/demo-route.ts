@@ -3,7 +3,7 @@ import { demoFeaturesSlug, demoIds, demoOrder, type DemoId, type DemoView } from
 import { subscribeToHash } from './hash.ts'
 
 /**
- * Navegación de la pantalla de demos con el hash de la URL (/#demo-punto-de-venta…):
+ * Navegación de la página de demos con el hash de la URL (/#demo-punto-de-venta…):
  * funciona en cualquier hosting estático, el botón "atrás" regresa y se puede compartir
  * el enlace directo a una demo o a sus características (/#demo-punto-de-venta/caracteristicas).
  */
@@ -31,9 +31,6 @@ export function demoHref(id: DemoId, view: DemoView = 'demo'): string {
   return `#${demoIds[id]}${view === 'features' ? featuresSuffix : ''}`
 }
 
-/** A dónde lleva "Demos" en el menú: la primera. */
-export const demosHref = demoHref('pos')
-
 function getSnapshot(): DemoId | null {
   return demoFromHash(window.location.hash)
 }
@@ -42,7 +39,7 @@ function getViewSnapshot(): DemoView {
   return viewFromHash(window.location.hash)
 }
 
-/** Demo abierta según la URL, o null si se está viendo el sitio. */
+/** Demo abierta según la URL, o null si se está viendo otra página. */
 export function useDemoRoute(): DemoId | null {
   return useSyncExternalStore(subscribeToHash, getSnapshot)
 }

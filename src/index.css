@@ -200,7 +200,7 @@
     color-scheme: dark;
   }
 
-  /* Con otra página abierta (demos, "Cotizar"), la principal no se desplaza. */
+  /* Con otra página abierta, la principal no se desplaza. */
   html:has([data-page]:not([hidden])) {
     overflow: hidden;
   }

@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
 import { Section } from '../../components/layout/Section.tsx'
+import { textLink } from '../../components/ui/button-styles.ts'
 import { ButtonLink } from '../../components/ui/Button.tsx'
 import { GitHubIcon } from '../../components/ui/GitHubIcon.tsx'
 import { NewTabHint } from '../../components/ui/NewTabHint.tsx'
@@ -17,6 +18,10 @@ const covers = [
   'from-blue-700 via-indigo-600 to-violet-500',
 ]
 
+/** El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte. */
+const cardLink = cn(textLink, 'mt-auto self-start pt-6 after:absolute after:inset-0')
+
+/** Proyectos recientes; los que tienen demo la abren. */
 export function Projects() {
   const t = useContent()
   const count = t.projects.items.length
@@ -69,11 +74,10 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              {/* El ::after del enlace cubre toda la tarjeta: se puede pulsar en cualquier parte. */}
               {project.demo ? (
                 <a
                   href={demoHref(project.demo)}
-                  className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-accent underline-offset-4 after:absolute after:inset-0 hover:underline"
+                  className={cardLink}
                 >
                   {t.projects.viewDemo}
                   <span className="sr-only"> {project.title}</span>
@@ -84,7 +88,7 @@ export function Projects() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-accent underline-offset-4 after:absolute after:inset-0 hover:underline"
+                  className={cardLink}
                 >
                   {t.projects.viewProject}
                   <span className="sr-only"> {project.title}</span>

@@ -8,9 +8,9 @@ export {
   demoOrder,
   languageOptions,
   mainContentId,
-  pageTitleIds,
   navOrder,
-  quoteId,
+  pageIds,
+  pageTitleIds,
   sectionIds,
   site,
 } from './site.ts'

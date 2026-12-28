@@ -3,7 +3,7 @@ import type { ReactNode, Ref } from 'react'
 import { Button, ButtonLink } from '../../components/ui/Button.tsx'
 import { useFormatters } from '../../hooks/useFormatters.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
-import { demosHref } from '../../lib/demo-route.ts'
+import { pageHref } from '../../lib/page-route.ts'
 import { fitOf, toPrepare, type Answers, type Quote, type Selection } from './quote-model.ts'
 import { dataLabel, dateLabel, shortProject, toQuoteLabels } from './quote-text.ts'
 
@@ -99,7 +99,7 @@ export function QuoteThanks({
       </div>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <ButtonLink href={demosHref} className="max-sm:w-full">
+        <ButtonLink href={pageHref.demos} className="max-sm:w-full">
           {t.demos}
         </ButtonLink>
         <Button variant="secondary" className="max-sm:w-full" onClick={onRestart}>

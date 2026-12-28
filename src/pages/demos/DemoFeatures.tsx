@@ -1,8 +1,10 @@
 import { ArrowRight, Check, Eye, Play, Sparkles, TrendingUp } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { BrandPanel } from '../../components/ui/BrandPanel.tsx'
+import { ButtonLink } from '../../components/ui/Button.tsx'
 import type { DemoId } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
-import { quoteHref } from '../../lib/quote-route.ts'
+import { pageHref } from '../../lib/page-route.ts'
 import { demoScreens, frameFor } from './demo-screens.ts'
 import { demoButton } from './demo-shared.ts'
 import { DemoFrame } from './DemoFrame.tsx'
@@ -101,33 +103,20 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
       </ol>
 
       {/* ─── Invitación final ─── */}
-      <section className="relative mt-10 overflow-hidden rounded-3xl bg-brand p-6 text-white shadow-xl shadow-violet-600/20 sm:p-10">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-grid-white [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
-        <div className="relative">
-          <h3 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">{t.cta.title}</h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-pretty text-white/90">{t.cta.description}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={quoteHref}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-violet-800 shadow-lg shadow-indigo-950/20 transition hover:bg-violet-50 focus-visible:outline-white max-sm:grow"
-            >
-              {t.cta.contact}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </a>
-            <button
-              type="button"
-              onClick={() => onOpenStep(0)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-white max-sm:grow"
-            >
-              <Play aria-hidden="true" className="size-4" />
-              {t.cta.tryDemo}
-            </button>
-          </div>
-        </div>
-      </section>
+      <BrandPanel title={t.cta.title} description={t.cta.description} className="mt-10">
+        <ButtonLink href={pageHref.quote} variant="light" className="max-sm:grow">
+          {t.cta.contact}
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </ButtonLink>
+        <button
+          type="button"
+          onClick={() => onOpenStep(0)}
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-white max-sm:grow"
+        >
+          <Play aria-hidden="true" className="size-4" />
+          {t.cta.tryDemo}
+        </button>
+      </BrandPanel>
     </div>
   )
 }

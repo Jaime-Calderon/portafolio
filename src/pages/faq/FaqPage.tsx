@@ -1,57 +1,47 @@
-import { ChevronDown } from 'lucide-react'
-import { useId, useState } from 'react'
-import { Section } from '../../components/layout/Section.tsx'
-import { pricing, sectionIds, type FaqItem } from '../../content/index.ts'
+import { ArrowRight, Send } from 'lucide-react'
+import { pageContainer } from '../../components/layout/page-styles.ts'
+import { PageHeader } from '../../components/layout/PageHeader.tsx'
+import { PageView } from '../../components/layout/PageView.tsx'
+import { ButtonLink } from '../../components/ui/Button.tsx'
+import { pageTitleIds, pricing, site } from '../../content/index.ts'
 import { useFormatters } from '../../hooks/useFormatters.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
+import { pageHref, usePage } from '../../lib/page-route.ts'
+import { Question } from './Question.tsx'
 
-/** Preguntas frecuentes. No sale en el menú: se llega desde "Qué incluye" y desde el pie de página. */
-export function Faq() {
-  const t = useContent().faq
+/** Página de preguntas frecuentes (#preguntas). Al final, a dónde ir si falta la tuya o ya no hay dudas. */
+export function FaqPage() {
+  const isOpen = usePage() === 'faq'
+  const { faq: t, contact, quote } = useContent()
   const { money } = useFormatters()
 
   return (
-    <Section id={sectionIds.faq} heading={t}>
-      <ul className="grid max-w-3xl gap-3">
-        {t.items(money(pricing.monthly)).map((item, index) => (
-          // Con el lugar como key, la pregunta abierta sigue abierta al cambiar de idioma.
-          <Question key={index} {...item} />
-        ))}
-      </ul>
-    </Section>
-  )
-}
+    <PageView isOpen={isOpen} titleId={pageTitleIds.faq}>
+      <div className={cn(pageContainer, 'pt-8 pb-16 lg:pt-12')}>
+        <PageHeader id={pageTitleIds.faq} title={t.title} description={t.description} />
 
-function Question({ question, answer }: FaqItem) {
-  const id = useId()
-  const [isOpen, setIsOpen] = useState(false)
+        <ul className="mt-10 grid max-w-3xl gap-3">
+          {t.items(money(pricing.monthly)).map((item, index) => (
+            // Con el lugar como key, la pregunta abierta sigue abierta al cambiar de idioma.
+            <Question key={index} {...item} />
+          ))}
+        </ul>
 
-  return (
-    <li
-      className={cn(
-        'rounded-2xl border bg-surface transition-colors duration-300',
-        isOpen ? 'border-accent/50' : 'border-line hover:border-accent/40',
-      )}
-    >
-      <h3>
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls={id}
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left font-bold text-ink sm:px-6"
-        >
-          <span className="min-w-0 grow">{question}</span>
-          <ChevronDown
-            aria-hidden="true"
-            className={cn('size-5 shrink-0 text-muted transition-transform duration-300', isOpen && 'rotate-180')}
-          />
-        </button>
-      </h3>
-      <p id={id} hidden={!isOpen} className="px-5 pb-5 leading-relaxed text-pretty text-muted sm:px-6">
-        {answer}
-      </p>
-    </li>
+        <div className="mt-10 max-w-3xl border-t border-line pt-8">
+          <h3 className="text-lg font-bold text-ink">{t.more}</h3>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <ButtonLink href={`mailto:${site.email}`} variant="secondary" className="max-sm:grow">
+              <Send aria-hidden="true" className="size-4" />
+              {contact.emailCta}
+            </ButtonLink>
+            <ButtonLink href={pageHref.quote} className="max-sm:grow">
+              {quote.open}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    </PageView>
   )
 }

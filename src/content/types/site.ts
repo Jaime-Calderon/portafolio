@@ -1,7 +1,7 @@
 import type { DemoId } from './demos.ts'
 
 /**
- * Forma de los textos de las secciones del sitio (menú, portada, proyectos, perfil, contacto…).
+ * Forma de los textos del menú y de la página principal (portada, proyectos, perfil, contacto…).
  * Si agregas un campo aquí, TypeScript te pide llenarlo en es/sections.ts y en en/sections.ts.
  */
 
@@ -13,13 +13,11 @@ export type Language = 'es' | 'en'
 /** Preferencia de tema que se guarda en el navegador. */
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-/** Secciones que aparecen en el menú (el inicio se enlaza desde el logo). */
-export type NavKey = 'about' | 'services' | 'projects' | 'included' | 'profile' | 'contact'
+/** Secciones de la página principal que aparecen en el menú. */
+export type NavKey = 'about' | 'services' | 'projects' | 'profile' | 'contact'
 
-/** Íconos disponibles para servicios, tarjetas de "Qué incluye" y pasos de trabajo. */
+/** Íconos disponibles para los servicios. */
 export type ServiceIcon = 'web' | 'ios' | 'android' | 'loyalty'
-export type IncludedIcon = 'transfer' | 'preview' | 'training' | 'support' | 'privacy'
-export type WorkStepIcon = 'quote' | 'call' | 'proposal' | 'build' | 'delivery'
 
 // ─── Piezas de las secciones ───
 
@@ -29,6 +27,11 @@ export interface SectionHeading {
   eyebrow: string
   title: string
   description: string
+}
+
+/** Resumen de otra página en la principal, con el botón que lleva a ella. */
+export interface PageTeaserText extends SectionHeading {
+  cta: string
 }
 
 export interface ServiceItem {
@@ -49,26 +52,6 @@ export interface ProjectItem {
   url?: string
   /** Etiqueta opcional sobre la portada, p. ej. "Destacado". */
   badge?: string
-}
-
-export interface IncludedCard {
-  icon: IncludedIcon
-  title: string
-  description: string
-  /** Etiqueta corta, p. ej. "Opcional". */
-  badge?: string
-}
-
-export interface WorkStep {
-  /** 'quote' es el paso que lleva a "Cotizar"; ahí adentro no se repite. */
-  icon: WorkStepIcon
-  title: string
-  description: string
-}
-
-export interface FaqItem {
-  question: string
-  answer: string
 }
 
 export interface EducationItem {
@@ -111,7 +94,13 @@ export interface SiteSections {
     homeLink: string
     opensInNewTab: string
   }
-  nav: Record<NavKey, string>
+  nav: Record<NavKey, string> & {
+    /** La página principal y, dentro de ella, su primera pantalla. */
+    home: string
+    top: string
+    /** Título de la lista de secciones en el menú del celular. */
+    sectionsLabel: string
+  }
   controls: {
     languageLabel: string
     themeLabel: string
@@ -145,23 +134,11 @@ export interface SiteSections {
     privateProject: string
     githubCta: string
   }
-  included: SectionHeading & {
-    cards: readonly IncludedCard[]
-    /** Línea de tiempo: de cotizar a la entrega. */
-    workflow: { title: string; stepLabel: string; steps: readonly WorkStep[] }
-    /** Lo que va antes del enlace a las preguntas frecuentes, y el enlace. */
-    doubts: string
-    faqLink: string
-  }
   profile: SectionHeading & {
     education: { title: string; items: readonly EducationItem[] }
     experience: { title: string; items: readonly ExperienceItem[] }
     skills: { title: string; groups: readonly SkillGroup[] }
     certifications: { title: string; items: readonly CertificationItem[] }
-  }
-  faq: SectionHeading & {
-    /** Recibe la mensualidad de pricing.ts, ya con formato. */
-    items: (monthly: string) => readonly FaqItem[]
   }
   contact: SectionHeading & {
     emailLabel: string

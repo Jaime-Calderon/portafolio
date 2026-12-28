@@ -1,0 +1,31 @@
+import { useSyncExternalStore } from 'react'
+import { pageIds, sectionIds } from '../content/index.ts'
+import { demoFromHash, demoHref } from './demo-route.ts'
+import { subscribeToHash } from './hash.ts'
+
+/**
+ * Las cinco páginas del sitio y su dirección, con el hash de la URL (/#cotizar…): funciona en
+ * cualquier hosting estático, el botón "atrás" regresa y se puede compartir el enlace directo.
+ */
+
+export type Page = 'home' | 'included' | 'demos' | 'faq' | 'quote'
+
+/** A dónde lleva cada página en el menú y en los botones. "Demos" abre la primera. */
+export const pageHref: Record<Page, string> = {
+  home: `#${sectionIds.home}`,
+  included: `#${pageIds.included}`,
+  demos: demoHref('pos'),
+  faq: `#${pageIds.faq}`,
+  quote: `#${pageIds.quote}`,
+}
+
+/** Página que corresponde a un hash. Los de las secciones, y los que no existen, son de la principal. */
+function pageFromHash(hash: string): Page {
+  if (demoFromHash(hash)) return 'demos'
+  return (['included', 'faq', 'quote'] as const).find((page) => pageHref[page] === hash) ?? 'home'
+}
+
+/** Página que se está viendo, según la URL. */
+export function usePage(): Page {
+  return useSyncExternalStore(subscribeToHash, () => pageFromHash(window.location.hash))
+}

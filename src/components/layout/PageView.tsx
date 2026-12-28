@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { cn } from '../../lib/cn.ts'
+import { hasReturned } from '../../lib/hash.ts'
 
 interface PageViewProps {
   isOpen: boolean
@@ -10,8 +11,8 @@ interface PageViewProps {
 }
 
 /**
- * Página que va debajo del menú y encima de la principal, que así conserva su posición. La usan las
- * demos y "Cotizar". Se cambia de página con el menú o con el botón "atrás" del navegador.
+ * Página que va debajo del menú y encima de la principal, que así conserva su posición. La usan todas
+ * las demás. Se cambia de página con el menú o con el botón "atrás" del navegador.
  */
 export function PageView({ isOpen, titleId, className, children }: PageViewProps) {
   const pageRef = useRef<HTMLElement>(null)
@@ -19,17 +20,23 @@ export function PageView({ isOpen, titleId, className, children }: PageViewProps
 
   // useLayoutEffect: todavía se sabe qué enlace tenía el foco antes de que la página de atrás lo pierda.
   useLayoutEffect(() => {
+    const page = pageRef.current
     const active = document.activeElement
     if (isOpen) {
-      openerRef.current = active
+      // Con un enlace se empieza arriba; con "atrás" se queda donde estaba.
+      if (!hasReturned()) {
+        openerRef.current = active
+        page?.scrollTo({ top: 0 })
+      } else if (page?.contains(active)) return
       // El foco va al título, para que el lector de pantalla anuncie la página nueva.
       document.getElementById(titleId)?.focus({ preventScroll: true })
       return
     }
-    // Al regresar con "atrás", el foco vuelve al enlace que la abrió.
-    const lostFocus = active === document.body || pageRef.current?.contains(active)
-    if (lostFocus && openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true })
-    openerRef.current = null
+    // Al regresar con "atrás", el foco vuelve al enlace que la abrió, salvo que esté en el menú.
+    const isInMenu = active !== document.body && !active?.closest('main')
+    if (hasReturned() && !isInMenu && openerRef.current instanceof HTMLElement) {
+      openerRef.current.focus({ preventScroll: true })
+    }
   }, [isOpen, titleId])
 
   return (

@@ -1,4 +1,6 @@
 import { lazy, Suspense } from 'react'
+import { pageContainer } from '../../components/layout/page-styles.ts'
+import { PageHeader } from '../../components/layout/PageHeader.tsx'
 import { PageView } from '../../components/layout/PageView.tsx'
 import { demoOrder, pageTitleIds } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
@@ -11,7 +13,7 @@ const DemoTour = lazy(() => import('./DemoTour.tsx'))
 const CURRENT_YEAR = new Date().getFullYear()
 
 /**
- * Página con las demos interactivas. Se abre desde el menú o con los enlaces #demo-… de las
+ * Página "Demos", con las demos interactivas. Se abre desde el menú o con los enlaces #demo-… de las
  * tarjetas de proyectos.
  */
 export function DemosPage() {
@@ -21,20 +23,17 @@ export function DemosPage() {
   return (
     <PageView isOpen={demo !== null} titleId={pageTitleIds.demos}>
       {demo && (
-        <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:px-8 lg:pt-12">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2
-              id={pageTitleIds.demos}
-              tabIndex={-1}
-              className="text-3xl font-bold tracking-tight text-ink outline-none sm:text-4xl"
-            >
-              {t.title}
-            </h2>
-            <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-soft-ink">
-              {t.fakeData}
-            </span>
-          </div>
-          <p className="mt-3 max-w-2xl text-muted">{t.description}</p>
+        <div className={cn(pageContainer, 'pt-8 pb-16 lg:pt-12')}>
+          <PageHeader
+            id={pageTitleIds.demos}
+            title={t.title}
+            description={t.description}
+            badge={
+              <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-soft-ink">
+                {t.fakeData}
+              </span>
+            }
+          />
 
           {/* min-w-0: un fieldset no se encoge más que su contenido, y en celular la fila se desliza de lado. */}
           <fieldset className="mt-8 min-w-0">

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, LoaderCircle, Send } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
+import { pageContainer } from '../../components/layout/page-styles.ts'
 import { buttonClasses } from '../../components/ui/button-styles.ts'
 import { Button } from '../../components/ui/Button.tsx'
 import type { QuoteWish } from '../../content/index.ts'
@@ -37,8 +38,6 @@ import { SummaryStep } from './steps/SummaryStep.tsx'
  * su rango; si ya tiene plataforma, cuenta qué necesita. Los dos caminos terminan en el resumen.
  * Guarda el mensaje en Firestore y da las gracias. Si no se pudo guardar, avisa y ofrece mandarlo por correo.
  */
-
-const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8'
 
 type Status = 'editing' | 'sending' | 'sent'
 
@@ -184,7 +183,7 @@ export default function QuoteForm({
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative flex flex-1 flex-col">
-      <div className={cn(container, 'flex-1 pt-6 pb-10')}>
+      <div className={cn(pageContainer, 'flex-1 pt-6 pb-10')}>
         <p className="text-xs font-semibold text-muted">{t.stepOf(stepIndex + 1, steps.length)}</p>
         <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-muted">
           <div

@@ -150,7 +150,7 @@ export function SummaryStep({
         </ul>
       </Panel>
 
-      {/* ─── Siguientes pasos: los mismos de la sección "Qué incluye" ─── */}
+      {/* ─── Siguientes pasos: los mismos de la página "Qué incluye" ─── */}
       <Panel title={t.nextSteps} className="lg:col-span-5">
         <ol className={`grid gap-5 sm:grid-cols-2 ${isReview ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           {nextSteps.map((step, index) => (

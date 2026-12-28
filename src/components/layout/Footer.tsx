@@ -1,6 +1,7 @@
 import { ArrowUp, Mail } from 'lucide-react'
-import { sectionIds, site } from '../../content/index.ts'
+import { site } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
+import { pageHref } from '../../lib/page-route.ts'
 import { GitHubIcon } from '../ui/GitHubIcon.tsx'
 import { NewTabHint } from '../ui/NewTabHint.tsx'
 
@@ -19,10 +20,10 @@ export function Footer() {
         <p className="text-center text-sm text-muted sm:text-left">{t.footer.copyright(CURRENT_YEAR)}</p>
         <div className="flex flex-wrap items-center justify-center gap-1">
           <a
-            href={`#${sectionIds.faq}`}
+            href={pageHref.faq}
             className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent"
           >
-            {t.faq.eyebrow}
+            {t.faq.title}
           </a>
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className={iconLink}>
             <GitHubIcon className="size-5" />
@@ -34,7 +35,7 @@ export function Footer() {
             <span className="sr-only">{t.footer.emailLabel}</span>
           </a>
           <a
-            href={`#${sectionIds.home}`}
+            href={pageHref.home}
             className="ml-2 inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent"
           >
             {t.footer.backToTop}

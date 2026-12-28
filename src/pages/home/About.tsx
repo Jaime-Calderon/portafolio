@@ -1,9 +1,11 @@
 import { ArrowRight, Check, CodeXml, Layers, MapPin } from 'lucide-react'
 import { Section } from '../../components/layout/Section.tsx'
+import { textLink } from '../../components/ui/button-styles.ts'
 import { Card } from '../../components/ui/Card.tsx'
 import { Tag } from '../../components/ui/Tag.tsx'
 import { sectionIds, site } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
+import { cn } from '../../lib/cn.ts'
 
 /** Información básica: ubicación, lenguajes de programación y servicios. */
 export function About() {
@@ -39,7 +41,7 @@ export function About() {
           </ul>
           <a
             href={`#${sectionIds.services}`}
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+            className={cn(textLink, 'mt-5')}
           >
             {t.about.servicesLink}
             <ArrowRight aria-hidden="true" className="size-4" />
