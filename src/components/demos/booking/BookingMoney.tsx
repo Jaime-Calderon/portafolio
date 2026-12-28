@@ -22,11 +22,13 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
   const f = useBookingFormat()
   const { pastDays, previousWeek, noShows } = bookingDemoData
 
+  // ─── Cobrado hoy y en la semana ───
   const today = payments.reduce((sum, payment) => sum + payment.amount, 0)
   const week = pastDays.reduce((sum, day) => sum + dayTotal(day), 0) + today
   const ratio = relativeChange(week, previousWeek)
   const fromDemo = payments.some((payment) => !payment.id.startsWith('seed'))
 
+  // ─── Gráficas: cobrado por día y cómo te pagan ───
   const chartData = [...pastDays.map(dayTotal), today].map((value, index) => {
     const offset = index - pastDays.length
     return { key: offset, label: f.dayName(offset), value, valueText: money(value) }
@@ -51,6 +53,7 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
     shareText: percent(week > 0 ? segment.value / week : 0),
   }))
 
+  // ─── Lo que falta por cobrar en las próximas citas ───
   const upcoming = appointments.filter((appointment) => appointment.status === 'booked')
   const cashUpcoming = upcoming.filter((appointment) => !appointment.withPackage)
   const pending = cashUpcoming.reduce((sum, appointment) => sum + balanceOf(appointment), 0)
@@ -58,6 +61,7 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
   const paidAhead = cashUpcoming.reduce((sum, appointment) => sum + appointment.paid, 0)
   const packageCount = upcoming.length - cashUpcoming.length
 
+  // ─── Servicios más reservados ───
   const ranked = services
     .map((service, index) => {
       const count = upcoming.filter((appointment) => appointment.service === index).length
@@ -71,17 +75,20 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
     })
     .sort((a, b) => b.value - a.value)
 
+  // ─── Citas en las que no llegó el cliente ───
   const lost = appointments.filter((appointment) => appointment.status === 'noShow')
   const noShowCount = noShows.count + lost.length
   const kept = noShows.kept + lost.reduce((sum, appointment) => sum + appointment.paid, 0)
 
   return (
     <div className="space-y-6">
+      {/* ─── Título ─── */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-lg font-bold text-ink">{t.moneyTitle}</h3>
         <p className="text-sm text-muted">{t.moneySubtitle}</p>
       </div>
 
+      {/* ─── Cobrado hoy y totales de la semana ─── */}
       <div>
         <StatTile hero label={t.collectedToday} value={money(today)} detail={t.paymentsCount(payments.length)} />
         {fromDemo ? (
@@ -113,6 +120,7 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
         </div>
       </div>
 
+      {/* ─── Cobrado por día y cómo te pagan ─── */}
       <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
         <ColumnChart
           title={t.chartTitle}
@@ -132,6 +140,7 @@ export function BookingMoney({ appointments, payments, goTo }: BookingMoneyProps
         </section>
       </div>
 
+      {/* ─── Servicios más reservados y faltas ─── */}
       <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
         <section className="min-w-0">
           <h4 className="font-semibold text-ink">{t.servicesTitle}</h4>

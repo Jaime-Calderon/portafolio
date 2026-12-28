@@ -23,7 +23,7 @@ const DEFAULT_ROLE = 3
 export function ProductionDemo({ step, goTo }: DemoScreenProps) {
   const t = useContent().demos.apps.production
   const nextTaskId = useRef(0)
-  // Pedidos
+  // ─── Estado: pedidos ───
   const [stages, setStages] = useState(() => t.orders.map((order) => order.stage))
   const [pauses, setPauses] = useState<(number | null)[]>(() =>
     t.orders.map((order) => (order.status === 'paused' ? (order.pauseReason ?? 0) : null)),
@@ -31,17 +31,18 @@ export function ProductionDemo({ step, goTo }: DemoScreenProps) {
   const [history, setHistory] = useState<HistoryEvent[][]>(() => t.orders.map(() => []))
   const [selected, setSelected] = useState(DEFAULT_ORDER)
   const [role, setRole] = useState(DEFAULT_ROLE)
-  // Almacén y bases de datos
+  // ─── Estado: almacén y bases de datos ───
   const [lots, setLots] = useState(() => initialLots(t))
   const [requested, setRequested] = useState(() => t.materials.map(() => false))
   const [extraRows, setExtraRows] = useState<string[][]>(() => t.databases.map(() => []))
-  // Junta y pendientes
+  // ─── Estado: junta y pendientes ───
   const [absent, setAbsent] = useState<number[]>(() => [...t.initialAbsent])
   const [covered, setCovered] = useState(() => t.agenda.map(() => false))
   const [agreements, setAgreements] = useState<string[]>([])
   const [tasks, setTasks] = useState<TaskItem[]>(() => initialTasks(t))
   const [meetingClosed, setMeetingClosed] = useState(false)
 
+  // ─── Ayudas para cambiar el estado ───
   const statusOf = (index: number): BoardStatus => {
     if ((stages[index] ?? 0) >= t.stages.length) return 'delivered'
     if ((pauses[index] ?? null) !== null) return 'paused'
@@ -58,6 +59,7 @@ export function ProductionDemo({ step, goTo }: DemoScreenProps) {
     return `new-${nextTaskId.current}`
   }
 
+  // ─── Pantalla de cada paso ───
   if (step === 1) {
     return (
       <ProductionTracking

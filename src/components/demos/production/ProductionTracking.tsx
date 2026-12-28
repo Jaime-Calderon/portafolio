@@ -41,6 +41,7 @@ export function ProductionTracking({
   const [reason, setReason] = useState(0)
   const [notice, setNotice] = useState('')
 
+  // ─── Pedido elegido y en qué etapa va ───
   const order = t.orders[selected] ?? t.orders[0]
   if (!order) return null
   const stage = stages[selected] ?? order.stage
@@ -49,6 +50,7 @@ export function ProductionTracking({
   const currentStage = t.stages[stage]
   const canComplete = currentStage !== undefined && currentStage.area === role && pause === null
 
+  // ─── Acción: terminar la etapa ───
   const complete = () => {
     if (!currentStage) return
     onComplete(selected)
@@ -89,6 +91,7 @@ export function ProductionTracking({
   return (
     <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="min-w-0">
+        {/* ─── Pedido y su estado ─── */}
         <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">
             <p className="font-mono text-xs font-semibold text-accent">{order.code}</p>
@@ -99,6 +102,7 @@ export function ProductionTracking({
           </div>
           <StatusBadge status={status} label={t.statuses[status]} />
         </div>
+        {/* ─── Etapas, de la primera a la última ─── */}
         <ol className="mt-5 space-y-1">
           {t.stages.map((item, index) => {
             const state = index < stage ? 'done' : index === stage ? (pause === null ? 'current' : 'paused') : 'pending'
@@ -155,6 +159,7 @@ export function ProductionTracking({
       </div>
 
       <div className="min-w-0 space-y-5 @2xl:self-start">
+        {/* ─── Elegir pedido y área, y avanzar o pausar ─── */}
         <div className="space-y-4 rounded-xl bg-surface-muted p-4">
           <label className="block text-xs font-semibold text-muted">
             {t.orderLabel}
@@ -263,6 +268,7 @@ export function ProductionTracking({
           <Notice>{notice}</Notice>
         </div>
 
+        {/* ─── Historial del pedido ─── */}
         {historyRows.length > 0 && (
         <section>
           <h4 className="font-semibold text-ink">{t.historyTitle}</h4>

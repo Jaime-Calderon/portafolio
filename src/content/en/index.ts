@@ -4,7 +4,6 @@ import { sections } from './sections.ts'
 
 /**
  * Todos los textos en inglés, armados en uno solo.
- * Edítalos libremente: los componentes leen todo de aquí. Si falta un texto, `npm run build`
- * marca error. Los comentarios TODO marcan lo que falta por completar.
+ * Los componentes leen todo de aquí; si falta un texto, `npm run build` marca error.
  */
 export const en: Content = { ...sections, demos }

@@ -48,6 +48,7 @@ export function PosShiftCut({
   const [amount, setAmount] = useState('')
   const [concept, setConcept] = useState('')
 
+  // ─── Cuentas del turno ───
   const { openingCash, shift } = posDemoData
   const totals = withDemo(posDemoData.stats.shift, recorded)
   const methods = {
@@ -69,6 +70,7 @@ export function PosShiftCut({
   const averageTicket = Math.round(totals.sales / totals.orders)
   const perGuest = Math.round(totals.sales / totals.guests)
 
+  // ─── Textos de la diferencia y de la bitácora ───
   const differenceText = (value: number) =>
     value === 0 ? t.balanced : value > 0 ? t.over(money(value)) : t.short(money(-value))
 
@@ -89,6 +91,7 @@ export function PosShiftCut({
     ...t.baseLog.map((entry, index) => ({ key: `base-${index}`, time: entry.time, text: entry.text })),
   ].slice(0, LOG_LIMIT)
 
+  // ─── Movimientos de efectivo ───
   const amountValue = Number(amount)
   const canAddMovement = amountValue > 0 && concept.trim() !== ''
   const addMovement = (event: FormEvent<HTMLFormElement>) => {
@@ -99,6 +102,7 @@ export function PosShiftCut({
     setConcept('')
   }
 
+  // ─── Tarjetas y arqueo ───
   const tiles = [
     { label: t.sales, value: money(totals.sales) },
     { label: t.ordersPaid, value: number(totals.orders), detail: t.cancelled(shift.cancelled) },
@@ -115,6 +119,7 @@ export function PosShiftCut({
     { label: t.cashOut, value: `−${money(cashOut)}` },
   ]
 
+  // ─── Resumen por WhatsApp ───
   // Mensaje que recibe quien es dueño al cerrar el turno (los * de WhatsApp se muestran en negritas).
   const whatsappLines: { text: string; bold?: boolean; gap?: boolean }[] = [
     { text: t.whatsappHeader, bold: true },
@@ -140,6 +145,7 @@ export function PosShiftCut({
 
   return (
     <div>
+      {/* ─── Estado del turno: abierto o cerrado ─── */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span
           className={cn(
@@ -159,12 +165,14 @@ export function PosShiftCut({
         <p className="text-sm text-muted">{t.openedAt(t.openingTime, t.openedBy, money(openingCash))}</p>
       </div>
 
+      {/* ─── Total neto ─── */}
       <div className="mt-5">
         <p className="text-sm font-medium text-muted">{t.netTotal}</p>
         <p className="mt-1 text-5xl font-bold tracking-tight text-ink">{money(netTotal)}</p>
         <p className="mt-2 text-sm text-muted">{t.netTotalDetail(money(totals.sales), money(cashOut), money(cashIn))}</p>
       </div>
 
+      {/* ─── Tarjetas del turno ─── */}
       <div className="mt-5 grid grid-cols-2 gap-3 @xl:grid-cols-3">
         {tiles.map((tile) => (
           <StatTile key={tile.label} label={tile.label} value={tile.value} detail={tile.detail} />
@@ -173,6 +181,7 @@ export function PosShiftCut({
 
       <div className="mt-6 grid gap-6 @2xl:grid-cols-2">
         <div className="min-w-0 space-y-6">
+          {/* ─── Ventas por forma de pago ─── */}
           <section>
             <h4 className="font-semibold text-ink">{t.byMethod}</h4>
             <div className="mt-3">
@@ -189,6 +198,7 @@ export function PosShiftCut({
             </div>
           </section>
 
+          {/* ─── Bitácora del turno ─── */}
           <section>
             <h4 className="font-semibold text-ink">{t.logTitle}</h4>
             <ol className="mt-3 space-y-2.5 border-l-2 border-line pl-4">
@@ -210,6 +220,7 @@ export function PosShiftCut({
         </div>
 
         <div className="min-w-0 space-y-6">
+          {/* ─── Entradas y salidas de efectivo ─── */}
           <section>
             <h4 className="font-semibold text-ink">{t.movementsTitle}</h4>
             <ul className="mt-3 divide-y divide-line rounded-xl border border-line">
@@ -279,6 +290,7 @@ export function PosShiftCut({
             )}
           </section>
 
+          {/* ─── Arqueo: lo que debe haber en caja contra lo contado ─── */}
           <section className="rounded-xl border border-line p-4">
             <h4 className="font-semibold text-ink">{t.drawerTitle}</h4>
             <dl className="mt-3 space-y-1.5 text-sm">
@@ -336,6 +348,7 @@ export function PosShiftCut({
             )}
           </section>
 
+          {/* ─── Cerrar el turno y mensaje por WhatsApp ─── */}
           {closed ? (
             <section>
               <h4 className="flex items-center gap-2 font-semibold text-ink">

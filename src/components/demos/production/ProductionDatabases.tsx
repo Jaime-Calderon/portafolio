@@ -23,6 +23,7 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
   const [name, setName] = useState('')
   const [notice, setNotice] = useState('')
 
+  // ─── Tabla elegida y sus filas ───
   const isMaterials = table === t.databases.length
   const database = t.databases[table]
   const tabs = [...t.databases.map((item) => item.name), t.materialsTable.name]
@@ -45,9 +46,12 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
         ...[...(extraRows[table] ?? [])].reverse().map((extra) => [extra, ...columns.slice(1).map(() => '—')]),
         ...(database?.rows ?? []),
       ]
+
+  // ─── Búsqueda ───
   const search = normalize(query.trim())
   const filtered = search === '' ? rows : rows.filter((row) => row.some((cell) => normalize(cell).includes(search)))
 
+  // ─── Agregar un registro ───
   const add = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const clean = name.trim()
@@ -60,6 +64,7 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
 
   return (
     <div>
+      {/* ─── Pestañas de tablas ─── */}
       <fieldset>
         <legend className="sr-only">{t.databasesLabel}</legend>
         <div className="flex flex-wrap gap-2">
@@ -81,6 +86,7 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
         </div>
       </fieldset>
 
+      {/* ─── Buscador ─── */}
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <label className="relative block min-w-0 grow basis-56 text-xs font-semibold text-muted @xl:max-w-xs">
           {t.searchLabel}
@@ -98,6 +104,7 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
         </p>
       </div>
 
+      {/* ─── Tabla ─── */}
       <table className="mt-3 w-full text-xs @md:text-sm">
         <thead>
           <tr className="border-b border-line text-xs text-muted">
@@ -128,6 +135,7 @@ export function ProductionDatabases({ lots, extraRows, onAddRecord }: Production
       </table>
       {filtered.length === 0 && <p className="py-6 text-center text-sm text-muted">{t.noResults}</p>}
 
+      {/* ─── Formulario para agregar (los materiales salen del almacén) ─── */}
       {isMaterials ? (
         <p className="mt-4 flex items-start gap-2 rounded-lg bg-surface-muted px-3 py-2.5 text-sm text-ink-soft">
           <RefreshCw aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />

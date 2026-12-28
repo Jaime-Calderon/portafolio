@@ -38,12 +38,13 @@ const firstOption = (options: readonly BookingPayOption[]) => options[0] ?? 'dep
  * se aparta en el celular bloquea ese horario, cae en tu agenda y suma a tu dinero.
  */
 export function BookingDemo({ step, goTo }: DemoScreenProps) {
+  // ─── Estado: citas, cobros y paquetes (lo comparten los cinco pasos) ───
   const nextId = useRef(0)
   const [appointments, setAppointments] = useState(initialAppointments)
   const [blocked, setBlocked] = useState<readonly string[]>([])
   const [payments, setPayments] = useState(initialPayments)
   const [credits, setCredits] = useState(initialCredits)
-  // Celular
+  // ─── Estado: celular del cliente ───
   const [account, setAccount] = useState(DEFAULT_ACCOUNT)
   const [draft, setDraft] = useState<Draft>(() => ({
     service: DEFAULT_SERVICE,
@@ -54,10 +55,11 @@ export function BookingDemo({ step, goTo }: DemoScreenProps) {
     firstOption(payOptionsFor(initialCredits(), DEFAULT_ACCOUNT, DEFAULT_SERVICE)),
   )
   const [confirmed, setConfirmed] = useState<{ id: string; option: BookingPayOption } | null>(null)
-  // Agenda
+  // ─── Estado: agenda ───
   const [agendaDay, setAgendaDay] = useState(0)
   const [selected, setSelected] = useState<string | null>(DEFAULT_APPOINTMENT)
 
+  // ─── Ayudas para cambiar el estado ───
   const newId = (prefix: string) => {
     nextId.current += 1
     return `${prefix}-${nextId.current}`
@@ -75,6 +77,7 @@ export function BookingDemo({ step, goTo }: DemoScreenProps) {
 
   const confirmedAppointment = confirmed ? appointments.find((item) => item.id === confirmed.id) : undefined
 
+  // ─── Acciones del celular ───
   const changeDraft = (next: Draft) => {
     setDraft(next)
     setConfirmed(null)
@@ -124,6 +127,7 @@ export function BookingDemo({ step, goTo }: DemoScreenProps) {
     goTo(0)
   }
 
+  // ─── Acciones del negocio ───
   const charge = (id: string, method: BookingMethod) => {
     const appointment = appointments.find((item) => item.id === id)
     if (!appointment) return
@@ -149,6 +153,7 @@ export function BookingDemo({ step, goTo }: DemoScreenProps) {
     if (confirmed?.id === id) setConfirmed(null)
   }
 
+  // ─── Pantalla de cada paso ───
   if (step === 0) {
     return (
       <BookingBook

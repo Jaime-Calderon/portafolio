@@ -15,6 +15,7 @@ interface ThemeSelectorProps {
   showLabels?: boolean
 }
 
+/** Botones de tema claro, oscuro y automático; `showLabels` agrega el nombre junto al ícono. */
 export function ThemeSelector({ showLabels = false }: ThemeSelectorProps) {
   const { theme, setTheme } = useTheme()
   const t = useContent()

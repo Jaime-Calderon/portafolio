@@ -20,6 +20,7 @@ export function ProductionWarehouse({ lots, requested, onUse, onRequest, onReset
   const { number } = useFormatters()
   const [notice, setNotice] = useState('')
 
+  // ─── Existencias ───
   const stockOf = (index: number) => sum(lots[index] ?? [])
   const lowCount = t.materials.filter((material, index) => stockOf(index) < material.min).length
 
@@ -43,6 +44,7 @@ export function ProductionWarehouse({ lots, requested, onUse, onRequest, onReset
 
   return (
     <div>
+      {/* ─── Aviso de materiales bajo el mínimo ─── */}
       <p
         className={cn(
           'flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold',
@@ -59,6 +61,7 @@ export function ProductionWarehouse({ lots, requested, onUse, onRequest, onReset
         {lowCount > 0 ? t.warehouseAlert(lowCount) : t.warehouseOk}
       </p>
 
+      {/* ─── Materiales con sus lotes ─── */}
       <ul className="mt-2 divide-y divide-line">
         {t.materials.map((material, index) => {
           const stock = stockOf(index)
@@ -161,6 +164,7 @@ export function ProductionWarehouse({ lots, requested, onUse, onRequest, onReset
         })}
       </ul>
 
+      {/* ─── Aviso y botón de reiniciar ─── */}
       <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
         <Notice>{notice}</Notice>
         <button

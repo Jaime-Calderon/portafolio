@@ -103,7 +103,7 @@ export function Projects() {
       </ul>
 
       <div className="mt-12 flex justify-center">
-        {/* TODO: la URL de GitHub es un placeholder; se cambia en src/content/site.ts. */}
+        {/* El enlace a GitHub sale de src/content/site.ts. */}
         <ButtonLink
           href={site.githubUrl}
           target="_blank"

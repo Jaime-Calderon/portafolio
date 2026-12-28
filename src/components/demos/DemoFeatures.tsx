@@ -23,6 +23,7 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
 
   return (
     <div className="mt-8 lg:mt-10">
+      {/* ─── Para quién es y qué resuelve ─── */}
       <header>
         <div className="max-w-3xl">
           <p className="text-sm font-semibold text-accent">{features.audience}</p>
@@ -45,6 +46,7 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
         </ul>
       </header>
 
+      {/* ─── Una tarjeta por pantalla, con su miniatura ─── */}
       {/* Con un número impar de pantallas, la última ocupa todo el ancho y se acomoda en dos columnas. */}
       <ol className="mt-8 grid gap-5 md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2">
         {steps.map((step, index) => (
@@ -99,6 +101,7 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
         ))}
       </ol>
 
+      {/* ─── Invitación final ─── */}
       <section className="relative mt-10 overflow-hidden rounded-3xl bg-brand p-6 text-white shadow-xl shadow-violet-600/20 sm:p-10">
         <div
           aria-hidden="true"
@@ -130,6 +133,7 @@ export function DemoFeatures({ app, onOpenStep }: DemoFeaturesProps) {
   )
 }
 
+// ─── Miniatura en vivo de una pantalla ───
 /** Ancho al que se dibuja la ventana antes de reducirla: el de la demo en una laptop. */
 const WINDOW_WIDTH = 760
 /** El marco de celular de DemoFrame: 22rem de ancho y 38rem de pantalla más su borde. */

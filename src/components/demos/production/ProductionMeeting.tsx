@@ -35,6 +35,7 @@ export function ProductionMeeting({
   const [showMinute, setShowMinute] = useState(false)
   const [copied, setCopied] = useState(false)
 
+  // ─── Asistencia, acuerdos y pendientes ───
   const presentAreas = t.areas.filter((_, index) => !absent.includes(index))
   const absentAreas = t.areas.filter((_, index) => absent.includes(index))
   const allAgreements = [...t.agreements, ...agreements]
@@ -42,6 +43,7 @@ export function ProductionMeeting({
     t.minuteTaskLine(taskText(t, task), t.areas[task.area] ?? '', taskDue(t, task), task.done),
   )
 
+  // ─── Acciones ───
   const addAgreement = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const clean = draft.trim()
@@ -50,6 +52,7 @@ export function ProductionMeeting({
     setDraft('')
   }
 
+  // ─── Texto de la minuta (lo que se copia) ───
   const minuteText = [
     t.minuteTitle(t.meetingDate),
     '',
@@ -78,6 +81,7 @@ export function ProductionMeeting({
 
   return (
     <div className="space-y-6">
+      {/* ─── Título y asistencia ─── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 font-semibold text-ink">
@@ -93,6 +97,7 @@ export function ProductionMeeting({
 
       <div className="grid gap-6 @2xl:grid-cols-2">
         <div className="min-w-0 space-y-6">
+          {/* ─── Quiénes asisten ─── */}
           <section>
             <h4 className="text-sm font-semibold text-ink">{t.attendeesTitle}</h4>
             <ul className="mt-2 grid grid-cols-1 gap-2 @sm:grid-cols-2">
@@ -132,6 +137,7 @@ export function ProductionMeeting({
             </ul>
           </section>
 
+          {/* ─── Orden del día ─── */}
           <section>
             <h4 className="text-sm font-semibold text-ink">{t.agendaTitle}</h4>
             <ol className="mt-2 space-y-1.5">
@@ -157,6 +163,7 @@ export function ProductionMeeting({
         </div>
 
         <div className="min-w-0 space-y-4">
+          {/* ─── Acuerdos ─── */}
           <section>
             <h4 className="text-sm font-semibold text-ink">{t.agreementsTitle}</h4>
             <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-ink-soft marker:text-muted">
@@ -184,6 +191,7 @@ export function ProductionMeeting({
               </button>
             </form>
           </section>
+          {/* ─── Generar la minuta ─── */}
           <button type="button" onClick={() => setShowMinute(true)} className={cn(demoButton.primary, 'w-full')}>
             <FileText aria-hidden="true" className="size-4" />
             {t.generateMinute}
@@ -191,6 +199,7 @@ export function ProductionMeeting({
         </div>
       </div>
 
+      {/* ─── Minuta generada ─── */}
       {showMinute && (
         <article className="rounded-xl border border-accent/40 bg-surface p-4 shadow-md shadow-violet-600/10 motion-safe:animate-fade-up sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -244,6 +253,7 @@ export function ProductionMeeting({
         </article>
       )}
 
+      {/* ─── Juntas anteriores ─── */}
       <section>
         <h4 className="text-sm font-semibold text-ink">{t.previousMeetingsTitle}</h4>
         <ul className="mt-2 grid gap-2 @xl:grid-cols-2">

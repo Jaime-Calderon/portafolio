@@ -2,6 +2,7 @@ import { languageOptions } from '../../content/index.ts'
 import { useLanguage } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
 
+/** Botones ES / EN del menú. El idioma elegido se guarda en el navegador. */
 export function LanguageToggle() {
   const { language, setLanguage, content } = useLanguage()
 

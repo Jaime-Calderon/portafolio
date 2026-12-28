@@ -4,7 +4,7 @@ import type { SiteSections } from '../types/index.ts'
 /**
  * Textos en español de las secciones del sitio, en el orden en que aparecen en la página:
  * menú, portada, sobre mí, servicios, proyectos, proceso, perfil, contacto y pie.
- * `site` trae lo que no se traduce (tu nombre, los lenguajes de programación).
+ * `site` trae lo que no se traduce (el nombre y los lenguajes de programación).
  */
 export const sections: SiteSections = {
   meta: {
@@ -74,7 +74,6 @@ export const sections: SiteSections = {
         title: 'Desarrollo web',
         description:
           'Sitios y aplicaciones web rápidos, responsivos y fáciles de actualizar, para que tus clientes te encuentren y te contacten.',
-        // TODO: confirmar las tecnologías que usas para web (tu CV no las menciona).
         tags: ['React', 'TypeScript', 'Tailwind CSS'],
       },
       {
@@ -89,7 +88,6 @@ export const sections: SiteSections = {
         title: 'Apps para Android',
         description:
           'Apps para Android que se ven y funcionan bien en cualquier tamaño de pantalla.',
-        // TODO: confirmar las tecnologías que usas para Android.
         tags: ['Kotlin', 'Jetpack Compose'],
       },
       {
@@ -112,8 +110,8 @@ export const sections: SiteSections = {
     viewDemo: 'Ver demo',
     privateProject: 'Proyecto privado · sin enlace público',
     githubCta: 'Ver más en GitHub',
-    // Los proyectos reales van sin nombre de producto ni de empresa (así lo pediste).
-    // `demo` abre su demo interactiva (los textos están en `demos`, al final de este archivo).
+    // Los proyectos reales van sin nombre de producto ni de empresa.
+    // `demo` abre su demo interactiva (sus textos están en demos.ts y en un archivo por demo).
     items: [
       {
         title: 'Punto de venta para restaurantes',
@@ -139,7 +137,6 @@ export const sections: SiteSections = {
         tech: ['React', 'TypeScript', 'Firebase', 'Pagos en línea'],
         demo: 'booking',
       },
-      // TODO: reemplazar este proyecto de ejemplo.
       {
         title: 'App de recompensas',
         badge: 'Ejemplo',
@@ -195,7 +192,6 @@ export const sections: SiteSections = {
         {
           degree: 'Ingeniería Mecánica',
           institution: 'Universidad Panamericana',
-          // Ya terminaste la carrera (tu CV todavía dice "último semestre").
           // Si ya te titulaste, puedes cambiarlo a 'Titulado'.
           status: 'Egresado',
           description:
@@ -205,7 +201,7 @@ export const sections: SiteSections = {
     },
     experience: {
       title: 'Experiencia',
-      // De tu CV. Sin nombres de empresa por ahora (la startup ya venía sin nombre).
+      // Sin nombres de empresa.
       // MJC sí aparece porque es un voluntariado, no un empleador.
       items: [
         {
@@ -238,7 +234,6 @@ export const sections: SiteSections = {
       title: 'Habilidades técnicas',
       groups: [
         { category: 'Lenguajes', items: site.programmingLanguages },
-        // TODO: confirmar (tu CV no menciona tecnologías web ni móviles; las supuse por tus servicios).
         {
           category: 'Web y móvil',
           items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],

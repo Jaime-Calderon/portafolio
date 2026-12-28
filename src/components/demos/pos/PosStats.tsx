@@ -27,6 +27,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
   const [sortBy, setSortBy] = useState<SortKey>('pieces')
   const [pdfRequested, setPdfRequested] = useState(false)
 
+  // ─── Números del periodo elegido ───
   const periodText = t.periods[period]
   const data = withDemo(posDemoData.stats[period], recorded)
   const { previous } = data
@@ -37,6 +38,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
   const averageTicket = data.sales / data.orders
   const previousTicket = previous.sales / previous.orders
 
+  // ─── Gráfica de ventas ───
   const keyLabel = (key: number) =>
     period === 'shift' ? t.hourLabel(key) : period === 'week' ? (t.weekdays[key] ?? '') : t.weekLabel(key)
   const chartData = data.series.map((point) => ({
@@ -47,6 +49,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
   }))
   const peakPoint = data.series.reduce((best, point) => (point.sales > best.sales ? point : best))
 
+  // ─── Platillos ───
   const menu = t.categories.flatMap((group) => group.items)
   const totalPieces = menu.reduce((sum, item) => sum + (data.pieces[item.id] ?? 0), 0)
   const products = menu.map((item) => {
@@ -58,6 +61,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
   const earner = [...products].sort((a, b) => b.revenue - a.revenue)[0]
   const low = [...products].sort((a, b) => a.pieces - b.pieces)[0]
 
+  // ─── Meseros ───
   const waiters = [
     ...data.waiters.map((waiter, index) => ({
       key: `waiter-${index}`,
@@ -79,6 +83,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
       : []),
   ].sort((a, b) => b.value - a.value)
 
+  // ─── Conclusiones automáticas ───
   const insights: { key: string; icon: ReactNode; text: string }[] = [
     {
       key: 'peak',
@@ -122,6 +127,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
 
   return (
     <div className="space-y-6">
+      {/* ─── Periodo: turno, semana o mes ─── */}
       <fieldset>
         <legend className="sr-only">{t.periodsLabel}</legend>
         <div className="flex flex-wrap gap-2">
@@ -139,6 +145,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
         </div>
       </fieldset>
 
+      {/* ─── Ventas y tarjetas del periodo ─── */}
       <div>
         <StatTile hero label={t.sales} value={money(data.sales)} delta={delta(data.sales, previous.sales)} />
         <div className="mt-4 grid grid-cols-2 gap-3 @lg:grid-cols-3 [&>*:last-child]:col-span-2 @lg:[&>*:last-child]:col-span-1">
@@ -166,6 +173,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
         )}
       </div>
 
+      {/* ─── Ventas por hora, día o semana, y conclusiones ─── */}
       <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_14rem]">
         <ColumnChart
           key={period}
@@ -194,6 +202,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
         </section>
       </div>
 
+      {/* ─── Platillos y meseros ─── */}
       <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -276,6 +285,7 @@ export function PosStats({ recorded, goTo }: PosStatsProps) {
         </section>
       </div>
 
+      {/* ─── Reportes en PDF ─── */}
       <section className="rounded-xl border border-dashed border-line-strong p-4">
         <h4 className="flex items-center gap-2 font-semibold text-ink">
           <FileText aria-hidden="true" className="size-4 text-accent" />

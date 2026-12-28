@@ -1,6 +1,6 @@
 import { site } from '../../content/index.ts'
 
-/** Monograma con tus iniciales sobre el degradado de marca. */
+/** Monograma con las iniciales sobre el degradado de marca. */
 export function Monogram() {
   return (
     <span

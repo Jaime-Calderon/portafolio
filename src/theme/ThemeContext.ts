@@ -1,6 +1,8 @@
 import { createContext } from 'react'
 import type { ThemePreference } from '../content/index.ts'
 
+/** Lo que comparte el proveedor de tema con los componentes (se lee con useTheme). */
+
 export type ResolvedTheme = 'light' | 'dark'
 
 export interface ThemeContextValue {

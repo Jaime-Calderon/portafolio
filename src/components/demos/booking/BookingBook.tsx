@@ -32,6 +32,8 @@ export function BookingBook({ appointments, blocked, account, draft, onDraft, on
   const t = useContent().demos.apps.booking
   const { money } = useFormatters()
   const f = useBookingFormat()
+
+  // ─── Horas que caben y hora elegida ───
   const length = services[draft.service]?.slots ?? 1
   const canStart = (day: number, slot: number) => fits(appointments, blocked, draft.service, day, slot)
   // Horas que se muestran: sin la comida, sin las que terminan después del cierre y, hoy, sin las que ya pasaron.
@@ -47,11 +49,13 @@ export function BookingBook({ appointments, blocked, account, draft, onDraft, on
 
   return (
     <div className="flex h-full flex-col">
+      {/* ─── Saludo y título ─── */}
       <div className="flex-1 overflow-y-auto px-5 pt-12 pb-5">
         <PhoneHeader account={account} />
         <p className="mt-4 text-sm text-muted">{t.hello(firstName(account))}</p>
         <h3 className="text-xl font-bold text-ink">{t.bookTitle}</h3>
 
+        {/* ─── Servicio ─── */}
         <section className="mt-4">
           <h4 className={groupLabel}>{t.serviceLabel}</h4>
           {/* Dos columnas: así las horas se alcanzan a ver sin desplazarse tanto. */}
@@ -81,6 +85,7 @@ export function BookingBook({ appointments, blocked, account, draft, onDraft, on
           </ul>
         </section>
 
+        {/* ─── Día ─── */}
         <section className="mt-5">
           <h4 className={groupLabel}>{t.dayLabel}</h4>
           <ul className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1">
@@ -113,6 +118,7 @@ export function BookingBook({ appointments, blocked, account, draft, onDraft, on
           </ul>
         </section>
 
+        {/* ─── Hora ─── */}
         <section className="mt-5">
           <h4 className={groupLabel}>{t.timeLabel}</h4>
           {hasTimes ? (
@@ -152,6 +158,7 @@ export function BookingBook({ appointments, blocked, account, draft, onDraft, on
         </section>
       </div>
 
+      {/* ─── Botón de continuar, fijo abajo ─── */}
       <div className="border-t border-line bg-surface/90 px-5 pt-3 pb-5">
         <button
           type="button"

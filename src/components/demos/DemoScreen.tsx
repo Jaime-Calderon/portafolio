@@ -25,6 +25,7 @@ export function DemoScreen() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const isOpen = demo !== null
 
+  // ─── La dirección #demo-… abre y cierra la pantalla ───
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return

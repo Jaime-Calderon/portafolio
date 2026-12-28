@@ -52,6 +52,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
   const [justBooked, setJustBooked] = useState(false)
   const accountsId = useId()
 
+  // ─── Ya apartada: confirmación ───
   if (confirmed) {
     return (
       <Done
@@ -72,6 +73,8 @@ export function BookingConfirm(props: BookingConfirmProps) {
   const left = pack >= 0 ? (credits[account]?.[pack] ?? 0) : 0
   const options = payOptionsFor(credits, account, service)
   const option = options.includes(payOption) ? payOption : (options[0] ?? 'deposit')
+
+  // ─── Lo que cuesta y explica cada forma de apartar ───
   const amountOf = (item: BookingPayOption) =>
     item === 'deposit' ? depositOf(service) : item === 'full' ? price : item === 'buyPackage' ? (packageItem?.price ?? 0) : 0
   const detailOf = (item: BookingPayOption) => {
@@ -93,6 +96,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex-1 overflow-y-auto px-5 pt-12 pb-5">
+        {/* ─── Regresar y título ─── */}
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -107,6 +111,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
 
         {ready && start !== null ? (
           <>
+            {/* ─── Resumen de la cita: servicio, día y hora ─── */}
             <div className="relative mt-3 overflow-hidden rounded-3xl bg-brand p-4 text-white shadow-lg shadow-violet-600/30">
               <div
                 aria-hidden="true"
@@ -128,6 +133,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
               </div>
             </div>
 
+            {/* ─── Cuenta con la que se reserva (se puede cambiar por otra de prueba) ─── */}
             <section className="mt-4">
               <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
                 <Avatar client={account} />
@@ -178,6 +184,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
               </div>
             </section>
 
+            {/* ─── Formas de apartar ─── */}
             <section className="mt-5">
               <h4 className={groupLabel}>{t.payLabel}</h4>
               <ul className="mt-2 space-y-2">
@@ -218,6 +225,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
               </ul>
             </section>
 
+            {/* ─── Lo que se cobra y política de cancelación ─── */}
             {amount > 0 && (
               <p className="mt-4 flex items-center gap-2 rounded-2xl bg-surface-muted px-3 py-2.5 text-sm font-medium text-ink-soft">
                 <CreditCard aria-hidden="true" className="size-4 shrink-0 text-accent" />
@@ -230,6 +238,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
             </p>
           </>
         ) : (
+          // ─── El horario se ocupó mientras tanto ───
           <div className="mt-10 text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
               <CalendarX2 aria-hidden="true" className="size-7" />
@@ -243,6 +252,7 @@ export function BookingConfirm(props: BookingConfirmProps) {
         )}
       </div>
 
+      {/* ─── Botón de pagar, fijo abajo ─── */}
       {ready && (
         <div className="border-t border-line bg-surface/90 px-5 pt-3 pb-4">
           <button

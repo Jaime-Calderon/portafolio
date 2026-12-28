@@ -27,11 +27,13 @@ export function ProductionTasks({ tasks, meetingClosed, onToggle, onReassign, on
   const [draftDue, setDraftDue] = useState(0)
   const [notice, setNotice] = useState('')
 
+  // ─── Cuentas y filtro por área ───
   const doneCount = tasks.filter((task) => task.done).length
   const overdueCount = tasks.filter((task) => taskOverdue(t, task)).length
   const openIn = (area: number) => tasks.filter((task) => task.area === area && !task.done).length
   const visible = areaFilter === null ? tasks : tasks.filter((task) => task.area === areaFilter)
 
+  // ─── Agregar un pendiente ───
   const add = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const clean = draft.trim()
@@ -67,6 +69,7 @@ export function ProductionTasks({ tasks, meetingClosed, onToggle, onReassign, on
 
   return (
     <div>
+      {/* ─── Avance y filtros por área ─── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 font-semibold text-ink">
           <ClipboardList aria-hidden="true" className="size-4 text-accent" />
@@ -99,6 +102,7 @@ export function ProductionTasks({ tasks, meetingClosed, onToggle, onReassign, on
         </div>
       </fieldset>
 
+      {/* ─── Lista de pendientes ─── */}
       <ul className="mt-3 space-y-2">
         {visible.map((task) => {
           const checkboxId = `${baseId}-${task.id}`
@@ -166,6 +170,7 @@ export function ProductionTasks({ tasks, meetingClosed, onToggle, onReassign, on
         })}
       </ul>
 
+      {/* ─── Agregar un pendiente ─── */}
       <form onSubmit={add} className="mt-4 grid gap-2 rounded-xl bg-surface-muted p-3 @xl:grid-cols-[minmax(0,1fr)_8.5rem_7rem_auto] @xl:items-end">
         <label className="text-xs font-semibold text-muted">
           {t.newTaskLabel}
@@ -206,6 +211,7 @@ export function ProductionTasks({ tasks, meetingClosed, onToggle, onReassign, on
         </button>
       </form>
 
+      {/* ─── Cerrar la junta ─── */}
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4">
         <button
           type="button"

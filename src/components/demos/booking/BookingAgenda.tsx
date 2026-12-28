@@ -57,6 +57,7 @@ export function BookingAgenda(props: BookingAgendaProps) {
   const [notice, setNotice] = useState('')
   const detailRef = useRef<HTMLElement>(null)
 
+  // ─── Números del día ───
   const ofDay = (value: number) =>
     appointments.filter((appointment) => appointment.day === value).sort((a, b) => a.start - b.start)
   const list = ofDay(day)
@@ -78,6 +79,8 @@ export function BookingAgenda(props: BookingAgendaProps) {
    * Hace la acción y avisa qué pasó. Si el botón que pulsaste desaparece (cobrar, cancelar…),
    * el foco pasa al detalle, donde está el aviso.
    */
+
+  // ─── Acciones: muestran un aviso y dejan el foco en el detalle ───
   const act = (message: string, action: () => void, moveFocus = true) => {
     action()
     setNotice(message)
@@ -93,11 +96,13 @@ export function BookingAgenda(props: BookingAgendaProps) {
 
   return (
     <div className="space-y-5">
+      {/* ─── Título y fecha ─── */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-lg font-bold text-ink">{t.agendaTitle}</h3>
         <p className="text-sm text-muted">{f.longDate(day)}</p>
       </div>
 
+      {/* ─── Días de la semana, con cuántas citas tiene cada uno ─── */}
       <fieldset className="min-w-0">
         <legend className="sr-only">{t.daysLabel}</legend>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 @2xl:grid @2xl:grid-cols-7 @2xl:overflow-visible @2xl:pb-0">
@@ -133,6 +138,7 @@ export function BookingAgenda(props: BookingAgendaProps) {
         </div>
       </fieldset>
 
+      {/* ─── Resumen del día ─── */}
       <div className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
         <StatTile
           label={t.dayStats.count}
@@ -144,6 +150,7 @@ export function BookingAgenda(props: BookingAgendaProps) {
         <StatTile label={t.dayStats.pending} value={money(pending)} />
       </div>
 
+      {/* ─── Línea de tiempo del día (izquierda) y detalle de la cita elegida (derecha) ─── */}
       <div className="grid gap-5 @2xl:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="relative min-w-0" style={{ paddingTop: `${TOP}rem` }}>
           {/* Fondo: las horas y sus líneas. */}
@@ -339,6 +346,7 @@ function AppointmentDetail({ appointment, method, onMethod, onAct, ...actions }:
   ]
   if (status === 'booked' && balance > 0) facts.push({ label: t.detail.balance, value: money(balance), strong: true })
 
+  // ─── Acciones ───
   const cancel = () => {
     const extra = paid > 0 ? t.creditNote(money(paid)) : withPackage ? t.sessionBackNote : ''
     onAct(`${t.cancelledNotice(name)}${extra ? ` ${extra}` : ''}`, () => actions.onCancel(id))
@@ -378,6 +386,7 @@ function AppointmentDetail({ appointment, method, onMethod, onAct, ...actions }:
         </p>
       )}
 
+      {/* ─── Hoy: cobrar lo que falta, marcar que no llegó o cancelar ─── */}
       {status === 'booked' && day === 0 && (
         <div className="mt-4 space-y-3">
           {balance > 0 ? (
@@ -439,6 +448,7 @@ function AppointmentDetail({ appointment, method, onMethod, onAct, ...actions }:
         </div>
       )}
 
+      {/* ─── Otro día: solo se puede cancelar ─── */}
       {status === 'booked' && day > 0 && (
         <div className="mt-4 space-y-3">
           {balance > 0 && <p className="text-xs text-muted">{t.chargeOnDay}</p>}
@@ -446,6 +456,7 @@ function AppointmentDetail({ appointment, method, onMethod, onAct, ...actions }:
         </div>
       )}
 
+      {/* ─── Ya atendida o no llegó ─── */}
       {status === 'done' && (
         <p className="mt-4 flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">
           <CircleCheck aria-hidden="true" className="size-4 shrink-0" />

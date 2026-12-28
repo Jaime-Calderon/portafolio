@@ -12,6 +12,10 @@ import { Monogram } from '../ui/Monogram.tsx'
 const NAV_IDS = navOrder.map((key) => sectionIds[key])
 const MOBILE_MENU_ID = 'menu-movil'
 
+/**
+ * Menú fijo arriba: logo, enlaces a las secciones (marca la que se está viendo), idioma y tema.
+ * En celular los enlaces se esconden en un menú desplegable.
+ */
 export function Header() {
   const t = useContent()
   const activeId = useActiveSection(NAV_IDS)

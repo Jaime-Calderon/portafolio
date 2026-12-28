@@ -5,6 +5,7 @@ import { useContent } from '../../i18n/useLanguage.ts'
 import { Section } from '../layout/Section.tsx'
 import { Button, ButtonLink } from '../ui/Button.tsx'
 
+/** Sección de contacto: correo con botones de escribir y copiar, y el espacio del formulario guiado. */
 export function Contact() {
   const t = useContent()
   const [copied, setCopied] = useState(false)
@@ -63,7 +64,7 @@ export function Contact() {
           <output className="sr-only">{copied ? t.contact.copied : ''}</output>
         </div>
 
-        {/* TODO(formulario-guiado): reemplazar este bloque por el formulario guiado paso a paso. */}
+        {/* Aquí irá el formulario guiado paso a paso. */}
         <div
           data-todo="formulario-guiado"
           className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-line-strong bg-surface/40 p-8 text-center sm:p-10 lg:col-span-3"

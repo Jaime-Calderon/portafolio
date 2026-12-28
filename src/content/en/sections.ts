@@ -4,7 +4,7 @@ import type { SiteSections } from '../types/index.ts'
 /**
  * Textos en inglés de las secciones del sitio, en el orden en que aparecen en la página:
  * menú, portada, sobre mí, servicios, proyectos, proceso, perfil, contacto y pie.
- * `site` trae lo que no se traduce (tu nombre, los lenguajes de programación).
+ * `site` trae lo que no se traduce (el nombre y los lenguajes de programación).
  */
 export const sections: SiteSections = {
   meta: {
@@ -73,7 +73,6 @@ export const sections: SiteSections = {
         title: 'Web development',
         description:
           'Fast, responsive websites and web apps that are easy to update, so customers can find you and get in touch.',
-        // TODO: confirm the technologies you use for web (your CV doesn't list them).
         tags: ['React', 'TypeScript', 'Tailwind CSS'],
       },
       {
@@ -87,7 +86,6 @@ export const sections: SiteSections = {
         icon: 'android',
         title: 'Android apps',
         description: 'Android apps that look and work great on any screen size.',
-        // TODO: confirm the technologies you use for Android.
         tags: ['Kotlin', 'Jetpack Compose'],
       },
       {
@@ -110,10 +108,9 @@ export const sections: SiteSections = {
     viewDemo: 'View demo',
     privateProject: 'Private project · no public link',
     githubCta: 'See more on GitHub',
-    // Real projects go without product or company names.
-    // `demo` opens its interactive demo (texts are in `demos`, at the end of this file).
+    // Los proyectos reales van sin nombre de producto ni de empresa.
+    // `demo` abre su demo interactiva (sus textos están en demos.ts y en un archivo por demo).
     items: [
-      // TODO: fill in the real features and confirm the technologies.
       {
         title: 'Restaurant point of sale',
         badge: 'In use',
@@ -138,7 +135,6 @@ export const sections: SiteSections = {
         tech: ['React', 'TypeScript', 'Firebase', 'Online payments'],
         demo: 'booking',
       },
-      // TODO: replace this example project.
       {
         title: 'Rewards app',
         badge: 'Example',
@@ -201,7 +197,7 @@ export const sections: SiteSections = {
     },
     experience: {
       title: 'Experience',
-      // From your CV. No company names for now (MJC stays: it's volunteer work, not an employer).
+      // Sin nombres de empresa (MJC sí va: es voluntariado, no un empleador).
       items: [
         {
           role: 'Red Bull SoapBox México',
@@ -233,7 +229,6 @@ export const sections: SiteSections = {
       title: 'Technical skills',
       groups: [
         { category: 'Languages', items: site.programmingLanguages },
-        // TODO: confirm (your CV doesn't list web or mobile technologies; I inferred them from your services).
         {
           category: 'Web & mobile',
           items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],

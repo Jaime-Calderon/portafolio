@@ -10,6 +10,10 @@ import { Projects } from './components/sections/Projects.tsx'
 import { Services } from './components/sections/Services.tsx'
 import { mainContentId } from './content/index.ts'
 
+/**
+ * La página completa: menú, las siete secciones en orden y pie de página.
+ * La pantalla de demos va encima de todo y solo se ve cuando la dirección es #demo-….
+ */
 export function App() {
   return (
     <>

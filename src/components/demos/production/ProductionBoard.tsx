@@ -18,6 +18,8 @@ interface ProductionBoardProps {
 export function ProductionBoard({ stages, statusOf, selected, onOpen }: ProductionBoardProps) {
   const t = useContent().demos.apps.production
   const [filter, setFilter] = useState<BoardStatus | 'all'>('all')
+
+  // ─── Pedidos con su etapa y estado ───
   const orders = t.orders.map((order, index) => ({ order, index, stage: stages[index] ?? 0, status: statusOf(index) }))
   const countOf = (status: BoardStatus) => orders.filter((item) => item.status === status).length
   const visible = orders.filter((item) => filter === 'all' || item.status === filter)
@@ -50,6 +52,7 @@ export function ProductionBoard({ stages, statusOf, selected, onOpen }: Producti
 
   return (
     <div>
+      {/* ─── Filtro por estado ─── */}
       <fieldset>
         <legend className="sr-only">{t.statusFilterLabel}</legend>
         <div className="flex flex-wrap gap-2">
@@ -58,6 +61,7 @@ export function ProductionBoard({ stages, statusOf, selected, onOpen }: Producti
         </div>
       </fieldset>
 
+      {/* ─── Columnas del tablero ─── */}
       <div className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
         {t.columns.map((column, columnIndex) => {
           const items = visible.filter(

@@ -28,6 +28,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
   const isLast = step === steps.length - 1
   const nextApp = demoOrder[(demoOrder.indexOf(app) + 1) % demoOrder.length] ?? app
 
+  // ─── Pestañas y foco con teclado ───
   const baseId = useId()
   const tabId = (item: DemoView) => `${baseId}-pestana-${item}`
   const panelId = (item: DemoView) => `${baseId}-panel-${item}`
@@ -44,6 +45,8 @@ export default function DemoTour({ app }: { app: DemoId }) {
   }, [view])
 
   /** Desde las características: abre la demo en ese paso, con las pestañas a la vista. */
+
+  // ─── Acciones ───
   const openStep = (index: number) => {
     setStep(index)
     pendingFocus.current = index
@@ -79,6 +82,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
 
   return (
     <>
+      {/* ─── Pestañas Demo y Características ─── */}
       <div
         ref={tablistRef}
         role="tablist"
@@ -116,6 +120,7 @@ export default function DemoTour({ app }: { app: DemoId }) {
         })}
       </div>
 
+      {/* ─── Pestaña Demo: los pasos a un lado y la app al otro ─── */}
       <div role="tabpanel" id={panelId('demo')} aria-labelledby={tabId('demo')} hidden={view !== 'demo'}>
         {/* grid-cols-1 = minmax(0, 1fr): en celular la columna no crece con los pasos, que se desplazan de lado. */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">

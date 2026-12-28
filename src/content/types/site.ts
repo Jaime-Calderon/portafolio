@@ -145,7 +145,7 @@ export interface SiteSections {
     emailCta: string
     copyCta: string
     copied: string
-    /** Espacio reservado para el formulario guiado (TODO). */
+    /** Espacio reservado para el formulario guiado. */
     form: { badge: string; title: string; description: string }
   }
   footer: {

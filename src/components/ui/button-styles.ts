@@ -1,5 +1,10 @@
 import { cn } from '../../lib/cn.ts'
 
+/**
+ * Estilos de los botones del sitio, separados del componente para usarlos también en enlaces.
+ * primary = relleno morado, secondary = con borde, ghost = solo texto.
+ */
+
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 export type ButtonSize = 'md' | 'lg'
 

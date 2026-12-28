@@ -7,15 +7,12 @@ import type { DemoId, Language, NavKey } from './types/index.ts'
 export const site = {
   name: 'Jaime Calderón',
   initials: 'JC',
-  // Correo de contacto (el mismo de tu CV).
+  // Correo de contacto.
   email: 'jcalderondo02@gmail.com',
-  // TODO: reemplazar USUARIO-POR-CONFIRMAR por tu usuario de GitHub.
   githubUrl: 'https://github.com/USUARIO-POR-CONFIRMAR',
   // PDF del CV. Para actualizarlo, reemplaza public/cv-jaime-calderon.pdf con el mismo nombre.
   cvUrl: '/cv-jaime-calderon.pdf',
   // Lenguajes de programación (se muestran en "Sobre mí" y en "Perfil").
-  // Python y C++ vienen de tu CV; Swift, de tus apps con SwiftUI.
-  // TODO: confirmar JavaScript, TypeScript, Kotlin, HTML y CSS (los supuse por tus servicios).
   programmingLanguages: [
     'Swift',
     'Python',

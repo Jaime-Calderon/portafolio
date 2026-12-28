@@ -11,6 +11,7 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   loyalty: Gift,
 }
 
+/** Sección de servicios: una tarjeta por servicio con su ícono y tecnologías. */
 export function Services() {
   const t = useContent()
 

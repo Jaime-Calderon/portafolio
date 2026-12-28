@@ -31,6 +31,7 @@ export function BookingPackages({ appointments, payments, credits, onSell, onBoo
   const [method, setMethod] = useState<BookingMethod>('cash')
   const [notice, setNotice] = useState('')
 
+  // ─── Cuentas por paquete y por cliente ───
   const sold = (index: number) =>
     (packages[index]?.sold ?? 0) +
     payments.filter((payment) => payment.concept === 'package' && payment.package === index).length
@@ -46,6 +47,7 @@ export function BookingPackages({ appointments, payments, credits, onSell, onBoo
       .filter((appointment) => appointment.client === index && appointment.status === 'booked')
       .sort((a, b) => a.day - b.day || a.start - b.start)[0]
 
+  // ─── Vender un paquete en el mostrador ───
   const sell = (event: FormEvent) => {
     event.preventDefault()
     const item = packages[pack]
@@ -56,6 +58,7 @@ export function BookingPackages({ appointments, payments, credits, onSell, onBoo
 
   return (
     <div className="space-y-6">
+      {/* ─── Paquetes a la venta ─── */}
       <section>
         <h3 className="text-lg font-bold text-ink">{t.packagesTitle}</h3>
         <ul className="mt-3 grid gap-3 @2xl:grid-cols-3">
@@ -90,6 +93,7 @@ export function BookingPackages({ appointments, payments, credits, onSell, onBoo
         </ul>
       </section>
 
+      {/* ─── Vender un paquete ─── */}
       <form onSubmit={sell} className="rounded-2xl border border-dashed border-line-strong p-4">
         <h4 className="flex items-center gap-2 font-semibold text-ink">
           <ShoppingBag aria-hidden="true" className="size-4 shrink-0 text-accent" />
@@ -146,6 +150,7 @@ export function BookingPackages({ appointments, payments, credits, onSell, onBoo
         </div>
       </form>
 
+      {/* ─── Clientes ─── */}
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 className="text-lg font-bold text-ink">{t.clientsTitle}</h3>
