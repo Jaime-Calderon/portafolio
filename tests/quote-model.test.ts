@@ -155,6 +155,22 @@ test('"Otro" en el enfoque y "Otro" en los datos no se confunden en la barra', (
   assert.equal(new Set(items.map((item) => item.id)).size, 2)
 })
 
+// ─── Contacto ───
+
+test('el teléfono es opcional y solo se revisa si escribió algo', () => {
+  const t = dictionaries.es.quote
+  const contact = (phone: string): Answers => ({ ...emptyAnswers, stage: 'idea', name: 'Ana', email: 'ana@example.com', phone })
+  for (const phone of ['', '  ', '55 1234 5678', '+52 (55) 1234-5678', ' 5512345678 ']) {
+    assert.deepEqual(validate('details', workshop, contact(phone), t), {}, phone)
+  }
+  for (const phone of ['1234567', 'por correo', '55 1234 567a', '+ ( ) - . -']) {
+    assert.deepEqual(validate('details', workshop, contact(phone), t), { phone: t.errors.phone }, phone)
+  }
+  const quote = getQuote(workshop, [])
+  assert.equal(buildMessage(workshop, quote, false, contact(' 55 1234 5678 '), 'es').phone, '55 1234 5678')
+  assert.equal(buildMessage(workshop, quote, false, contact(''), 'es').phone, '')
+})
+
 // ─── Caminos ───
 
 test('quien ya tiene plataforma no pasa por las funciones ni por el diseño', () => {

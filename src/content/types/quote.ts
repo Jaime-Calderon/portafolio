@@ -231,6 +231,7 @@ export interface QuoteContent {
   details: FormStepText & {
     name: string
     email: string
+    phone: string
     message: string
     messagePlaceholder: string
   }
@@ -285,6 +286,7 @@ export interface QuoteContent {
     pickOne: string
     required: string
     email: string
+    phone: string
     date: string
     send: string
   }
@@ -327,6 +329,7 @@ export interface QuoteContent {
       | 'date'
       | 'name'
       | 'email'
+      | 'phone'
       | 'message',
       string
     >

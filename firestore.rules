@@ -97,15 +97,16 @@ service cloud.firestore {
 
     // ─── Mensaje completo ───
 
-    // Los 30 campos, ni uno más ni uno menos. Se cuentan en lugar de repetir la lista: Firebase
-    // rechaza el mensaje si revisarlo pasa de 1,000 operaciones, y uno con todo elegido anda cerca.
+    // Los 30 campos, ni uno más ni uno menos; solo el teléfono puede faltar. Se cuentan en lugar de
+    // repetir la lista: Firebase rechaza el mensaje si revisarlo pasa de 1,000 operaciones, y uno con
+    // todo elegido anda cerca.
     function mensajeValido(m) {
-      return m.keys().size() == 30
+      return m.keys().size() == ('phone' in m ? 31 : 30)
         && m.keys().hasOnly(['stage', 'reviewNeed', 'reviewLink', 'unsure', 'users',
                              'platforms', 'domain', 'focuses', 'extras', 'other', 'wishes',
                              'moveData', 'dataSources', 'dataOther', 'estimate', 'total', 'min', 'max',
                              'monthly', 'weeksMin', 'weeksMax', 'style', 'designNotes', 'business',
-                             'neededBy', 'name', 'email', 'message', 'language', 'createdAt'])
+                             'neededBy', 'name', 'email', 'phone', 'message', 'language', 'createdAt'])
         && m.stage in ['idea', 'design', 'existing']
         && proyectoValido(m)
         && datosValidos(m)
@@ -116,6 +117,7 @@ service cloud.firestore {
         && textoObligatorio(m.name, 80)
         && textoObligatorio(m.email, 120)
         && m.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && m.get('phone', '').matches('^([0-9+() .-]{8,25})?$')
         && textoHasta(m.message, 2000)
         && m.language in ['es', 'en']
         && m.createdAt == request.time;

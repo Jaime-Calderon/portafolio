@@ -71,6 +71,8 @@ export interface ContactMessage {
   neededBy: string
   name: string
   email: string
+  /** Teléfono o WhatsApp; vacío si no lo dejó. */
+  phone: string
   message: string
   language: Language
 }

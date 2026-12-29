@@ -57,6 +57,8 @@ export interface Answers {
   neededBy: string
   name: string
   email: string
+  /** Opcional: teléfono o WhatsApp. */
+  phone: string
   message: string
 }
 
@@ -71,6 +73,7 @@ export const emptyAnswers: Answers = {
   neededBy: '',
   name: '',
   email: '',
+  phone: '',
   message: '',
 }
 
@@ -99,7 +102,7 @@ const clientOnly: readonly QuoteFocus[] = ['store', 'payments']
 
 /** Los mismos máximos que revisa firestore.rules. */
 export const wishLimits = { count: 5, text: 120 }
-export const limits = { need: 1000, link: 200, dataOther: 120, notes: 300, business: 120, name: 80, email: 120, message: 2000 }
+export const limits = { need: 1000, link: 200, dataOther: 120, notes: 300, business: 120, name: 80, email: 120, phone: 25, message: 2000 }
 
 // ─── Selección ───
 

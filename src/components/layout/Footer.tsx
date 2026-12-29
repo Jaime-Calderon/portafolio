@@ -5,6 +5,8 @@ import { pageHref } from '../../lib/page-route.ts'
 import { GitHubIcon } from '../ui/GitHubIcon.tsx'
 import { NewTabHint } from '../ui/NewTabHint.tsx'
 
+const textLink = 'rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent'
+
 const iconLink =
   'inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-accent-soft-ink'
 
@@ -19,11 +21,11 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
         <p className="text-center text-sm text-muted sm:text-left">{t.footer.copyright(CURRENT_YEAR)}</p>
         <div className="flex flex-wrap items-center justify-center gap-1">
-          <a
-            href={pageHref.faq}
-            className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent"
-          >
+          <a href={pageHref.faq} className={textLink}>
             {t.faq.title}
+          </a>
+          <a href={pageHref.privacy} className={textLink}>
+            {t.privacy.open}
           </a>
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className={iconLink}>
             <GitHubIcon className="size-5" />

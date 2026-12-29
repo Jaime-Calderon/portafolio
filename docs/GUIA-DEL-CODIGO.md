@@ -23,7 +23,7 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
   └─ main.tsx   Carga la tipografía y los estilos y monta todo dentro de:
      ├─ LanguageProvider   idioma activo (guardado en el navegador o el del sistema)
      └─ ThemeProvider      tema activo (claro, oscuro o el del sistema)
-        └─ App.tsx         el menú y las cinco páginas
+        └─ App.tsx         el menú y las seis páginas
 ```
 
 ## Contenido: `src/content/`
@@ -31,8 +31,8 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
 | Ruta | Qué tiene |
 | ---- | --------- |
 | `index.ts` | La única puerta de entrada: los componentes importan de aquí y de ningún otro archivo. |
-| `site.ts` | Lo que no se traduce: nombre, correo, GitHub, CV, lenguajes de programación y las direcciones de páginas y secciones. |
-| `es/`, `en/` | Los textos de cada idioma, un archivo por página: `sections.ts` (el menú y la principal), `included.ts`, `faq.ts`, `quote.ts` y `demos.ts`, más uno por demo. `index.ts` los junta. |
+| `site.ts` | Lo que no se traduce: nombre, correo, domicilio del aviso de privacidad, GitHub, CV, lenguajes de programación y las direcciones de páginas y secciones. |
+| `es/`, `en/` | Los textos de cada idioma, un archivo por página: `sections.ts` (el menú y la principal), `included.ts`, `faq.ts`, `quote.ts`, `privacy.ts` y `demos.ts`, más uno por demo. `index.ts` los junta. |
 | `types/` | La forma que deben tener los textos. Si un idioma no tiene un texto, el proyecto no compila. |
 | `pricing.ts` | Los precios de "Cotizar": mínimos, tamaños de los extras, pasar los datos que ya tienen, factor, ancho del rango, tiempo y mensualidad. Solo números. |
 | `demo-data/` | Números ficticios (ventas, citas, clientes). No se traducen; los nombres van en `es/` y `en/`, en el mismo orden. |
@@ -51,6 +51,7 @@ src/pages/         Una carpeta por página, con todo lo que solo usa esa página
 ├─ included/       "Qué incluye"
 ├─ demos/          Las demos, con una carpeta por demo
 ├─ faq/            Preguntas frecuentes
+├─ privacy/        Aviso de privacidad
 └─ quote/          "Cotizar"; sus pasos están en steps/
 src/components/    Solo lo que usan varias páginas
 ├─ layout/         El menú y los marcos: PageView y PageHeader (páginas), Section (secciones) y Footer
@@ -79,6 +80,7 @@ Para que siga ordenado:
 | Demos | `#demo-…` | `demos/DemosPage.tsx` |
 | Preguntas frecuentes | `#preguntas` | `faq/FaqPage.tsx` |
 | Cotizar | `#cotizar` | `quote/QuotePage.tsx` |
+| Aviso de privacidad | `#privacidad` | `privacy/PrivacyPage.tsx` |
 
 `src/lib/page-route.ts` dice qué página toca (`usePage`) y a dónde lleva cada enlace (`pageHref`). La principal
 se queda atrás, sin recibir foco ni clics, y por eso conserva su lugar al regresar. Con un enlace las otras
@@ -91,9 +93,12 @@ computadora, las secciones de la principal salen al abrir "Inicio".
   `pricing.ts`; no la escribas a mano.
 - **Para cambiar los pasos de trabajo:** `workflow.steps` en `included.ts`. Los mismos salen al final del resumen
   de "Cotizar", menos el primero ("Cotiza"), porque ahí la persona ya lo hizo.
+- **Para cambiar el aviso de privacidad:** `privacy.ts`, en los dos idiomas, junto con su fecha (`updated`). No está en
+  el menú: se llega desde el pie de la principal y desde el paso de contacto de "Cotizar". Si el formulario pide un
+  dato nuevo, agrégalo ahí.
 - **Para cambiar el resumen que sale en la principal:** `teaser`, en esos mismos dos archivos.
-- **Para agregar una página:** su dirección en `pageIds` y `pageTitleIds` (`site.ts`), en `page-route.ts` y en
-  `useNavLinks`; sus textos en `types/`, `es/` y `en/`; y su carpeta en `pages/` con `PageView` y `PageHeader`.
+- **Para agregar una página:** su dirección en `pageIds` y `pageTitleIds` (`site.ts`), en `page-route.ts` y, si va
+  en el menú, en `useNavLinks`; sus textos en `types/`, `es/` y `en/`; y su carpeta en `pages/` con `PageView` y `PageHeader`.
   Después súmala a `App.tsx`.
 
 ## Cómo funciona "Cotizar"

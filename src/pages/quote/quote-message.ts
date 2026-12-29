@@ -5,6 +5,8 @@ import { minDate, type Answers, type Quote, type QuoteStep, type Selection } fro
 /** Revisa cada paso antes de avanzar y arma el mensaje que se guarda en Firestore. */
 
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+/** Con lada o sin ella: "55 1234 5678", "+52 (55) 1234-5678"… */
+const phonePattern = /^(?=(?:\D*\d){8})[0-9+() .-]{8,25}$/
 
 type ErrorKey =
   | 'stage'
@@ -18,6 +20,7 @@ type ErrorKey =
   | 'neededBy'
   | 'name'
   | 'email'
+  | 'phone'
 export type Errors = Partial<Record<ErrorKey, string>>
 
 /** Lo que falta en un paso, en el orden en que aparece en la pantalla. */
@@ -43,6 +46,8 @@ export function validate(step: QuoteStep, selection: Selection, a: Answers, t: Q
     if (!a.name.trim()) errors.name = t.errors.required
     if (!a.email.trim()) errors.email = t.errors.required
     else if (!emailPattern.test(a.email.trim())) errors.email = t.errors.email
+    // El teléfono es opcional: solo se revisa si escribió algo.
+    if (a.phone.trim() && !phonePattern.test(a.phone.trim())) errors.phone = t.errors.phone
   }
   return errors
 }
@@ -86,6 +91,7 @@ export function buildMessage(
     neededBy: answers.neededBy,
     name: answers.name.trim(),
     email: answers.email.trim(),
+    phone: answers.phone.trim(),
     message: answers.message.trim(),
     language,
   }

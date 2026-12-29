@@ -192,6 +192,7 @@ export function buildMailto(
     ...(data.neededBy ? [`${labels.date}: ${dateLabel(data.neededBy, content)}`] : []),
     `${labels.name}: ${data.name}`,
     `${labels.email}: ${data.email}`,
+    ...(data.phone ? [`${labels.phone}: ${data.phone}`] : []),
   )
   if (data.message) lines.push('', `${labels.message}:`, data.message)
   // Los saltos de línea van como CRLF: así los piden los enlaces mailto.

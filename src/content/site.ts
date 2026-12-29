@@ -9,6 +9,8 @@ export const site = {
   initials: 'JC',
   // Correo de contacto.
   email: 'jcalderondo02@gmail.com',
+  // Domicilio que sale en el aviso de privacidad.
+  legalAddress: 'Ciudad de México, México',
   githubUrl: 'https://github.com/Jaime-Calderon',
   // PDF del CV: guárdalo como public/cv-jaime-calderon.pdf. Mientras no exista, el botón avisa que pronto estará.
   cvUrl: '/cv-jaime-calderon.pdf',
@@ -48,7 +50,7 @@ export const sectionIds = {
  * Anclas de las otras páginas (/#que-incluye, /#cotizar…); las demos tienen las suyas más abajo.
  * Ningún elemento debe llevar uno de estos ids: el navegador movería la página principal hacia él.
  */
-export const pageIds = { included: 'que-incluye', faq: 'preguntas', quote: 'cotizar' } as const
+export const pageIds = { included: 'que-incluye', faq: 'preguntas', quote: 'cotizar', privacy: 'privacidad' } as const
 
 /** Id del contenido principal (destino del enlace "Saltar al contenido"). */
 export const mainContentId = 'contenido'
@@ -59,6 +61,7 @@ export const pageTitleIds = {
   demos: 'demos-titulo',
   faq: 'preguntas-titulo',
   quote: 'cotizar-titulo',
+  privacy: 'privacidad-titulo',
 } as const
 
 /** Orden de las secciones de la página principal en el menú. */

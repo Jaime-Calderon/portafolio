@@ -5,9 +5,7 @@ enseño mis proyectos con **demos interactivas** que se pueden probar ahí mismo
 
 Funciona en español e inglés y tiene modo claro, oscuro y automático.
 
-<!-- Al publicar, cambia la línea de abajo por: **Página publicada:** <https://TU-SITIO.web.app> -->
-
-**Página publicada:** próximamente.
+**Página publicada:** <https://jcalderon.jcalderondo02.workers.dev>
 
 ## Capturas
 
@@ -42,6 +40,7 @@ Funciona en español e inglés y tiene modo claro, oscuro y automático.
   por qué está bueno y qué gana el negocio.
 - **Cotizador** en `#cotizar`: la persona arma su proyecto y ve subir un rango de precio o, si ya tiene
   plataforma, cuenta qué necesita. Termina con un resumen, las condiciones y los siguientes pasos.
+- **Aviso de privacidad** en `#privacidad`, con una versión corta junto a los datos de contacto al cotizar.
 - **Accesible:** se puede usar completo con teclado y lector de pantalla, y respeta la preferencia
   de menos movimiento.
 - **Ligero:** las demos y el cotizador solo se descargan cuando alguien los abre.
@@ -54,7 +53,7 @@ Funciona en español e inglés y tiene modo claro, oscuro y automático.
 | Estilos        | Tailwind CSS 4, Plus Jakarta Sans e íconos de Lucide                |
 | Compilación    | Vite                                                                |
 | Base de datos  | Firebase (Cloud Firestore), solo para guardar lo que llega al cotizar |
-| Hosting        | Preparado para Firebase Hosting                                     |
+| Hosting        | Cloudflare Workers                                                  |
 | Calidad        | Oxlint y las pruebas que ya trae Node.js                            |
 
 ## Cómo correrlo
@@ -70,7 +69,7 @@ npm run dev
 
 Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejemplo
 <http://localhost:5173/#demo-citas>, y las otras páginas están en
-`#que-incluye`, `#preguntas` y `#cotizar`.
+`#que-incluye`, `#preguntas`, `#cotizar` y `#privacidad`.
 
 No hace falta configurar nada más: sin Firebase, el cotizador finge el envío y lo dice en pantalla.
 
@@ -99,8 +98,16 @@ proyecto de Firebase. `.env.local` no se sube a GitHub. Sin ese archivo no se gu
 `npm run dev` finge el envío para poder probar, y el sitio publicado avisa y ofrece mandarlo por correo.
 
 Las reglas de `firestore.rules` solo dejan crear mensajes con los campos esperados; nadie puede
-leerlos desde el sitio, así que se revisan en la consola de Firebase. `firebase.json` publica `dist/`
-en Firebase Hosting: `npm run build` y luego `firebase deploy`.
+leerlos desde el sitio, así que se revisan en la consola de Firebase. Si cambias las reglas, súbelas con
+`firebase deploy --only firestore:rules --project TU-PROYECTO`.
+
+## Cómo se publica
+
+Cloudflare está conectado a este repositorio: cada cambio en `main` se compila con `npm run build` y publica `dist/`.
+
+- Los valores de `.env.example` también van en Cloudflare, en **Settings → Build → Build variables and secrets**. Se
+  usan al compilar: si cambias uno, hay que volver a lanzar el build.
+- `public/_headers` agrega las protecciones del navegador; por ejemplo, que otra página no pueda mostrar esta incrustada.
 
 ## Cómo está organizado
 
@@ -111,7 +118,7 @@ src/
 │  ├─ types/       La forma de los textos (si falta uno en algún idioma, no compila)
 │  ├─ demo-data/   Números ficticios de las demos, cuadrados entre sí
 │  └─ site.ts      Lo que no se traduce: nombre, correo, enlaces
-├─ pages/          Una carpeta por página: home, included, demos, faq y quote
+├─ pages/          Una carpeta por página: home, included, demos, faq, quote y privacy
 ├─ components/     Solo lo que comparten varias páginas
 │  ├─ layout/      Menú, pie de página y los marcos de páginas y secciones
 │  ├─ controls/    Selectores de idioma y de tema

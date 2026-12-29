@@ -48,7 +48,7 @@ export function TextField({
   placeholder,
   maxLength,
   autoComplete,
-}: FieldProps & { type?: 'text' | 'email'; autoComplete?: string }) {
+}: FieldProps & { type?: 'text' | 'email' | 'tel'; autoComplete?: string }) {
   const errorId = `${id}-error`
   return (
     <div>
