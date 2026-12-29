@@ -3,8 +3,24 @@
 Mi sitio de presentación profesional. Cuento quién soy, qué servicios ofrezco y cómo trabajo, y
 enseño mis proyectos con **demos interactivas** que se pueden probar ahí mismo.
 
-Hecho con **React, TypeScript, Vite y Tailwind CSS**. Funciona en español e inglés y tiene modo
-claro, oscuro y automático.
+Funciona en español e inglés y tiene modo claro, oscuro y automático.
+
+<!-- Al publicar, cambia la línea de abajo por: **Página publicada:** <https://TU-SITIO.web.app> -->
+
+**Página publicada:** próximamente.
+
+## Capturas
+
+<!--
+  Guarda las imágenes en docs/capturas/ y cambia cada "Captura pendiente" por su línea:
+  ![Portada del sitio](docs/capturas/portada.png)
+  ![Demo del punto de venta](docs/capturas/demo-punto-de-venta.png)
+  ![Página para cotizar](docs/capturas/cotizar.png)
+-->
+
+| Portada             | Demo del punto de venta | Cotizar             |
+| ------------------- | ----------------------- | ------------------- |
+| _Captura pendiente_ | _Captura pendiente_     | _Captura pendiente_ |
 
 ## Lo que tiene
 
@@ -30,11 +46,24 @@ claro, oscuro y automático.
   de menos movimiento.
 - **Ligero:** las demos y el cotizador solo se descargan cuando alguien los abre.
 
+## Con qué está hecho
+
+| Parte          | Tecnología                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| Interfaz       | React 19 y TypeScript                                               |
+| Estilos        | Tailwind CSS 4, Plus Jakarta Sans e íconos de Lucide                |
+| Compilación    | Vite                                                                |
+| Base de datos  | Firebase (Cloud Firestore), solo para guardar lo que llega al cotizar |
+| Hosting        | Preparado para Firebase Hosting                                     |
+| Calidad        | Oxlint y las pruebas que ya trae Node.js                            |
+
 ## Cómo correrlo
 
-Requisito: Node.js 20.19 o más reciente.
+Requisito: Node.js 22.18 o más reciente. El sitio corre desde la 20.19, pero las pruebas no.
 
 ```bash
+git clone https://github.com/Jaime-Calderon/portafolio.git
+cd portafolio
 npm install
 npm run dev
 ```
@@ -43,15 +72,26 @@ Se abre en <http://localhost:5173/>. Las demos tienen enlace directo, por ejempl
 <http://localhost:5173/#demo-citas>, y las otras páginas están en
 `#que-incluye`, `#preguntas` y `#cotizar`.
 
-| Comando           | Qué hace                                                               |
-| ----------------- | ---------------------------------------------------------------------- |
-| `npm run dev`     | Servidor de desarrollo con recarga instantánea.                        |
-| `npm run build`   | Revisa los tipos y genera la versión de producción en `dist/`.         |
-| `npm run preview` | Sirve la versión de producción en <http://localhost:4173/>.            |
-| `npm run lint`    | Revisa el código con Oxlint, incluidas reglas de accesibilidad.        |
-| `npm test`        | Prueba el cálculo del cotizador (necesita Node.js 22.18 o más reciente). |
+No hace falta configurar nada más: sin Firebase, el cotizador finge el envío y lo dice en pantalla.
 
-### Cotizador y Firebase
+| Comando           | Qué hace                                                                          |
+| ----------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo con recarga instantánea.                                   |
+| `npm run build`   | Revisa los tipos y genera la versión de producción en `dist/`.                    |
+| `npm run preview` | Sirve en <http://localhost:4173/> lo que generó `npm run build`.                  |
+
+## Cómo correr las pruebas
+
+```bash
+npm test
+npm run lint
+```
+
+- `npm test` revisa el cotizador: precios, rangos, tiempos, reglas de cada paso y el mensaje que se guarda. Las
+  pruebas están en `tests/` y no necesitan Firebase ni internet.
+- `npm run lint` revisa el código con Oxlint, incluidas reglas de accesibilidad.
+
+## Conectar el cotizador con Firebase
 
 Los precios están en `src/content/pricing.ts`. El cotizador guarda cada proyecto en Firestore
 (colección `mensajes`). Para conectarlo, copia `.env.example` como `.env.local` y pega la configuración de la app web de tu
@@ -79,6 +119,8 @@ src/
 ├─ i18n/  theme/   Idioma y tema activos
 ├─ hooks/  lib/    Utilidades pequeñas
 └─ index.css       Paleta de colores y estilos base
+tests/             Pruebas del cotizador
+docs/              Guía del código
 ```
 
 La explicación completa, con cómo viajan los datos, dónde va cada archivo y cómo agregar una página o una demo, está en

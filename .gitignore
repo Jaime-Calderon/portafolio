@@ -11,6 +11,21 @@ node_modules
 dist
 dist-ssr
 *.local
+coverage
+
+# Llaves y configuración con valores reales: solo se sube .env.example, que va vacío
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Caché de Firebase
+.firebase/
 
 # Editor directories and files
 .vscode/*
