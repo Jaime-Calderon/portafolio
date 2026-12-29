@@ -296,7 +296,6 @@ export const quote: QuoteContent = {
     materialCondition: 'Los textos, las fotos y el logo me los das tú.',
     sheetsCondition: (rows) =>
       `Pasar tu Excel cubre hasta ${rows} filas ordenadas. Si es más, lo cotizo aparte.`,
-    validityCondition: 'Este estimado vale 30 días.',
     supportCondition:
       'El precio incluye un mes de capacitación y soporte a partir de la entrega. Después, la plataforma queda por tu cuenta.',
     supportMonthlyCondition: (amount) =>

@@ -56,7 +56,6 @@ export function SummaryStep({
     t.scopeCondition,
     !isReview && t.materialCondition,
     isRange && answers.data.sources.includes('sheets') && t.sheetsCondition(number(pricing.sheetRows)),
-    isRange && t.validityCondition,
   ].filter((text) => text !== false)
 
   // "Cotiza" se omite: es lo que acaba de hacer.

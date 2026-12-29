@@ -268,8 +268,6 @@ export interface QuoteContent {
     materialCondition: string
     /** Hasta dónde llega el precio fijo de Excel; solo sale si lo eligió y hay rango. */
     sheetsCondition: (rows: string) => string
-    /** Cuánto tiempo vale el estimado; solo sale si hay rango. */
-    validityCondition: string
     /** Qué pasa al terminar el mes incluido, sin y con mensualidad recomendada. */
     supportCondition: string
     supportMonthlyCondition: (amount: string) => string

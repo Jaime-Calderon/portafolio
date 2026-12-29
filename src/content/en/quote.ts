@@ -296,7 +296,6 @@ export const quote: QuoteContent = {
     materialCondition: 'You provide the texts, photos and logo.',
     sheetsCondition: (rows) =>
       `Moving your Excel data covers up to ${rows} tidy rows. Anything beyond that is quoted separately.`,
-    validityCondition: 'This estimate is valid for 30 days.',
     supportCondition:
       'The price includes a month of training and support starting at delivery. After that, the platform is in your hands.',
     supportMonthlyCondition: (amount) =>
