@@ -210,7 +210,11 @@ export const quote: QuoteContent = {
     announce: (min, max) => `Estimated one-time payment: ${min} to ${max} Mexican pesos.`,
     toQuote: 'To be quoted',
     unsure: 'I’ll give you the range on the video call',
-    note: 'This is an estimate; I’ll confirm the final price in the proposal. It includes a month of training and support.',
+    disclaimer: {
+      title: 'This is only an estimate, not a promise.',
+      text: 'I’ll confirm the real price and details at the end, on the video call.',
+    },
+    note: 'The price includes a month of training and support.',
     change: 'Change',
   },
   monthly: {
@@ -284,7 +288,8 @@ export const quote: QuoteContent = {
       text: 'On the video call we’ll see what it’s missing, what it would cost and how long it would take.',
     },
     conditions: 'Conditions',
-    estimateCondition: 'The price and time are estimates; I’ll confirm the final ones in the proposal.',
+    estimateCondition:
+      'The price and time are only estimates, not a promise. I’ll confirm the real ones on the video call and put them in writing in the proposal.',
     noRangeCondition: 'I’ll confirm the final price in the proposal.',
     thirdPartyCondition: 'There may be third-party costs; I’ll detail them in the proposal.',
     scopeCondition: 'Anything not in the proposal is quoted separately.',

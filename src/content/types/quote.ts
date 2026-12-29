@@ -203,6 +203,8 @@ export interface QuoteContent {
     announce: (min: string, max: string) => string
     toQuote: string
     unsure: string
+    /** Aviso junto al rango: es un estimado y lo real se confirma en la videollamada. */
+    disclaimer: { title: string; text: string }
     note: string
     change: string
   }

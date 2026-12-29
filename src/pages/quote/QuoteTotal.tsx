@@ -6,7 +6,7 @@ import type { DataTransfer, Quote, Removed, Selection } from './quote-model.ts'
 import { listItems, type ListItem } from './quote-text.ts'
 import { RollingRange } from './RollingNumber.tsx'
 
-/** Barra fija abajo, como la caja del súper: lo elegido, el rango y la nota. */
+/** Barra fija abajo, como la caja del súper: lo elegido, el rango y el aviso de que es un estimado. */
 export function QuoteTotal({
   selection,
   data,
@@ -115,7 +115,14 @@ export function QuoteTotal({
           <output className="sr-only">{spoken}</output>
         </div>
 
-        <p className="text-xs text-muted">{t.total.note}</p>
+        <div className="text-xs text-pretty text-muted">
+          {isRange && (
+            <p className="mb-0.5 text-sm text-ink-soft">
+              <strong className="font-bold text-ink">{t.total.disclaimer.title}</strong> {t.total.disclaimer.text}
+            </p>
+          )}
+          <p>{t.total.note}</p>
+        </div>
       </div>
     </div>
   )

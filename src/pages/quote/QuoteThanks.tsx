@@ -71,6 +71,11 @@ export function QuoteThanks({
             {data && <Row label={t.labels.data}>{data}</Row>}
             <Row label={t.labels.cost}>
               {isRange ? `${money(quote.min)} ${total.to} ${money(quote.max)} MXN` : t.later}
+              {isRange && (
+                <span className="mt-1 block font-normal text-pretty text-ink-soft">
+                  <strong className="font-bold text-ink">{total.disclaimer.title}</strong> {total.disclaimer.text}
+                </span>
+              )}
             </Row>
             {isRange && quote.weeks && (
               <Row label={t.labels.time}>{time.short(quote.weeks.min, quote.weeks.max)}</Row>

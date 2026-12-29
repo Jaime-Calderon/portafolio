@@ -265,7 +265,7 @@ export default function QuoteForm({
         {sendError && (
           <p role="alert" className="mt-6 rounded-xl bg-chart-down/10 px-4 py-3 text-sm font-medium text-chart-down">
             {t.errors.send}{' '}
-            <a href={buildMailto(message, selection, answers, content, money)} className="font-bold underline underline-offset-4">
+            <a href={buildMailto(message, quote, selection, answers, content, money)} className="font-bold underline underline-offset-4">
               {t.sendByMail}
             </a>
           </p>

@@ -1,6 +1,6 @@
 import { pricing, site, type Content, type DataSource, type QuoteContent } from '../../content/index.ts'
 import type { ContactMessage } from '../../lib/firebase.ts'
-import { dataToQuote, extrasOf, type Answers, type DataTransfer, type Selection } from './quote-model.ts'
+import { dataToQuote, extrasOf, type Answers, type DataTransfer, type Quote, type Selection } from './quote-model.ts'
 
 /** Convierte la selección en textos: la lista de la barra, el resumen y el correo de respaldo. */
 
@@ -136,9 +136,13 @@ export function lookLabels({ stage, style, notes }: Answers, t: QuoteContent): s
 
 // ─── Correo de respaldo ───
 
-/** Correo con todo el proyecto, para cuando el sitio no está conectado a Firebase. */
+/**
+ * Correo con todo el proyecto, para cuando el sitio no está conectado a Firebase. Lo ve la persona,
+ * así que lleva el rango con topes, no el real de `data`.
+ */
 export function buildMailto(
   data: ContactMessage,
+  quote: Quote,
   selection: Selection,
   answers: Answers,
   content: Content,
@@ -147,7 +151,7 @@ export function buildMailto(
   const t = content.quote
   const { labels } = t.mail
   const estimate = {
-    range: `${money(data.min)} ${t.total.to} ${money(data.max)} MXN`,
+    range: `${money(quote.min)} ${t.total.to} ${money(quote.max)} MXN`,
     quote: t.total.toQuote,
     none: t.mail.unsure,
   }[data.estimate]

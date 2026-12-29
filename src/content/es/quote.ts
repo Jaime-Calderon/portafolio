@@ -210,7 +210,11 @@ export const quote: QuoteContent = {
     announce: (min, max) => `Pago único estimado: de ${min} a ${max} pesos.`,
     toQuote: 'Por cotizar',
     unsure: 'El rango te lo doy en la videollamada',
-    note: 'Es un estimado; el precio final te lo confirmo en la propuesta. Incluye un mes de capacitación y soporte.',
+    disclaimer: {
+      title: 'Es solo un estimado, no una promesa.',
+      text: 'El precio y los datos reales te los confirmo al final, en la videollamada.',
+    },
+    note: 'El precio incluye un mes de capacitación y soporte.',
     change: 'Cambiar',
   },
   monthly: {
@@ -284,7 +288,8 @@ export const quote: QuoteContent = {
       text: 'En la videollamada vemos qué le hace falta, cuánto costaría y cuánto tardaría.',
     },
     conditions: 'Condiciones',
-    estimateCondition: 'El precio y el tiempo son estimados; los finales te los confirmo en la propuesta.',
+    estimateCondition:
+      'El precio y el tiempo son solo estimados, no una promesa. Los reales te los confirmo en la videollamada y quedan por escrito en la propuesta.',
     noRangeCondition: 'El precio final te lo confirmo en la propuesta.',
     thirdPartyCondition: 'Puede haber costos de terceros; te los detallo en la propuesta.',
     scopeCondition: 'Lo que no esté en la propuesta se cotiza aparte.',

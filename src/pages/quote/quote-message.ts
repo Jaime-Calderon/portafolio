@@ -80,8 +80,9 @@ export function buildMessage(
     dataOther: answers.data.sources.includes('other') ? answers.data.other.trim() : '',
     estimate: unsure || isReview ? 'none' : isRange ? 'range' : 'quote',
     total: quote.total,
-    min: isRange ? quote.min : 0,
-    max: isRange ? quote.max : 0,
+    // El rango real, sin los topes que se ven en pantalla.
+    min: isRange ? quote.realMin : 0,
+    max: isRange ? quote.realMax : 0,
     monthly: quote.monthly,
     weeksMin: isRange ? (quote.weeks?.min ?? 0) : 0,
     weeksMax: isRange ? (quote.weeks?.max ?? 0) : 0,

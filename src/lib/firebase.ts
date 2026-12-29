@@ -55,7 +55,7 @@ export interface ContactMessage {
   estimate: 'range' | 'quote' | 'none'
   /** Suma exacta de lo elegido, en pesos. La persona nunca la ve; en pantalla solo sale el rango. */
   total: number
-  /** El rango que vio; 0 si no hubo. */
+  /** El rango real; 0 si no hubo. La persona lo vio con los topes de `pricing.shownLimit`. */
   min: number
   max: number
   /** Mensualidad recomendada, aparte del rango; 0 si no aplica. */

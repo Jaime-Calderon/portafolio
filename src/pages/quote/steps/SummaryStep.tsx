@@ -1,4 +1,4 @@
-import { Check, Clock } from 'lucide-react'
+import { Check, Clock, Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { pricing } from '../../../content/index.ts'
 import { useFormatters } from '../../../hooks/useFormatters.ts'
@@ -200,6 +200,13 @@ function RangeBox({ quote }: { quote: Quote }) {
             </span>
           </p>
         )}
+      </div>
+      <div className="mt-3 flex gap-3 rounded-2xl bg-accent-soft p-4 text-sm leading-relaxed text-pretty text-ink-soft">
+        <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+        <p>
+          <strong className="block text-base font-bold text-ink">{total.disclaimer.title}</strong>
+          {total.disclaimer.text}
+        </p>
       </div>
       <p className="mt-3 flex gap-2 text-sm leading-relaxed font-medium text-pretty text-ink-soft">
         <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" strokeWidth={3} />

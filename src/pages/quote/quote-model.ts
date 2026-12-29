@@ -255,9 +255,12 @@ export interface Quote {
   missing: readonly QuoteMissing[]
   /** Suma exacta de lo que sí tiene precio. No se muestra: llega solo en el mensaje. */
   total: number
-  /** El rango que se ve, redondeado; 0 si todavía no hay. */
+  /** El rango que se ve: redondeado y con los topes de `pricing.shownLimit`; 0 si todavía no hay. */
   min: number
   max: number
+  /** El mismo rango sin topes. Tampoco se muestra: llega solo en el mensaje. */
+  realMin: number
+  realMax: number
   /** Mensualidad recomendada, aparte del rango; 0 si no aplica. */
   monthly: number
   /** Lo que normalmente tarda; null si no hay rango. */
@@ -311,16 +314,19 @@ export function getQuote(selection: Selection, sources: readonly DataSource[] = 
   const data =
     status === 'range' ? sources.reduce((sum, source) => sum + (pricing.dataTransfer[source] ?? 0), 0) : 0
   const total = Math.round((sumOf(selection) + data) * pricing.factor)
-  const min = status === 'range' ? roundToStep(total) : 0
-  const max = status === 'range' ? roundToStep(total * pricing.rangeSpread) : 0
+  const realMin = status === 'range' ? roundToStep(total) : 0
+  const realMax = status === 'range' ? roundToStep(total * pricing.rangeSpread) : 0
   return {
     status,
     missing,
     total,
-    min,
-    max,
+    min: Math.min(realMin, pricing.shownLimit.min),
+    max: Math.min(realMax, pricing.shownLimit.max),
+    realMin,
+    realMax,
     monthly: selection.users.includes('clients') || hasApp(selection) ? pricing.monthly : 0,
-    weeks: status === 'range' ? weeksOf(min, max) : null,
+    // El tiempo sale del rango real: un proyecto grande tarda más aunque su precio ya llegó al tope.
+    weeks: status === 'range' ? weeksOf(realMin, realMax) : null,
   }
 }
 

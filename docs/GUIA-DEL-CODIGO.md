@@ -34,7 +34,7 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
 | `site.ts` | Lo que no se traduce: nombre, correo, domicilio del aviso de privacidad, GitHub, CV, lenguajes de programación y las direcciones de páginas y secciones. |
 | `es/`, `en/` | Los textos de cada idioma, un archivo por página: `sections.ts` (el menú y la principal), `included.ts`, `faq.ts`, `quote.ts`, `privacy.ts` y `demos.ts`, más uno por demo. `index.ts` los junta. |
 | `types/` | La forma que deben tener los textos. Si un idioma no tiene un texto, el proyecto no compila. |
-| `pricing.ts` | Los precios de "Cotizar": mínimos, tamaños de los extras, pasar los datos que ya tienen, factor, ancho del rango, tiempo y mensualidad. Solo números. |
+| `pricing.ts` | Los precios de "Cotizar": mínimos, tamaños de los extras, pasar los datos que ya tienen, factor, ancho y topes del rango, tiempo y mensualidad. Solo números. |
 | `demo-data/` | Números ficticios (ventas, citas, clientes). No se traducen; los nombres van en `es/` y `en/`, en el mismo orden. |
 
 Dentro de cada archivo de textos, los grupos de campos llevan un título (`// ─── Cocina ───`)
@@ -129,7 +129,9 @@ Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos cam
 | `steps/SummaryStep.tsx` | Lo que quiere, cuánto costaría, lo que falta cotizar, las condiciones y lo que sigue. |
 
 - **Para cambiar un precio:** `pricing.ts`. Para mover todos a la vez, cambia `factor`.
-- **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio.
+- **Para cambiar los topes del rango:** `shownLimit` en `pricing.ts`. Solo limitan lo que se ve (`min` y `max` de
+  `Quote`); el mensaje guarda el rango sin topes (`realMin` y `realMax`).
+- **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio sin topes.
 - **Para cambiar lo que cuesta pasar sus datos:** `dataTransfer` en `pricing.ts`; `null` es "por cotizar". El
   límite de filas del Excel es `sheetRows` y sale en las condiciones del resumen. Solo se suma si hay rango.
 - **Para agregar un extra:** súmalo a `QuoteExtra` (`types/quote.ts`), a su enfoque en `pricing.ts`, a los
