@@ -60,7 +60,7 @@ export interface ContactMessage {
   max: number
   /** Mensualidad recomendada, aparte del rango; 0 si no aplica. */
   monthly: number
-  /** Las semanas que vio como tiempo normal; 0 si no hubo rango. */
+  /** Las semanas reales; 0 si no hubo rango. La persona las vio con los topes de `pricing.shownWeeks`. */
   weeksMin: number
   weeksMax: number
   /** Estética ('none' si no contestó) y notas de diseño. */

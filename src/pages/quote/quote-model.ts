@@ -263,8 +263,10 @@ export interface Quote {
   realMax: number
   /** Mensualidad recomendada, aparte del rango; 0 si no aplica. */
   monthly: number
-  /** Lo que normalmente tarda; null si no hay rango. */
+  /** Lo que normalmente tarda, con los topes de `pricing.shownWeeks`; null si no hay rango. */
   weeks: Weeks | null
+  /** El mismo tiempo sin topes. No se muestra: llega solo en el mensaje. */
+  realWeeks: Weeks | null
 }
 
 const roundToStep = (value: number) => Math.round(value / pricing.step) * pricing.step
@@ -316,6 +318,7 @@ export function getQuote(selection: Selection, sources: readonly DataSource[] = 
   const total = Math.round((sumOf(selection) + data) * pricing.factor)
   const realMin = status === 'range' ? roundToStep(total) : 0
   const realMax = status === 'range' ? roundToStep(total * pricing.rangeSpread) : 0
+  const realWeeks = status === 'range' ? weeksOf(realMin, realMax) : null
   return {
     status,
     missing,
@@ -325,8 +328,11 @@ export function getQuote(selection: Selection, sources: readonly DataSource[] = 
     realMin,
     realMax,
     monthly: selection.users.includes('clients') || hasApp(selection) ? pricing.monthly : 0,
-    // El tiempo sale del rango real: un proyecto grande tarda más aunque su precio ya llegó al tope.
-    weeks: status === 'range' ? weeksOf(realMin, realMax) : null,
+    weeks: realWeeks && {
+      min: Math.min(realWeeks.min, pricing.shownWeeks.min),
+      max: Math.min(realWeeks.max, pricing.shownWeeks.max),
+    },
+    realWeeks,
   }
 }
 

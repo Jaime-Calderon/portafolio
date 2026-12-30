@@ -25,6 +25,8 @@ interface Pricing {
   /** Lo más que puede decir cada punta del rango en pantalla. */
   shownLimit: { min: number; max: number }
   pricePerWeek: number
+  /** Lo más que puede decir cada punta del tiempo en pantalla, en semanas. */
+  shownWeeks: { min: number; max: number }
   monthly: number
 }
 
@@ -90,10 +92,13 @@ export const pricing: Pricing = {
   step: 500,
 
   // Topes de lo que ve el cliente. El cálculo real, sin topes, llega solo en el mensaje.
-  shownLimit: { min: 18500, max: 23500 },
+  shownLimit: { min: 12500, max: 15500 },
 
   // El tiempo sale del precio: una semana de trabajo por cada $2,500. Súbelo si trabajas más rápido.
   pricePerWeek: 2500,
+
+  // Tope del tiempo que ve el cliente: 12 semanas, o sea 3 meses. Las semanas reales llegan solo en el mensaje.
+  shownWeeks: { min: 9, max: 12 },
 
   // Recomendada si la usan clientes o hay alguna app. Va aparte: no se suma al rango.
   monthly: 1000,

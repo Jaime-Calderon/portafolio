@@ -138,7 +138,7 @@ export function lookLabels({ stage, style, notes }: Answers, t: QuoteContent): s
 
 /**
  * Correo con todo el proyecto, para cuando el sitio no está conectado a Firebase. Lo ve la persona,
- * así que lleva el rango con topes, no el real de `data`.
+ * así que lleva el rango y el tiempo con topes, no los reales de `data`.
  */
 export function buildMailto(
   data: ContactMessage,
@@ -186,7 +186,9 @@ export function buildMailto(
     )
   }
   if (data.stage !== 'existing') lines.push(`${labels.estimate}: ${estimate}`)
-  if (data.weeksMax > 0) lines.push(`${labels.time}: ${t.time.short(data.weeksMin, data.weeksMax)}`)
+  if (data.weeksMax > 0 && quote.weeks) {
+    lines.push(`${labels.time}: ${t.time.short(quote.weeks.min, quote.weeks.max)}`)
+  }
   if (data.monthly > 0) lines.push(`${labels.monthly}: ${t.monthly.price(money(pricing.monthly))}`)
   const look = data.stage === 'existing' ? [] : lookLabels(answers, t)
   if (look.length > 0) lines.push('', `${labels.look}:`, ...look.map((line) => `- ${line}`))

@@ -131,7 +131,8 @@ Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos cam
 - **Para cambiar un precio:** `pricing.ts`. Para mover todos a la vez, cambia `factor`.
 - **Para cambiar los topes del rango:** `shownLimit` en `pricing.ts`. Solo limitan lo que se ve (`min` y `max` de
   `Quote`); el mensaje guarda el rango sin topes (`realMin` y `realMax`).
-- **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio sin topes.
+- **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio sin topes. En pantalla
+  se detiene en `shownWeeks` (3 meses); el mensaje guarda las semanas reales (`realWeeks`).
 - **Para cambiar lo que cuesta pasar sus datos:** `dataTransfer` en `pricing.ts`; `null` es "por cotizar". El
   límite de filas del Excel es `sheetRows` y sale en las condiciones del resumen. Solo se suma si hay rango.
 - **Para agregar un extra:** súmalo a `QuoteExtra` (`types/quote.ts`), a su enfoque en `pricing.ts`, a los

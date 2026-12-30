@@ -80,12 +80,12 @@ export function buildMessage(
     dataOther: answers.data.sources.includes('other') ? answers.data.other.trim() : '',
     estimate: unsure || isReview ? 'none' : isRange ? 'range' : 'quote',
     total: quote.total,
-    // El rango real, sin los topes que se ven en pantalla.
+    // El rango y el tiempo reales, sin los topes que se ven en pantalla.
     min: isRange ? quote.realMin : 0,
     max: isRange ? quote.realMax : 0,
     monthly: quote.monthly,
-    weeksMin: isRange ? (quote.weeks?.min ?? 0) : 0,
-    weeksMax: isRange ? (quote.weeks?.max ?? 0) : 0,
+    weeksMin: isRange ? (quote.realWeeks?.min ?? 0) : 0,
+    weeksMax: isRange ? (quote.realWeeks?.max ?? 0) : 0,
     style: stage === 'idea' ? (answers.style ?? 'none') : 'none',
     designNotes: isReview ? '' : answers.notes.trim(),
     business: answers.business.trim(),
