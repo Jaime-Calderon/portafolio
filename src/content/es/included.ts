@@ -41,7 +41,7 @@ export const included: IncludedContent = {
       icon: 'privacy',
       title: 'Tu información es tuya',
       description:
-        'No la comparto ni la uso para otra cosa. Si un día te vas, te llevas una copia.',
+        'Cada persona entra con su propio usuario y ve solo lo que le toca, para que tus datos estén protegidos. No comparto tu información ni la uso para otra cosa, y si un día te vas, te llevas una copia.',
     },
   ],
   catalog: {
@@ -91,7 +91,7 @@ export const included: IncludedContent = {
     },
     extras: {
       meetings: 'Quién estuvo, qué se acordó y qué le toca a cada quien.',
-      prototypes: 'En qué etapa va cada prototipo y qué le falta.',
+      prototypes: 'En qué etapa va cada producto y qué le falta.',
       inventory: 'Qué tienes, cuánto queda y qué se movió.',
       gantt: 'Tus proyectos en una línea de tiempo, para ver qué sigue y qué se atrasa.',
       whiteboard: 'Un espacio para dibujar ideas y acomodarlas en equipo.',

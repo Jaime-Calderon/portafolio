@@ -41,7 +41,7 @@ export const included: IncludedContent = {
       icon: 'privacy',
       title: 'Your information is yours',
       description:
-        'I don’t share it or use it for anything else. If you ever leave, you take a copy with you.',
+        'Everyone signs in with their own user and only sees what’s theirs, so your data stays protected. I don’t share your information or use it for anything else, and if you ever leave, you take a copy with you.',
     },
   ],
   catalog: {
@@ -91,7 +91,7 @@ export const included: IncludedContent = {
     },
     extras: {
       meetings: 'Who was there, what was agreed and what each person has to do.',
-      prototypes: 'What stage each prototype is at and what it’s missing.',
+      prototypes: 'What stage each product is at and what it’s missing.',
       inventory: 'What you have, how much is left and what moved.',
       gantt: 'Your projects on a timeline, to see what’s next and what’s running late.',
       whiteboard: 'A space to sketch ideas and arrange them as a team.',

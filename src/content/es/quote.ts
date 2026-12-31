@@ -100,7 +100,7 @@ export const quote: QuoteContent = {
       },
       extras: {
         meetings: 'Juntas con minutas',
-        prototypes: 'Seguimiento de prototipos',
+        prototypes: 'Seguimiento de productos',
         inventory: 'Inventario',
         gantt: 'Diagrama de Gantt',
         whiteboard: 'Pizarrón interactivo',
