@@ -1,11 +1,11 @@
 import { Plus, X } from 'lucide-react'
 import { useRef } from 'react'
 import { Button } from '../../../components/ui/Button.tsx'
-import type { QuoteWish } from '../../../content/index.ts'
+import { pricedFocusOrder, type QuoteWish } from '../../../content/index.ts'
 import { useContent } from '../../../i18n/useLanguage.ts'
 import { cn } from '../../../lib/cn.ts'
 import { inputClasses } from '../form-fields.tsx'
-import { addWish, emptyWish, pricedFocusOrder, removeWish, wishLimits, type Selection } from '../quote-model.ts'
+import { addWish, emptyWish, removeWish, wishLimits, type Selection } from '../quote-model.ts'
 
 /** "¿No encuentras lo que buscas?": hasta cinco funciones pedidas con sus palabras. */
 export function WishBox({

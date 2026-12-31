@@ -12,7 +12,6 @@ import {
   getQuote,
   minDate,
   platformOrder,
-  pricedFocusOrder,
   stepsFor,
   toPrepare,
   toggleDataSource,
@@ -25,7 +24,7 @@ import {
 } from '../src/pages/quote/quote-model.ts'
 import { buildMessage, validate } from '../src/pages/quote/quote-message.ts'
 import { buildMailto, dataLabel, listItems, toQuoteLabels } from '../src/pages/quote/quote-text.ts'
-import { dictionaries, pricing } from '../src/content/index.ts'
+import { dictionaries, pricedFocusOrder, pricing } from '../src/content/index.ts'
 
 /** Pruebas del cálculo y las reglas de "Cotizar". Se corren con `npm test`. */
 
@@ -362,4 +361,13 @@ test('la fecha se compara con lo más que tarda normalmente', () => {
   assert.equal(fitOf('2027-01-24', weeks, today), 'rush')
   assert.equal(fitOf('2027-01-25', weeks, today), 'usual')
   assert.equal(fitOf('2027-01-10', null, today), 'unknown')
+})
+
+test('cada servicio de "Qué incluye" tiene su descripción en los dos idiomas', () => {
+  for (const { quote, included } of Object.values(dictionaries)) {
+    for (const focus of pricedFocusOrder) {
+      const names = quote.project.functions.included[focus]
+      assert.equal(included.catalog.areas[focus].included.length, names.length, focus)
+    }
+  }
 })

@@ -1,9 +1,12 @@
-import { Check, CodeXml, Layers, MapPin } from 'lucide-react'
+import { ArrowRight, Check, CodeXml, Layers, MapPin } from 'lucide-react'
 import { Section } from '../../components/layout/Section.tsx'
+import { textLink } from '../../components/ui/button-styles.ts'
 import { Card } from '../../components/ui/Card.tsx'
 import { Tag } from '../../components/ui/Tag.tsx'
 import { sectionIds, site } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
+import { cn } from '../../lib/cn.ts'
+import { catalogHref } from '../../lib/page-route.ts'
 
 /** Información básica: ubicación, lenguajes de programación y servicios. */
 export function About() {
@@ -38,6 +41,13 @@ export function About() {
               </li>
             ))}
           </ul>
+          <a href={catalogHref} className={cn(textLink, 'mt-5')}>
+            <span>
+              {t.services.more}
+              <span className="sr-only">: {t.included.catalog.title}</span>
+            </span>
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
         </Card>
       </div>
     </Section>

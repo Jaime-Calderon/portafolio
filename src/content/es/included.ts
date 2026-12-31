@@ -44,6 +44,76 @@ export const included: IncludedContent = {
         'No la comparto ni la uso para otra cosa. Si un día te vas, te llevas una copia.',
     },
   ],
+  catalog: {
+    title: 'Servicios por área',
+    description: 'Esto es lo que puedes elegir al cotizar. Abre un área para ver qué trae y qué le puedes agregar.',
+    areas: {
+      internal: {
+        description: 'Para que tu equipo sepa qué hacer y en qué va cada cosa.',
+        included: ['Tareas con responsable y fecha, para que nada se quede en el aire.'],
+      },
+      admin: {
+        description: 'Para tener claras las cuentas de tu negocio.',
+        included: ['Lo que entra y lo que sale, en un solo lugar.'],
+      },
+      pos: {
+        description: 'Para cobrar rápido y que cada venta quede registrada.',
+        included: ['Eliges los productos, cobras y la venta queda guardada.'],
+      },
+      loyalty: {
+        description: 'Para conocer a tus clientes y que tengan motivos para regresar.',
+        included: [
+          'Los datos básicos de cada cliente.',
+          'Qué ha comprado cada quien y cuándo.',
+          'Se juntan con cada compra y se cambian por recompensas.',
+        ],
+      },
+      agenda: {
+        description: 'Para organizar tus citas sin andar buscando mensajes.',
+        included: ['Qué hay cada día y a qué hora, sin que se encimen.'],
+      },
+      store: {
+        description: 'Para vender en línea, aunque tu local esté cerrado.',
+        included: [
+          'Tus productos con foto, precio y descripción.',
+          'Tus clientes juntan todo lo que quieren en un solo pedido.',
+          'Qué te pidieron y en qué va cada entrega.',
+        ],
+      },
+      payments: {
+        description: 'Para que tus clientes paguen en línea sin que tengas que estar al pendiente.',
+        included: [
+          'Pagan desde su celular o su computadora.',
+          'En cuanto pasa el pago, el sistema les avisa a ti y a tu cliente.',
+          'Le regresas su dinero a un cliente cuando haga falta.',
+        ],
+      },
+    },
+    extras: {
+      meetings: 'Quién estuvo, qué se acordó y qué le toca a cada quien.',
+      prototypes: 'En qué etapa va cada prototipo y qué le falta.',
+      inventory: 'Qué tienes, cuánto queda y qué se movió.',
+      gantt: 'Tus proyectos en una línea de tiempo, para ver qué sigue y qué se atrasa.',
+      whiteboard: 'Un espacio para dibujar ideas y acomodarlas en equipo.',
+      reports: 'Resúmenes por día, semana o mes, para ver cómo vas.',
+      cashCut: 'Cuánto se cobró en el turno y cuánto debe haber en caja.',
+      reconciliation: 'Compara lo que dice el sistema con lo que hay de verdad y te marca las diferencias.',
+      kitchen: 'El pedido llega a la cocina al momento, sin papelitos.',
+      tables: 'Cuáles están ocupadas y cuánto lleva cada una.',
+      promotions: 'Ofertas para tus clientes, con fecha de inicio y de fin.',
+      birthday: 'Una recompensa especial en su día.',
+      staffAvailability: 'Los horarios y días libres de cada persona de tu equipo.',
+      reminders: 'Un aviso antes de la cita, para que no se les olvide.',
+      recurring: 'Cobros que se repiten solos, como una mensualidad.',
+    },
+    platforms: {
+      web: 'Se abre en cualquier navegador, sin instalar nada.',
+      ios: 'Para iPhone y iPad.',
+      android: 'Para celulares y tablets Android.',
+      ownDomain: 'Tu propia dirección en internet, como tunegocio.com.mx.',
+    },
+    missing: 'Cuéntamelo al cotizar y lo platicamos.',
+  },
   workflow: {
     title: 'Cómo trabajamos',
     stepLabel: 'Paso',

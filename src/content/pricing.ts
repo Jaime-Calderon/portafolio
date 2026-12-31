@@ -30,6 +30,17 @@ interface Pricing {
   monthly: number
 }
 
+/** Orden de los enfoques en "Cotizar" y en los servicios por área. */
+export const pricedFocusOrder: readonly PricedFocus[] = [
+  'internal',
+  'admin',
+  'pos',
+  'loyalty',
+  'agenda',
+  'store',
+  'payments',
+]
+
 export const pricing: Pricing = {
   // Multiplica toda la suma: súbelo o bájalo para mover todos los precios a la vez.
   factor: 1,

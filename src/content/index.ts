@@ -3,6 +3,8 @@ import { es } from './es/index.ts'
 import type { Content, Language } from './types/index.ts'
 
 export {
+  catalogId,
+  catalogTitleId,
   demoFeaturesSlug,
   demoIds,
   demoOrder,
@@ -13,7 +15,7 @@ export {
   sectionIds,
   site,
 } from './site.ts'
-export { pricing } from './pricing.ts'
+export { pricedFocusOrder, pricing } from './pricing.ts'
 export type * from './types/index.ts'
 export { bookingDemoData, posDemoData } from './demo-data/index.ts'
 export type { BookingSeedAppointment, PosPeriodData } from './demo-data/index.ts'

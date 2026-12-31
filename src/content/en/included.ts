@@ -44,6 +44,76 @@ export const included: IncludedContent = {
         'I don’t share it or use it for anything else. If you ever leave, you take a copy with you.',
     },
   ],
+  catalog: {
+    title: 'Services by area',
+    description: 'This is what you can pick when you get a quote. Open an area to see what it comes with and what you can add.',
+    areas: {
+      internal: {
+        description: 'So your team knows what to do and where everything stands.',
+        included: ['Tasks with an owner and a date, so nothing is left hanging.'],
+      },
+      admin: {
+        description: 'To keep your business’s accounts clear.',
+        included: ['What comes in and what goes out, in one place.'],
+      },
+      pos: {
+        description: 'To check customers out quickly and keep a record of every sale.',
+        included: ['You pick the products, take the payment and the sale is saved.'],
+      },
+      loyalty: {
+        description: 'To get to know your customers and give them reasons to come back.',
+        included: [
+          'Each customer’s basic details.',
+          'What each person has bought and when.',
+          'They add up with every purchase and can be traded for rewards.',
+        ],
+      },
+      agenda: {
+        description: 'To organize your appointments without digging through messages.',
+        included: ['What’s on each day and at what time, with no overlaps.'],
+      },
+      store: {
+        description: 'To sell online, even when your shop is closed.',
+        included: [
+          'Your products with photo, price and description.',
+          'Your customers gather everything they want in a single order.',
+          'What was ordered and where each delivery stands.',
+        ],
+      },
+      payments: {
+        description: 'So your customers can pay online without you having to keep an eye on it.',
+        included: [
+          'They pay from their phone or computer.',
+          'As soon as the payment goes through, you and your customer are notified.',
+          'You give a customer their money back when needed.',
+        ],
+      },
+    },
+    extras: {
+      meetings: 'Who was there, what was agreed and what each person has to do.',
+      prototypes: 'What stage each prototype is at and what it’s missing.',
+      inventory: 'What you have, how much is left and what moved.',
+      gantt: 'Your projects on a timeline, to see what’s next and what’s running late.',
+      whiteboard: 'A space to sketch ideas and arrange them as a team.',
+      reports: 'Daily, weekly or monthly summaries, to see how you’re doing.',
+      cashCut: 'How much was taken in during the shift and how much cash there should be.',
+      reconciliation: 'Compares what the system says with what’s really there and points out the differences.',
+      kitchen: 'Orders reach the kitchen right away, with no paper slips.',
+      tables: 'Which ones are taken and how much each one has run up.',
+      promotions: 'Offers for your customers, with a start and an end date.',
+      birthday: 'A special reward on their day.',
+      staffAvailability: 'Working hours and days off for each person on your team.',
+      reminders: 'A heads-up before the appointment, so they don’t forget.',
+      recurring: 'Charges that repeat on their own, like a monthly fee.',
+    },
+    platforms: {
+      web: 'Opens in any browser, with nothing to install.',
+      ios: 'For iPhone and iPad.',
+      android: 'For Android phones and tablets.',
+      ownDomain: 'Your own address on the internet, like yourbusiness.com.',
+    },
+    missing: 'Tell me when you get your quote and we’ll talk about it.',
+  },
   workflow: {
     title: 'How we work',
     stepLabel: 'Step',

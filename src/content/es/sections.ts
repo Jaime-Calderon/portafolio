@@ -104,6 +104,7 @@ export const sections: SiteSections = {
         tags: ['Kotlin', 'Jetpack Compose'],
       },
     ],
+    more: 'Ver más',
   },
 
   projects: {

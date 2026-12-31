@@ -5,7 +5,7 @@ import { IconBadge } from '../../components/ui/IconBadge.tsx'
 import { Tag } from '../../components/ui/Tag.tsx'
 import { sectionIds, type ServiceIcon } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
-import { pageHref } from '../../lib/page-route.ts'
+import { catalogHref, pageHref } from '../../lib/page-route.ts'
 
 const icons: Record<ServiceIcon, LucideIcon> = {
   web: Globe,
@@ -39,10 +39,18 @@ export function Services() {
             <p className="mt-2 max-w-3xl leading-relaxed text-pretty text-ink-soft">{custom.records.description}</p>
           </div>
         </div>
-        <ButtonLink href={pageHref.demos} variant="secondary" className="mt-8 max-sm:w-full">
-          {custom.cta}
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </ButtonLink>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={catalogHref} className="max-sm:w-full">
+            <span>
+              {t.services.more}
+              <span className="sr-only">: {t.included.catalog.title}</span>
+            </span>
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </ButtonLink>
+          <ButtonLink href={pageHref.demos} variant="secondary" className="max-sm:w-full">
+            {custom.cta}
+          </ButtonLink>
+        </div>
       </div>
 
       <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

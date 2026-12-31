@@ -5,10 +5,11 @@ import { PageView } from '../../components/layout/PageView.tsx'
 import { textLink } from '../../components/ui/button-styles.ts'
 import { IconBadge } from '../../components/ui/IconBadge.tsx'
 import { Tag } from '../../components/ui/Tag.tsx'
-import { pageTitleIds, type IncludedIcon } from '../../content/index.ts'
+import { catalogTitleId, pageTitleIds, type IncludedIcon } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
-import { pageHref, usePage } from '../../lib/page-route.ts'
+import { pageHref, useIsCatalog, usePage } from '../../lib/page-route.ts'
+import { ServiceCatalog } from './ServiceCatalog.tsx'
 import { Workflow } from './Workflow.tsx'
 
 const icons: Record<IncludedIcon, LucideIcon> = {
@@ -19,13 +20,14 @@ const icons: Record<IncludedIcon, LucideIcon> = {
   privacy: Lock,
 }
 
-/** Página "Qué incluye" (#que-incluye): lo que recibe el cliente, cómo trabajamos y el paso a las preguntas. */
+/** Página "Qué incluye" (#que-incluye): lo que recibe el cliente, los servicios por área, cómo trabajamos y el paso a las preguntas. */
 export function IncludedPage() {
   const isOpen = usePage() === 'included'
+  const isCatalog = useIsCatalog()
   const t = useContent().included
 
   return (
-    <PageView isOpen={isOpen} titleId={pageTitleIds.included}>
+    <PageView isOpen={isOpen} titleId={pageTitleIds.included} startId={isCatalog ? catalogTitleId : undefined}>
       <div className={cn(pageContainer, 'pt-8 pb-16 lg:pt-12')}>
         <PageHeader id={pageTitleIds.included} eyebrow={t.eyebrow} title={t.title} description={t.description} />
 
@@ -48,6 +50,8 @@ export function IncludedPage() {
             </li>
           ))}
         </ul>
+
+        <ServiceCatalog />
 
         <Workflow />
 

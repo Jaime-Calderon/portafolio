@@ -92,6 +92,8 @@ El menú es el mismo en todas. `useNavLinks` junta los enlaces; `DesktopNav` y `
 
 - **Para cambiar una pregunta:** `items` en `faq.ts`, en los dos idiomas. La mensualidad llega de
   `pricing.ts`; no la escribas a mano.
+- **Para cambiar un servicio por área:** su descripción está en `catalog`, en `included.ts`; su nombre, en `quote.ts`, porque es el
+  mismo de "Cotizar". El enlace directo es `#servicios-por-area` (`catalogHref`).
 - **Para cambiar los pasos de trabajo:** `workflow.steps` en `included.ts`. Los mismos salen al final del resumen
   de "Cotizar", menos el primero ("Cotiza"), porque ahí la persona ya lo hizo.
 - **Para cambiar el aviso de privacidad:** `privacy.ts`, en los dos idiomas, junto con su fecha (`updated`). No está en

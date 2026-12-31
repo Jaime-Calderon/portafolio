@@ -1,9 +1,9 @@
 import {
+  pricedFocusOrder,
   pricing,
   type ContactStage,
   type DataSource,
   type DateFit,
-  type PricedFocus,
   type QuoteDomain,
   type QuoteExtra,
   type QuoteFocus,
@@ -86,15 +86,6 @@ export const dataSourceOrder: readonly DataSource[] = ['sheets', 'system', 'pape
 
 export const userOrder: readonly QuoteUser[] = ['employees', 'clients']
 export const platformOrder: readonly QuotePlatform[] = ['web', 'ios', 'android']
-export const pricedFocusOrder: readonly PricedFocus[] = [
-  'internal',
-  'admin',
-  'pos',
-  'loyalty',
-  'agenda',
-  'store',
-  'payments',
-]
 export const focusOrder: readonly QuoteFocus[] = [...pricedFocusOrder, 'other']
 
 /** Enfoques que solo sirven si la plataforma la usan clientes. */

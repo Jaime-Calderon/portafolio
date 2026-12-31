@@ -58,6 +58,10 @@ export const pageIds = {
   privacy: 'privacidad',
 } as const
 
+/** Ancla de los servicios por área: abre "Qué incluye" en esa parte. Tampoco debe llevarla ningún elemento. */
+export const catalogId = 'servicios-por-area'
+export const catalogTitleId = 'servicios-por-area-titulo'
+
 /** Id del contenido principal (destino del enlace "Saltar al contenido"). */
 export const mainContentId = 'contenido'
 

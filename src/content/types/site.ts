@@ -124,6 +124,8 @@ export interface SiteSections {
       cta: string
     }
     items: readonly ServiceItem[]
+    /** Enlace a los servicios por área, en "Qué incluye". */
+    more: string
   }
   projects: SectionHeading & {
     items: readonly ProjectItem[]
