@@ -13,9 +13,15 @@ import { rewards } from './rewards.ts'
 export const demos: DemosContent = {
   open: 'Demos',
   title: 'Demos interactivas',
-  description:
-    'Versiones rápidas de mis proyectos para que veas lo que pueden hacer. Todo es inventado: no hay nombres de empresas ni datos de clientes.',
+  description: 'Versiones rápidas de mis proyectos para que veas lo que pueden hacer.',
   fakeData: 'Datos ficticios',
+  intro: {
+    title: 'Lo primero que debes saber: no hay límite',
+    description:
+      'Estas demos son para que te des una idea. Lo que de verdad importa es tu negocio: qué te cuesta trabajo, qué te gustaría automatizar o qué necesidad quieres resolver. Desde un lector de códigos de barras hasta un sistema completo, lo armo a tu medida.',
+    cta: 'Cuéntame qué necesitas',
+  },
+  pickTitle: 'Explora algunas propuestas que ya he trabajado:',
   appsLabel: 'Elige una demo',
   stepsLabel: 'Funciones de la demo',
   prev: 'Anterior',

@@ -6,7 +6,7 @@ export const faq: FaqContent = {
   teaser: {
     eyebrow: 'Preguntas frecuentes',
     title: '¿Tienes dudas?',
-    description: 'Aquí respondo lo más común sobre cambios, pagos, tiempos y costos aparte.',
+    description: 'Aquí respondo lo más común sobre cambios, pagos, soporte y costos aparte.',
     cta: 'Ver preguntas frecuentes',
   },
   title: 'Preguntas frecuentes',
@@ -35,16 +35,6 @@ export const faq: FaqContent = {
       question: '¿Cómo se paga?',
       answer:
         '50% para empezar y 50% a la entrega. El rango de la página es un estimado; el precio final queda en la propuesta.',
-    },
-    {
-      question: '¿Cuánto tarda?',
-      answer:
-        'Depende de lo que elijas; al cotizar ves un estimado. Cuenta desde el anticipo y desde que me entregas tu material. Si algo se retrasa, la fecha se recorre.',
-    },
-    {
-      question: '¿Puedo traer la información que ya tengo?',
-      answer:
-        'Sí. Un Excel ordenado tiene precio fijo. Una libreta u otro sistema los reviso primero, porque depende de cuánta información sea y de cómo esté. Antes de arrancar la revisamos juntos.',
     },
     {
       question: '¿Hay costos aparte?',

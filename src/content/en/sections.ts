@@ -29,7 +29,6 @@ export const sections: SiteSections = {
     about: 'About',
     services: 'Services',
     projects: 'Projects',
-    profile: 'Profile',
     contact: 'Contact',
   },
 
@@ -56,19 +55,36 @@ export const sections: SiteSections = {
     eyebrow: 'About me',
     title: 'At a glance',
     description:
-      'I graduated in Mechanical Engineering from Universidad Panamericana and worked as a backend developer at a startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites, apps and custom systems.',
+      'I graduated in Mechanical Engineering from Universidad Panamericana and worked as a backend developer at Divlabs, a web and app design startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites, apps and custom systems.',
     locationLabel: 'Location',
     location: 'Mexico City, Mexico',
     languagesLabel: 'Programming languages',
     servicesLabel: 'Services',
     servicesLink: 'See services',
+    profileLink: 'See my experience and education',
   },
 
   services: {
     eyebrow: 'Services',
     title: 'What I can do for your business',
     description:
-      'From your website to an app on the Apple and Google stores, tailored to what you need.',
+      'There’s no limit: tell me what’s hard in your business and we’ll solve it with technology, whether that’s a website, an app or a system built just for you.',
+    custom: {
+      title: 'The service that best fits your business',
+      description:
+        'Put technology on your side. Here are some of the things I can do for you, and if what you need isn’t on the list, it can still be done:',
+      items: [
+        'Track your inventory and warehouse, even with barcodes',
+        'Take payments, close out each shift and see your sales',
+        'Book appointments and take deposits online',
+        'Stay close to your customers with points, promotions and rewards',
+        'Improve how your team works: orders, to-dos and meetings',
+        'See your business numbers in clear reports',
+        'Give each person their own login so they only see what’s theirs',
+        'Automate what you do today by hand or in Excel',
+      ],
+      cta: 'Explore demos',
+    },
     items: [
       {
         icon: 'web',
@@ -90,21 +106,13 @@ export const sections: SiteSections = {
         description: 'Android apps that look and work great on any screen size.',
         tags: ['Kotlin', 'Jetpack Compose'],
       },
-      {
-        icon: 'loyalty',
-        title: 'Restaurant loyalty programs',
-        description:
-          'Points and rewards programs that bring customers back and help you get to know them better.',
-        tags: ['Web', 'iOS', 'Android'],
-      },
     ],
   },
 
   projects: {
     eyebrow: 'Projects',
     title: 'Recent work',
-    description:
-      'Some projects I’ve built. For confidentiality, I don’t show company names or their clients’ data.',
+    description: 'Some projects I’ve built.',
     techLabel: 'Technologies',
     viewProject: 'View project',
     viewDemo: 'View demo',
@@ -149,9 +157,10 @@ export const sections: SiteSections = {
   },
 
   profile: {
+    open: 'Profile',
     eyebrow: 'Profile',
-    title: 'Education and experience',
-    description: 'My education, experience, tools and certifications.',
+    title: 'Experience and education',
+    description: 'My experience, education, certifications and tools.',
     education: {
       title: 'Education',
       items: [
@@ -166,31 +175,35 @@ export const sections: SiteSections = {
     },
     experience: {
       title: 'Experience',
-      // Sin nombres de empresa (MJC sí va: es voluntariado, no un empleador).
+      // Aquí sí van los nombres de empresa, como en un CV; en proyectos y demos no.
+      // Primero lo de programación, aunque no quede en orden de fecha.
       items: [
+        {
+          role: 'Lab assistant · Granta',
+          period: '2026 – present',
+          description:
+            'Development of an internal system for orders, inventory and meetings, with React and JavaScript.',
+        },
+        {
+          role: 'Backend developer · Divlabs',
+          period: '2022 – 2023',
+          description:
+            'A web and app design startup. I worked on the PostgreSQL database with SQL: designed tables, wrote queries and reports, and prepared migrations. I also managed the database’s users, passwords and permission groups, and handled system maintenance, testing and optimization with the design and frontend teams.',
+        },
         {
           role: 'Red Bull SoapBox México',
           period: '2024',
-          description:
-            'End-to-end vehicle design in SolidWorks with FEA structural analysis, plus fabrication, testing and project management for the official competition, broadcast live nationwide.',
-        },
-        {
-          role: 'Backend developer · web platform (startup)',
-          period: '2022 – 2023',
-          description:
-            'Built backend features and handled system maintenance, testing and optimization, working directly with the design and frontend teams.',
+          description: 'Designed, built and tested the vehicle for the competition.',
         },
         {
           role: 'Math and physics tutor',
           period: '2020 – 2024',
-          description:
-            'One-on-one tutoring in algebra, calculus and physics, with exercises, study guides and step-by-step explanations.',
+          description: 'One-on-one tutoring in algebra, calculus and physics.',
         },
         {
           role: 'Volunteer · MJC',
           period: '2011 – 2025',
-          description:
-            'Led and coordinated youth groups; planned, organized and ran group activities and events.',
+          description: 'Coordinated youth groups and organized events.',
         },
       ],
     },
@@ -199,21 +212,12 @@ export const sections: SiteSections = {
       groups: [
         { category: 'Languages', items: site.programmingLanguages },
         {
-          category: 'Web & mobile',
-          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],
+          category: 'Web, mobile & data',
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'PostgreSQL', 'SQL', 'Git'],
         },
         {
           category: 'Engineering & analysis',
-          items: [
-            'SolidWorks (CSWA)',
-            'ANSYS Workbench',
-            'FEA',
-            '3D modeling & GD&T',
-            'DFM/DFA',
-            'Manufacturing & prototyping',
-            'MATLAB',
-            'Microsoft Office',
-          ],
+          items: ['SolidWorks (CSWA)', 'FEA', 'MATLAB'],
         },
         {
           category: 'General',

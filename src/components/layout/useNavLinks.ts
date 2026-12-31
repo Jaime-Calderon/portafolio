@@ -14,7 +14,7 @@ const navIds = navOrder.map((key) => sectionIds[key])
 
 /** Los enlaces del menú: las páginas del sitio y, aparte, las secciones de la principal. */
 export function useNavLinks() {
-  const { nav, included, demos, faq, quote } = useContent()
+  const { nav, included, demos, faq, profile, quote } = useContent()
   const page = usePage()
   const activeId = useActiveSection(navIds)
 
@@ -26,7 +26,12 @@ export function useNavLinks() {
 
   return {
     home: toPage('home', nav.home),
-    pages: [toPage('included', included.open), toPage('demos', demos.open), toPage('faq', faq.open)],
+    pages: [
+      toPage('included', included.open),
+      toPage('demos', demos.open),
+      toPage('faq', faq.open),
+      toPage('profile', profile.open),
+    ],
     quote: toPage('quote', quote.open),
     sections: navOrder.map((key): NavLink => ({
       href: `#${sectionIds[key]}`,

@@ -13,9 +13,15 @@ import { rewards } from './rewards.ts'
 export const demos: DemosContent = {
   open: 'Demos',
   title: 'Interactive demos',
-  description:
-    'Quick versions of my projects, so you can see what they can do. Everything is made up: no company names or client data.',
+  description: 'Quick versions of my projects, so you can see what they can do.',
   fakeData: 'Sample data',
+  intro: {
+    title: 'The first thing to know: there’s no limit',
+    description:
+      'These demos are here to give you ideas. What really matters is your business: what’s hard for you, what you’d like to automate or what need you want to solve. From a barcode scanner to a full system, I build it around you.',
+    cta: 'Tell me what you need',
+  },
+  pickTitle: 'Explore some proposals I’ve already worked on:',
   appsLabel: 'Choose a demo',
   stepsLabel: 'Demo features',
   prev: 'Previous',

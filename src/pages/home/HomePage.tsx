@@ -6,7 +6,6 @@ import { About } from './About.tsx'
 import { Contact } from './Contact.tsx'
 import { Hero } from './Hero.tsx'
 import { PageTeaser } from './PageTeaser.tsx'
-import { Profile } from './Profile.tsx'
 import { Projects } from './Projects.tsx'
 import { Services } from './Services.tsx'
 
@@ -24,7 +23,6 @@ export function HomePage() {
         <Services />
         <Projects />
         <PageTeaser page="included" text={included.teaser} />
-        <Profile />
         <PageTeaser page="faq" text={faq.teaser} />
         <Contact />
       </main>

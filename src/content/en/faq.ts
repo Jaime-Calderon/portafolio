@@ -6,7 +6,7 @@ export const faq: FaqContent = {
   teaser: {
     eyebrow: 'Frequently asked questions',
     title: 'Have questions?',
-    description: 'Here are the most common answers about changes, payments, timing and other costs.',
+    description: 'Here are the most common answers about changes, payments, support and other costs.',
     cta: 'See the FAQ',
   },
   title: 'Frequently asked questions',
@@ -35,16 +35,6 @@ export const faq: FaqContent = {
       question: 'How do I pay?',
       answer:
         '50% to start and 50% on delivery. The range on this site is an estimate; the final price goes in the proposal.',
-    },
-    {
-      question: 'How long does it take?',
-      answer:
-        'It depends on what you pick; you see an estimate when you get a quote. The clock starts once you’ve made the first payment and given me your material. If something is delayed, the date moves back.',
-    },
-    {
-      question: 'Can I bring the information I already have?',
-      answer:
-        'Yes. A tidy Excel file has a fixed price. I look at a notebook or another system first, because it depends on how much information there is and what shape it’s in. We check it together before you start using the platform.',
     },
     {
       question: 'Are there any other costs?',

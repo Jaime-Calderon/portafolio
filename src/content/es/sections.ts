@@ -29,7 +29,6 @@ export const sections: SiteSections = {
     about: 'Sobre mí',
     services: 'Servicios',
     projects: 'Proyectos',
-    profile: 'Perfil',
     contact: 'Contacto',
   },
 
@@ -57,19 +56,36 @@ export const sections: SiteSections = {
     eyebrow: 'Sobre mí',
     title: 'Información básica',
     description:
-      'Soy egresado de Ingeniería Mecánica de la Universidad Panamericana y trabajé como backend developer en una startup. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios, apps y sistemas a la medida claros, rápidos y fáciles de usar.',
+      'Soy egresado de Ingeniería Mecánica de la Universidad Panamericana y trabajé como backend developer en Divlabs, una startup de diseño web y apps. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios, apps y sistemas a la medida claros, rápidos y fáciles de usar.',
     locationLabel: 'Ubicación',
     location: 'Ciudad de México, México',
     languagesLabel: 'Lenguajes de programación',
     servicesLabel: 'Servicios',
     servicesLink: 'Ver servicios',
+    profileLink: 'Ver mi experiencia y formación',
   },
 
   services: {
     eyebrow: 'Servicios',
     title: 'Lo que puedo hacer por tu negocio',
     description:
-      'Desde tu sitio web hasta una app en las tiendas de Apple y Google, a la medida de lo que necesitas.',
+      'No hay límite: cuéntame qué te cuesta trabajo en tu negocio y lo resolvemos con tecnología, ya sea con una página web, una app o un sistema hecho a tu medida.',
+    custom: {
+      title: 'El servicio que más se acomode a tu negocio',
+      description:
+        'Pon la tecnología de tu lado. Estas son algunas de las cosas que puedo hacer por ti, y si lo que necesitas no está aquí, también se puede:',
+      items: [
+        'Llevar tu inventario y tu almacén, hasta con códigos de barras',
+        'Cobrar, hacer el corte de caja y ver tus ventas',
+        'Agendar citas y recibir anticipos en línea',
+        'Acercarte a tus clientes con puntos, promociones y recompensas',
+        'Mejorar tu funcionamiento interno: pedidos, pendientes y juntas',
+        'Ver los números de tu negocio en reportes claros',
+        'Que cada persona entre con su propio acceso y vea solo lo que le toca',
+        'Automatizar lo que hoy haces a mano o en Excel',
+      ],
+      cta: 'Explorar demos',
+    },
     items: [
       {
         icon: 'web',
@@ -92,21 +108,13 @@ export const sections: SiteSections = {
           'Apps para Android que se ven y funcionan bien en cualquier tamaño de pantalla.',
         tags: ['Kotlin', 'Jetpack Compose'],
       },
-      {
-        icon: 'loyalty',
-        title: 'Programas de lealtad para restaurantes',
-        description:
-          'Sistemas de puntos y recompensas que motivan a tus clientes a regresar y te ayudan a conocerlos mejor.',
-        tags: ['Web', 'iOS', 'Android'],
-      },
     ],
   },
 
   projects: {
     eyebrow: 'Proyectos',
     title: 'Trabajo reciente',
-    description:
-      'Algunos proyectos que he desarrollado. Por confidencialidad, no muestro nombres de empresas ni datos de sus clientes.',
+    description: 'Algunos proyectos que he desarrollado.',
     techLabel: 'Tecnologías',
     viewProject: 'Ver proyecto',
     viewDemo: 'Ver demo',
@@ -151,9 +159,10 @@ export const sections: SiteSections = {
   },
 
   profile: {
+    open: 'Perfil',
     eyebrow: 'Perfil',
-    title: 'Formación y experiencia',
-    description: 'Mi formación, experiencia, herramientas y certificaciones.',
+    title: 'Experiencia y formación',
+    description: 'Mi experiencia, formación, certificaciones y herramientas.',
     education: {
       title: 'Formación',
       items: [
@@ -169,32 +178,35 @@ export const sections: SiteSections = {
     },
     experience: {
       title: 'Experiencia',
-      // Sin nombres de empresa.
-      // MJC sí aparece porque es un voluntariado, no un empleador.
+      // Aquí sí van los nombres de empresa, como en un CV; en proyectos y demos no.
+      // Primero lo de programación, aunque no quede en orden de fecha.
       items: [
+        {
+          role: 'Asistente de laboratorio · Granta',
+          period: '2026 – actual',
+          description:
+            'Desarrollo de sistema interno de pedidos, almacén y juntas, con React y JavaScript.',
+        },
+        {
+          role: 'Backend developer · Divlabs',
+          period: '2022 – 2023',
+          description:
+            'Startup de diseño web y apps. Trabajé la base de datos en PostgreSQL con SQL: diseñé tablas, escribí consultas y reportes, y preparé migraciones. También administré los usuarios, contraseñas y grupos de permisos de la base de datos, y di mantenimiento, pruebas y optimización al sistema junto con los equipos de diseño y frontend.',
+        },
         {
           role: 'Red Bull SoapBox México',
           period: '2024',
-          description:
-            'Diseño integral del vehículo en SolidWorks con análisis estructural FEA, fabricación, pruebas y gestión del proyecto para la competencia oficial, transmitida en vivo a nivel nacional.',
-        },
-        {
-          role: 'Backend developer · plataforma web (startup)',
-          period: '2022 – 2023',
-          description:
-            'Desarrollo de funcionalidades backend; mantenimiento, pruebas y optimización del sistema, en coordinación directa con los equipos de diseño y frontend.',
+          description: 'Diseño, fabricación y pruebas del vehículo para la competencia.',
         },
         {
           role: 'Tutor de matemáticas y física',
           period: '2020 – 2024',
-          description:
-            'Asesorías personalizadas en álgebra, cálculo y física, con ejercicios, guías y explicaciones paso a paso.',
+          description: 'Asesorías personalizadas de álgebra, cálculo y física.',
         },
         {
           role: 'Voluntariado · MJC',
           period: '2011 – 2025',
-          description:
-            'Coordinación y liderazgo de grupos de jóvenes; planeación, organización y ejecución de actividades y eventos.',
+          description: 'Coordinación de grupos de jóvenes y organización de eventos.',
         },
       ],
     },
@@ -203,21 +215,12 @@ export const sections: SiteSections = {
       groups: [
         { category: 'Lenguajes', items: site.programmingLanguages },
         {
-          category: 'Web y móvil',
-          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Git'],
+          category: 'Web, móvil y datos',
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'PostgreSQL', 'SQL', 'Git'],
         },
         {
           category: 'Ingeniería y análisis',
-          items: [
-            'SolidWorks (CSWA)',
-            'ANSYS Workbench',
-            'Análisis FEA',
-            'Modelado 3D y GD&T',
-            'DFM/DFA',
-            'Manufactura y prototipos',
-            'MATLAB',
-            'Microsoft Office',
-          ],
+          items: ['SolidWorks (CSWA)', 'Análisis FEA', 'MATLAB'],
         },
         {
           category: 'Generales',

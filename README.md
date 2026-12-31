@@ -22,8 +22,8 @@ Funciona en español e inglés y tiene modo claro, oscuro y automático.
 
 ## Lo que tiene
 
-- **Página principal:** portada, sobre mí, servicios, proyectos, perfil (formación, experiencia, habilidades
-  y certificaciones) y contacto.
+- **Página principal:** portada, sobre mí, servicios, proyectos y contacto.
+- **Perfil:** formación, experiencia, habilidades y certificaciones, en su propia página.
 - **Qué incluye** y **preguntas frecuentes:** lo que recibe el cliente, cómo trabajo y las dudas de siempre,
   cada una en su página.
 - **Bilingüe:** se cambia de idioma sin recargar. La primera vez toma el idioma del navegador y
@@ -118,7 +118,7 @@ src/
 │  ├─ types/       La forma de los textos (si falta uno en algún idioma, no compila)
 │  ├─ demo-data/   Números ficticios de las demos, cuadrados entre sí
 │  └─ site.ts      Lo que no se traduce: nombre, correo, enlaces
-├─ pages/          Una carpeta por página: home, included, demos, faq, quote y privacy
+├─ pages/          Una carpeta por página: home, included, demos, faq, profile, quote y privacy
 ├─ components/     Solo lo que comparten varias páginas
 │  ├─ layout/      Menú, pie de página y los marcos de páginas y secciones
 │  ├─ controls/    Selectores de idioma y de tema

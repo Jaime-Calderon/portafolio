@@ -14,10 +14,10 @@ export type Language = 'es' | 'en'
 export type ThemePreference = 'light' | 'dark' | 'system'
 
 /** Secciones de la página principal que aparecen en el menú. */
-export type NavKey = 'about' | 'services' | 'projects' | 'profile' | 'contact'
+export type NavKey = 'about' | 'services' | 'projects' | 'contact'
 
 /** Íconos disponibles para los servicios. */
-export type ServiceIcon = 'web' | 'ios' | 'android' | 'loyalty'
+export type ServiceIcon = 'web' | 'ios' | 'android'
 
 // ─── Piezas de las secciones ───
 
@@ -121,8 +121,12 @@ export interface SiteSections {
     languagesLabel: string
     servicesLabel: string
     servicesLink: string
+    /** Enlace a la página del perfil. */
+    profileLink: string
   }
   services: SectionHeading & {
+    /** Bloque antes de las tarjetas: lo que la tecnología puede hacer por un negocio. `cta` abre las demos. */
+    custom: { title: string; description: string; items: readonly string[]; cta: string }
     items: readonly ServiceItem[]
   }
   projects: SectionHeading & {
@@ -135,6 +139,8 @@ export interface SiteSections {
     githubCta: string
   }
   profile: SectionHeading & {
+    /** Nombre en el menú: el perfil tiene su propia página. */
+    open: string
     education: { title: string; items: readonly EducationItem[] }
     experience: { title: string; items: readonly ExperienceItem[] }
     skills: { title: string; groups: readonly SkillGroup[] }

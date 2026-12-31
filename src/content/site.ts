@@ -42,7 +42,6 @@ export const sectionIds = {
   about: 'sobre-mi',
   services: 'servicios',
   projects: 'proyectos',
-  profile: 'perfil',
   contact: 'contacto',
 } as const satisfies Record<NavKey | 'home', string>
 
@@ -50,7 +49,14 @@ export const sectionIds = {
  * Anclas de las otras páginas (/#que-incluye, /#cotizar…); las demos tienen las suyas más abajo.
  * Ningún elemento debe llevar uno de estos ids: el navegador movería la página principal hacia él.
  */
-export const pageIds = { included: 'que-incluye', faq: 'preguntas', quote: 'cotizar', privacy: 'privacidad' } as const
+export const pageIds = {
+  included: 'que-incluye',
+  faq: 'preguntas',
+  // Antes era una sección de la principal: con la misma ancla, los enlaces viejos abren la página.
+  profile: 'perfil',
+  quote: 'cotizar',
+  privacy: 'privacidad',
+} as const
 
 /** Id del contenido principal (destino del enlace "Saltar al contenido"). */
 export const mainContentId = 'contenido'
@@ -60,12 +66,13 @@ export const pageTitleIds = {
   included: 'que-incluye-titulo',
   demos: 'demos-titulo',
   faq: 'preguntas-titulo',
+  profile: 'perfil-titulo',
   quote: 'cotizar-titulo',
   privacy: 'privacidad-titulo',
 } as const
 
 /** Orden de las secciones de la página principal en el menú. */
-export const navOrder: readonly NavKey[] = ['about', 'services', 'projects', 'profile', 'contact']
+export const navOrder: readonly NavKey[] = ['about', 'services', 'projects', 'contact']
 
 /**
  * Anclas de las demos interactivas (/#demo-punto-de-venta…). Abren la página de demos.

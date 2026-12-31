@@ -58,6 +58,10 @@ export interface DemosContent {
   title: string
   description: string
   fakeData: string
+  /** Aviso antes de elegir una demo, con el enlace a "Cotizar". */
+  intro: { title: string; description: string; cta: string }
+  /** Frase sobre el selector de demos. */
+  pickTitle: string
   appsLabel: string
   stepsLabel: string
   prev: string

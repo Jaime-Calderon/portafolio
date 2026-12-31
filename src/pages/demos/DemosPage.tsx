@@ -1,11 +1,14 @@
+import { ArrowRight, Lightbulb } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { pageContainer } from '../../components/layout/page-styles.ts'
 import { PageHeader } from '../../components/layout/PageHeader.tsx'
 import { PageView } from '../../components/layout/PageView.tsx'
+import { textLink } from '../../components/ui/button-styles.ts'
 import { demoOrder, pageTitleIds } from '../../content/index.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { cn } from '../../lib/cn.ts'
 import { switchDemo, useDemoRoute } from '../../lib/demo-route.ts'
+import { pageHref } from '../../lib/page-route.ts'
 
 // Las demos se descargan solo cuando alguien abre una: la página principal no carga de más.
 const DemoTour = lazy(() => import('./DemoTour.tsx'))
@@ -35,8 +38,21 @@ export function DemosPage() {
             }
           />
 
+          <aside className="mt-8 flex max-w-3xl gap-4 rounded-2xl border border-accent/30 bg-accent-soft/40 p-5 sm:p-6">
+            <Lightbulb aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+            <div>
+              <h3 className="font-bold text-ink">{t.intro.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-soft">{t.intro.description}</p>
+              <a href={pageHref.quote} className={cn(textLink, 'mt-3')}>
+                {t.intro.cta}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </a>
+            </div>
+          </aside>
+
+          <p className="mt-10 font-semibold text-ink">{t.pickTitle}</p>
           {/* min-w-0: un fieldset no se encoge más que su contenido, y en celular la fila se desliza de lado. */}
-          <fieldset className="mt-8 min-w-0">
+          <fieldset className="mt-3 min-w-0">
             <legend className="sr-only">{t.appsLabel}</legend>
             {/* En celular se desliza de lado; py-3/-my-3 deja aire para que no se recorte la sombra. */}
             <div className="-mx-4 -my-3 flex gap-2 overflow-x-auto px-4 py-3 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:p-0">

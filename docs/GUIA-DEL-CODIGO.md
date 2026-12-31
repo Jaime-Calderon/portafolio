@@ -23,7 +23,7 @@ index.html      Antes de pintar, un script corto pone el tema guardado (no hay d
   └─ main.tsx   Carga la tipografía y los estilos y monta todo dentro de:
      ├─ LanguageProvider   idioma activo (guardado en el navegador o el del sistema)
      └─ ThemeProvider      tema activo (claro, oscuro o el del sistema)
-        └─ App.tsx         el menú y las seis páginas
+        └─ App.tsx         el menú y las siete páginas
 ```
 
 ## Contenido: `src/content/`
@@ -51,6 +51,7 @@ src/pages/         Una carpeta por página, con todo lo que solo usa esa página
 ├─ included/       "Qué incluye"
 ├─ demos/          Las demos, con una carpeta por demo
 ├─ faq/            Preguntas frecuentes
+├─ profile/        Perfil: formación, experiencia, habilidades y certificaciones
 ├─ privacy/        Aviso de privacidad
 └─ quote/          "Cotizar"; sus pasos están en steps/
 src/components/    Solo lo que usan varias páginas
@@ -79,6 +80,7 @@ Para que siga ordenado:
 | Qué incluye | `#que-incluye` | `included/IncludedPage.tsx` |
 | Demos | `#demo-…` | `demos/DemosPage.tsx` |
 | Preguntas frecuentes | `#preguntas` | `faq/FaqPage.tsx` |
+| Perfil | `#perfil` | `profile/ProfilePage.tsx` |
 | Cotizar | `#cotizar` | `quote/QuotePage.tsx` |
 | Aviso de privacidad | `#privacidad` | `privacy/PrivacyPage.tsx` |
 
