@@ -22,15 +22,7 @@ export const sections: SiteSections = {
     opensInNewTab: '(se abre en una pestaña nueva)',
   },
 
-  nav: {
-    home: 'Inicio',
-    top: 'Portada',
-    sectionsLabel: 'En la página de inicio',
-    about: 'Sobre mí',
-    services: 'Servicios',
-    projects: 'Proyectos',
-    contact: 'Contacto',
-  },
+  nav: { home: 'Inicio' },
 
   controls: {
     languageLabel: 'Idioma',
@@ -61,8 +53,6 @@ export const sections: SiteSections = {
     location: 'Ciudad de México, México',
     languagesLabel: 'Lenguajes de programación',
     servicesLabel: 'Servicios',
-    servicesLink: 'Ver servicios',
-    profileLink: 'Ver mi experiencia y formación',
   },
 
   services: {
@@ -84,6 +74,11 @@ export const sections: SiteSections = {
         'Que cada persona entre con su propio acceso y vea solo lo que le toca',
         'Automatizar lo que hoy haces a mano o en Excel',
       ],
+      records: {
+        title: 'Llevar registro te deja ver patrones',
+        description:
+          'Cuando empiezas a registrar lo que pasa en tu negocio, aparecen patrones que normalmente son invisibles: qué se vende más y en qué días, qué se te acaba primero o qué clientes dejaron de venir. Esa es gran parte de la ventaja de pasarte a un sistema así.',
+      },
       cta: 'Explorar demos',
     },
     items: [

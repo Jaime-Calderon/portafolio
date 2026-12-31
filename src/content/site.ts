@@ -1,4 +1,4 @@
-import type { DemoId, Language, NavKey } from './types/index.ts'
+import type { DemoId, Language } from './types/index.ts'
 
 /**
  * Datos que NO cambian con el idioma.
@@ -43,7 +43,7 @@ export const sectionIds = {
   services: 'servicios',
   projects: 'proyectos',
   contact: 'contacto',
-} as const satisfies Record<NavKey | 'home', string>
+} as const
 
 /**
  * Anclas de las otras páginas (/#que-incluye, /#cotizar…); las demos tienen las suyas más abajo.
@@ -70,9 +70,6 @@ export const pageTitleIds = {
   quote: 'cotizar-titulo',
   privacy: 'privacidad-titulo',
 } as const
-
-/** Orden de las secciones de la página principal en el menú. */
-export const navOrder: readonly NavKey[] = ['about', 'services', 'projects', 'contact']
 
 /**
  * Anclas de las demos interactivas (/#demo-punto-de-venta…). Abren la página de demos.

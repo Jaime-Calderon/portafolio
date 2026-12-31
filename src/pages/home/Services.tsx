@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Globe, Smartphone, Sparkles, TabletSmartphone, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Check, Globe, Smartphone, Sparkles, TabletSmartphone, TrendingUp, type LucideIcon } from 'lucide-react'
 import { Section } from '../../components/layout/Section.tsx'
 import { ButtonLink } from '../../components/ui/Button.tsx'
 import { IconBadge } from '../../components/ui/IconBadge.tsx'
@@ -32,6 +32,13 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <div className="mt-8 flex gap-4 rounded-2xl bg-accent-soft/40 p-5 sm:p-6">
+          <TrendingUp aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+          <div>
+            <h4 className="font-bold text-ink">{custom.records.title}</h4>
+            <p className="mt-2 max-w-3xl leading-relaxed text-pretty text-ink-soft">{custom.records.description}</p>
+          </div>
+        </div>
         <ButtonLink href={pageHref.demos} variant="secondary" className="mt-8 max-sm:w-full">
           {custom.cta}
           <ArrowRight aria-hidden="true" className="size-4" />

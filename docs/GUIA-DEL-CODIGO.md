@@ -88,8 +88,7 @@ Para que siga ordenado:
 se queda atrás, sin recibir foco ni clics, y por eso conserva su lugar al regresar. Con un enlace las otras
 páginas empiezan arriba; con el botón "atrás" siguen donde estaban (`src/lib/hash.ts` sabe cuál de los dos fue).
 
-El menú es el mismo en todas. `useNavLinks` junta los enlaces; `DesktopNav` y `MobileMenu` los dibujan. En
-computadora, las secciones de la principal salen al abrir "Inicio".
+El menú es el mismo en todas. `useNavLinks` junta los enlaces; `DesktopNav` y `MobileMenu` los dibujan.
 
 - **Para cambiar una pregunta:** `items` en `faq.ts`, en los dos idiomas. La mensualidad llega de
   `pricing.ts`; no la escribas a mano.

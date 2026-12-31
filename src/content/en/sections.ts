@@ -22,15 +22,7 @@ export const sections: SiteSections = {
     opensInNewTab: '(opens in a new tab)',
   },
 
-  nav: {
-    home: 'Home',
-    top: 'Intro',
-    sectionsLabel: 'On the home page',
-    about: 'About',
-    services: 'Services',
-    projects: 'Projects',
-    contact: 'Contact',
-  },
+  nav: { home: 'Home' },
 
   controls: {
     languageLabel: 'Language',
@@ -60,8 +52,6 @@ export const sections: SiteSections = {
     location: 'Mexico City, Mexico',
     languagesLabel: 'Programming languages',
     servicesLabel: 'Services',
-    servicesLink: 'See services',
-    profileLink: 'See my experience and education',
   },
 
   services: {
@@ -83,6 +73,11 @@ export const sections: SiteSections = {
         'Give each person their own login so they only see what’s theirs',
         'Automate what you do today by hand or in Excel',
       ],
+      records: {
+        title: 'Keeping records lets you see patterns',
+        description:
+          'Once you start recording what happens in your business, you begin to see patterns that are normally invisible: what sells most and on which days, what runs out first or which customers stopped coming. That’s a big part of the advantage of moving to a system like this.',
+      },
       cta: 'Explore demos',
     },
     items: [

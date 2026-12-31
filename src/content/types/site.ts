@@ -13,9 +13,6 @@ export type Language = 'es' | 'en'
 /** Preferencia de tema que se guarda en el navegador. */
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-/** Secciones de la página principal que aparecen en el menú. */
-export type NavKey = 'about' | 'services' | 'projects' | 'contact'
-
 /** Íconos disponibles para los servicios. */
 export type ServiceIcon = 'web' | 'ios' | 'android'
 
@@ -94,13 +91,8 @@ export interface SiteSections {
     homeLink: string
     opensInNewTab: string
   }
-  nav: Record<NavKey, string> & {
-    /** La página principal y, dentro de ella, su primera pantalla. */
-    home: string
-    top: string
-    /** Título de la lista de secciones en el menú del celular. */
-    sectionsLabel: string
-  }
+  /** Nombre de la principal en el menú; las otras páginas traen el suyo en `open`. */
+  nav: { home: string }
   controls: {
     languageLabel: string
     themeLabel: string
@@ -120,13 +112,17 @@ export interface SiteSections {
     location: string
     languagesLabel: string
     servicesLabel: string
-    servicesLink: string
-    /** Enlace a la página del perfil. */
-    profileLink: string
   }
   services: SectionHeading & {
     /** Bloque antes de las tarjetas: lo que la tecnología puede hacer por un negocio. `cta` abre las demos. */
-    custom: { title: string; description: string; items: readonly string[]; cta: string }
+    custom: {
+      title: string
+      description: string
+      items: readonly string[]
+      /** Por qué conviene llevar registro: deja ver patrones. */
+      records: { title: string; description: string }
+      cta: string
+    }
     items: readonly ServiceItem[]
   }
   projects: SectionHeading & {

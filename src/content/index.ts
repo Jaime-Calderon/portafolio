@@ -8,7 +8,6 @@ export {
   demoOrder,
   languageOptions,
   mainContentId,
-  navOrder,
   pageIds,
   pageTitleIds,
   sectionIds,
