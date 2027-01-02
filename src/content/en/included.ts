@@ -48,7 +48,7 @@ export const included: IncludedContent = {
       title: 'Equipment for your business',
       badge: 'Optional',
       description:
-        'If you need it, I get, install and set up the equipment: a receipt printer, cash drawer, barcode scanner, and tablets or screens for the kitchen and counter. Its cost is added to your quote.',
+        'If you need it, I get, install and set up the equipment: a receipt printer, cash drawer, barcode scanner, and tablets or screens for the kitchen and counter. It’s quoted separately, and you decide whether to buy it through me or on your own. I only install in the Mexico City metropolitan area.',
     },
   ],
   catalog: {

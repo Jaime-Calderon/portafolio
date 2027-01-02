@@ -48,7 +48,7 @@ export const included: IncludedContent = {
       title: 'Equipo para tu negocio',
       badge: 'Opcional',
       description:
-        'Si lo necesitas, yo consigo, instalo y dejo funcionando el equipo: impresora de tickets, cajón de dinero, lector de códigos de barras, y tablets o pantallas para cocina y mostrador. Su costo se suma a tu cotización.',
+        'Si lo necesitas, yo consigo, instalo y dejo funcionando el equipo: impresora de tickets, cajón de dinero, lector de códigos de barras, y tablets o pantallas para cocina y mostrador. Se cotiza aparte y tú decides si lo compras conmigo o por tu cuenta. Instalo solo en la zona metropolitana de la Ciudad de México.',
     },
   ],
   catalog: {

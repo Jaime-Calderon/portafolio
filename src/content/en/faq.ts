@@ -44,7 +44,7 @@ export const faq: FaqContent = {
     {
       question: 'Can you get the equipment for me too?',
       answer:
-        'Yes. If your system needs a receipt printer, barcode scanner, cash drawer or screens, I get it, install it and leave it working. Its cost is added to your quote, and I detail it in the proposal.',
+        'Yes. If your system needs a receipt printer, barcode scanner, cash drawer or screens, I get it, install it and leave it working. It’s quoted separately from the system, and you decide whether to buy it through me or on your own. Installation is only available in the Mexico City metropolitan area.',
     },
   ],
   more: 'Is your question missing?',

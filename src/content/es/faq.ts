@@ -44,7 +44,7 @@ export const faq: FaqContent = {
     {
       question: '¿También me consigues el equipo?',
       answer:
-        'Sí. Si tu sistema necesita impresora de tickets, lector de códigos, cajón de dinero o pantallas, yo lo consigo, lo instalo y lo dejo funcionando. Su costo se suma a la cotización y te lo detallo en la propuesta.',
+        'Sí. Si tu sistema necesita impresora de tickets, lector de códigos, cajón de dinero o pantallas, yo lo consigo, lo instalo y lo dejo funcionando. Se cotiza aparte del sistema y tú decides si lo compras conmigo o por tu cuenta. La instalación es solo en la zona metropolitana de la Ciudad de México.',
     },
   ],
   more: '¿No está tu pregunta?',
