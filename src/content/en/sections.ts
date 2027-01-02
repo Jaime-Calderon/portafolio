@@ -47,7 +47,7 @@ export const sections: SiteSections = {
     eyebrow: 'About me',
     title: 'At a glance',
     description:
-      'I graduated in Mechanical Engineering from Universidad Panamericana and worked as a backend developer at Divlabs, a web and app design startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites, apps and custom systems.',
+      'I graduated in Mechanical Engineering from Universidad Panamericana and worked as a backend developer at DivLabs, a web and app design startup. I combine engineering rigor with software development to build clear, fast and easy-to-use websites, apps and custom systems.',
     locationLabel: 'Location',
     location: 'Mexico City, Mexico',
     languagesLabel: 'Programming languages',
@@ -181,8 +181,8 @@ export const sections: SiteSections = {
             'Development of an internal system for orders, inventory and meetings, with React and JavaScript.',
         },
         {
-          role: 'Backend developer · Divlabs',
-          period: '2022 – 2023',
+          role: 'Backend developer · DivLabs',
+          period: 'Jul 2023 – Jul 2024',
           description:
             'A web and app design startup. I worked on the PostgreSQL database with SQL: designed tables, wrote queries and reports, and prepared migrations. I also managed the database’s users, passwords and permission groups, and handled system maintenance, testing and optimization with the design and frontend teams.',
         },
@@ -209,7 +209,7 @@ export const sections: SiteSections = {
         { category: 'Languages', items: site.programmingLanguages },
         {
           category: 'Web, mobile & data',
-          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'PostgreSQL', 'SQL', 'Git'],
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Node.js', 'PostgreSQL', 'SQL', 'Stripe', 'Git'],
         },
         {
           category: 'Engineering & analysis',

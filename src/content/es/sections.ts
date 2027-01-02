@@ -48,7 +48,7 @@ export const sections: SiteSections = {
     eyebrow: 'Sobre mí',
     title: 'Información básica',
     description:
-      'Soy egresado de Ingeniería Mecánica de la Universidad Panamericana y trabajé como backend developer en Divlabs, una startup de diseño web y apps. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios, apps y sistemas a la medida claros, rápidos y fáciles de usar.',
+      'Soy egresado de Ingeniería Mecánica de la Universidad Panamericana y trabajé como backend developer en DivLabs, una startup de diseño web y apps. Combino el rigor de la ingeniería con el desarrollo de software para crear sitios, apps y sistemas a la medida claros, rápidos y fáciles de usar.',
     locationLabel: 'Ubicación',
     location: 'Ciudad de México, México',
     languagesLabel: 'Lenguajes de programación',
@@ -184,8 +184,8 @@ export const sections: SiteSections = {
             'Desarrollo de sistema interno de pedidos, almacén y juntas, con React y JavaScript.',
         },
         {
-          role: 'Backend developer · Divlabs',
-          period: '2022 – 2023',
+          role: 'Backend developer · DivLabs',
+          period: 'Jul 2023 – Jul 2024',
           description:
             'Startup de diseño web y apps. Trabajé la base de datos en PostgreSQL con SQL: diseñé tablas, escribí consultas y reportes, y preparé migraciones. También administré los usuarios, contraseñas y grupos de permisos de la base de datos, y di mantenimiento, pruebas y optimización al sistema junto con los equipos de diseño y frontend.',
         },
@@ -212,7 +212,7 @@ export const sections: SiteSections = {
         { category: 'Lenguajes', items: site.programmingLanguages },
         {
           category: 'Web, móvil y datos',
-          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'PostgreSQL', 'SQL', 'Git'],
+          items: ['SwiftUI', 'React', 'Jetpack Compose', 'Firebase', 'Node.js', 'PostgreSQL', 'SQL', 'Stripe', 'Git'],
         },
         {
           category: 'Ingeniería y análisis',
