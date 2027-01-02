@@ -43,6 +43,13 @@ export const included: IncludedContent = {
       description:
         'Cada persona entra con su propio usuario y ve solo lo que le toca, para que tus datos estén protegidos. No comparto tu información ni la uso para otra cosa, y si un día te vas, te llevas una copia.',
     },
+    {
+      icon: 'hardware',
+      title: 'Equipo para tu negocio',
+      badge: 'Opcional',
+      description:
+        'Si lo necesitas, yo consigo, instalo y dejo funcionando el equipo: impresora de tickets, cajón de dinero, lector de códigos de barras, y tablets o pantallas para cocina y mostrador. Su costo se suma a tu cotización.',
+    },
   ],
   catalog: {
     title: 'Servicios por área',

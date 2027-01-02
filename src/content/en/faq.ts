@@ -41,6 +41,11 @@ export const faq: FaqContent = {
       answer:
         'There may be costs from other companies, such as the domain, the app stores or card payment fees. I’ll detail them in the proposal.',
     },
+    {
+      question: 'Can you get the equipment for me too?',
+      answer:
+        'Yes. If your system needs a receipt printer, barcode scanner, cash drawer or screens, I get it, install it and leave it working. Its cost is added to your quote, and I detail it in the proposal.',
+    },
   ],
   more: 'Is your question missing?',
 }

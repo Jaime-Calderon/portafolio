@@ -41,6 +41,11 @@ export const faq: FaqContent = {
       answer:
         'Puede haber costos de otras empresas, como el dominio, las tiendas de apps o la comisión por cobrar con tarjeta. Te los detallo en la propuesta.',
     },
+    {
+      question: '¿También me consigues el equipo?',
+      answer:
+        'Sí. Si tu sistema necesita impresora de tickets, lector de códigos, cajón de dinero o pantallas, yo lo consigo, lo instalo y lo dejo funcionando. Su costo se suma a la cotización y te lo detallo en la propuesta.',
+    },
   ],
   more: '¿No está tu pregunta?',
 }

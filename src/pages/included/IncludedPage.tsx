@@ -1,4 +1,4 @@
-import { ArrowRight, Eye, FolderInput, GraduationCap, LifeBuoy, Lock, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Eye, FolderInput, GraduationCap, LifeBuoy, Lock, Printer, type LucideIcon } from 'lucide-react'
 import { pageContainer } from '../../components/layout/page-styles.ts'
 import { PageHeader } from '../../components/layout/PageHeader.tsx'
 import { PageView } from '../../components/layout/PageView.tsx'
@@ -18,6 +18,7 @@ const icons: Record<IncludedIcon, LucideIcon> = {
   training: GraduationCap,
   support: LifeBuoy,
   privacy: Lock,
+  hardware: Printer,
 }
 
 /** Página "Qué incluye" (#que-incluye): lo que recibe el cliente, los servicios por área, cómo trabajamos y el paso a las preguntas. */
@@ -31,15 +32,11 @@ export function IncludedPage() {
       <div className={cn(pageContainer, 'pt-8 pb-16 lg:pt-12')}>
         <PageHeader id={pageTitleIds.included} eyebrow={t.eyebrow} title={t.title} description={t.description} />
 
-        {/* En escritorio van tres arriba y dos abajo. */}
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-          {t.cards.map((card, index) => (
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {t.cards.map((card) => (
             <li
               key={card.title}
-              className={cn(
-                'rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40 sm:max-lg:last:col-span-2',
-                index < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
-              )}
+              className="rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40"
             >
               <div className="flex items-start justify-between gap-3">
                 <IconBadge icon={icons[card.icon]} />

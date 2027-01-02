@@ -43,6 +43,13 @@ export const included: IncludedContent = {
       description:
         'Everyone signs in with their own user and only sees what’s theirs, so your data stays protected. I don’t share your information or use it for anything else, and if you ever leave, you take a copy with you.',
     },
+    {
+      icon: 'hardware',
+      title: 'Equipment for your business',
+      badge: 'Optional',
+      description:
+        'If you need it, I get, install and set up the equipment: a receipt printer, cash drawer, barcode scanner, and tablets or screens for the kitchen and counter. Its cost is added to your quote.',
+    },
   ],
   catalog: {
     title: 'Services by area',

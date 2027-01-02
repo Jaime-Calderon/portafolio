@@ -3,7 +3,7 @@ import type { PageTeaserText, SectionHeading } from './site.ts'
 
 /** Forma de los textos de la página "Qué incluye". */
 
-export type IncludedIcon = 'transfer' | 'preview' | 'training' | 'support' | 'privacy'
+export type IncludedIcon = 'transfer' | 'preview' | 'training' | 'support' | 'privacy' | 'hardware'
 export type WorkStepIcon = 'quote' | 'call' | 'proposal' | 'build' | 'delivery'
 
 export interface IncludedCard {
