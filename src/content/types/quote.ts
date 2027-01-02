@@ -201,6 +201,9 @@ export interface QuoteContent {
     /** Palabra entre los dos números: "$8,500 a $11,000". */
     to: string
     announce: (min: string, max: string) => string
+    /** Cuando el máximo llega al tope: "Desde $9,500". */
+    from: string
+    announceFrom: (min: string) => string
     toQuote: string
     unsure: string
     /** Aviso junto al rango: es un estimado y lo real se confirma en la videollamada. */

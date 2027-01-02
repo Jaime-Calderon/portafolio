@@ -208,6 +208,8 @@ export const quote: QuoteContent = {
     oneTime: 'Estimated one-time payment, MXN',
     to: 'to',
     announce: (min, max) => `Estimated one-time payment: ${min} to ${max} Mexican pesos.`,
+    from: 'From',
+    announceFrom: (min) => `Estimated one-time payment: from ${min} Mexican pesos.`,
     toQuote: 'To be quoted',
     unsure: 'I’ll give you the range on the video call',
     disclaimer: {
@@ -272,7 +274,7 @@ export const quote: QuoteContent = {
     link: 'Your platform',
     date: 'You need it by',
     cost: 'Cost and time',
-    rangeIntro: 'For what you picked, I can give you this range right now:',
+    rangeIntro: 'For what you picked, I can give you this estimate right now:',
     included: 'It always includes a month of training and support after delivery, to make sure everything works.',
     toQuote: {
       title: 'To be quoted on the video call',
@@ -331,7 +333,7 @@ export const quote: QuoteContent = {
       business: 'Business',
       project: 'Project',
       data: 'Move your current information',
-      cost: 'Estimated range',
+      cost: 'Estimated price',
       toQuote: 'To be quoted on the video call',
       time: 'Usual time',
       date: 'You need it by',

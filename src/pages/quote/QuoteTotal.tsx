@@ -36,7 +36,10 @@ export function QuoteTotal({
   const missing = t.total.missing(listNames.format(quote.missing.map((key) => t.total.missingNames[key])))
   const usualTime = quote.weeks ? t.time.usual(quote.weeks.min, quote.weeks.max) : ''
   const pending = unsure ? t.total.unsure : quote.status === 'quote' ? t.total.toQuote : missing
-  const spoken = useSettled(isRange ? `${t.total.announce(money(quote.min), money(quote.max))} ${usualTime}.` : pending)
+  const price = quote.isFrom
+    ? t.total.announceFrom(money(quote.min))
+    : t.total.announce(money(quote.min), money(quote.max))
+  const spoken = useSettled(isRange ? `${price} ${usualTime}.` : pending)
 
   const { focuses, functions } = t.project
   const notice = removed
@@ -102,7 +105,13 @@ export function QuoteTotal({
               <span aria-hidden="true" className="block text-xs font-medium text-white/90">
                 {t.total.oneTime}
               </span>
-              <RollingRange min={quote.min} max={quote.max} to={t.total.to} className="mt-0.5 text-2xl" />
+              <RollingRange
+                min={quote.min}
+                max={quote.max}
+                to={t.total.to}
+                from={quote.isFrom ? t.total.from : undefined}
+                className="mt-0.5 text-2xl"
+              />
               <span aria-hidden="true" className="mt-0.5 block text-xs font-medium text-white/90">
                 {usualTime}
               </span>

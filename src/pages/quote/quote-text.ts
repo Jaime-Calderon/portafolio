@@ -13,6 +13,11 @@ export interface ListItem {
   toQuote?: boolean
 }
 
+/** El precio que se ve: el rango, o "Desde $9,500" si el máximo llega al tope. */
+export function priceLabel({ min, max, isFrom }: Quote, { total }: QuoteContent, money: (value: number) => string): string {
+  return isFrom ? `${total.from} ${money(min)} MXN` : `${money(min)} ${total.to} ${money(max)} MXN`
+}
+
 /** En "Otro" se agrega lo que escribió la persona: "Otro (mensajes de WhatsApp)". */
 function withOther(names: Record<DataSource, string>, source: DataSource, other: string): string {
   const text = source === 'other' ? other.trim() : ''
@@ -151,7 +156,7 @@ export function buildMailto(
   const t = content.quote
   const { labels } = t.mail
   const estimate = {
-    range: `${money(quote.min)} ${t.total.to} ${money(quote.max)} MXN`,
+    range: priceLabel(quote, t, money),
     quote: t.total.toQuote,
     none: t.mail.unsure,
   }[data.estimate]

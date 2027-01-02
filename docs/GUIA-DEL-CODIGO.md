@@ -132,8 +132,9 @@ Lo primero que pregunta es qué quiere hacer la persona, y de ahí salen dos cam
 | `steps/SummaryStep.tsx` | Lo que quiere, cuánto costaría, lo que falta cotizar, las condiciones y lo que sigue. |
 
 - **Para cambiar un precio:** `pricing.ts`. Para mover todos a la vez, cambia `factor`.
-- **Para cambiar los topes del rango:** `shownLimit` en `pricing.ts`. Solo limitan lo que se ve (`min` y `max` de
+- **Para cambiar el tope del rango:** `shownLimit` en `pricing.ts`. Solo limita lo que se ve (`min` y `max` de
   `Quote`); el mensaje guarda el rango sin topes (`realMin` y `realMax`).
+  Cuando el máximo llega al tope (`isFrom`), en pantalla dice "Desde" y el mínimo, sin máximo.
 - **Para cambiar cuánto tarda:** `pricePerWeek` en `pricing.ts`. El tiempo sale del rango de precio sin topes. En pantalla
   se detiene en `shownWeeks` (3 meses); el mensaje guarda las semanas reales (`realWeeks`).
 - **Para cambiar lo que cuesta pasar sus datos:** `dataTransfer` en `pricing.ts`; `null` es "por cotizar". El

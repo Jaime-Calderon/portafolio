@@ -187,8 +187,16 @@ function RangeBox({ quote }: { quote: Quote }) {
           {total.oneTime}
         </p>
         <p className="mt-1">
-          <span className="sr-only">{total.announce(money(quote.min), money(quote.max))}</span>
-          <RollingRange min={quote.min} max={quote.max} to={total.to} className="text-2xl sm:text-3xl" />
+          <span className="sr-only">
+            {quote.isFrom ? total.announceFrom(money(quote.min)) : total.announce(money(quote.min), money(quote.max))}
+          </span>
+          <RollingRange
+            min={quote.min}
+            max={quote.max}
+            to={total.to}
+            from={quote.isFrom ? total.from : undefined}
+            className="text-2xl sm:text-3xl"
+          />
         </p>
         {quote.weeks && (
           <p className="mt-3 flex gap-2 border-t border-white/25 pt-3 text-sm font-medium">

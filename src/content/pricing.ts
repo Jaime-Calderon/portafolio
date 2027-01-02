@@ -22,8 +22,8 @@ interface Pricing {
   sheetRows: number
   rangeSpread: number
   step: number
-  /** Lo más que puede decir cada punta del rango en pantalla. */
-  shownLimit: { min: number; max: number }
+  /** Lo más que se ve en pantalla; cuando el máximo llega aquí, el rango cambia a "Desde". */
+  shownLimit: number
   pricePerWeek: number
   /** Lo más que puede decir cada punta del tiempo en pantalla, en semanas. */
   shownWeeks: { min: number; max: number }
@@ -102,8 +102,9 @@ export const pricing: Pricing = {
   rangeSpread: 1.3,
   step: 500,
 
-  // Topes de lo que ve el cliente. El cálculo real, sin topes, llega solo en el mensaje.
-  shownLimit: { min: 12500, max: 15500 },
+  // Tope de lo que ve el cliente: cuando el máximo llega aquí, ve "Desde" y el mínimo, que tampoco pasa
+  // del tope. El cálculo real llega solo en el mensaje.
+  shownLimit: 12500,
 
   // El tiempo sale del precio: una semana de trabajo por cada $2,500. Súbelo si trabajas más rápido.
   pricePerWeek: 2500,

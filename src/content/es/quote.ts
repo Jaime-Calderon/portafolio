@@ -208,6 +208,8 @@ export const quote: QuoteContent = {
     oneTime: 'Pago único estimado, MXN',
     to: 'a',
     announce: (min, max) => `Pago único estimado: de ${min} a ${max} pesos.`,
+    from: 'Desde',
+    announceFrom: (min) => `Pago único estimado: desde ${min} pesos.`,
     toQuote: 'Por cotizar',
     unsure: 'El rango te lo doy en la videollamada',
     disclaimer: {
@@ -272,7 +274,7 @@ export const quote: QuoteContent = {
     link: 'Tu plataforma',
     date: 'Lo necesitas para el',
     cost: 'Costo y tiempo',
-    rangeIntro: 'Por lo que elegiste, ahorita te puedo dar este rango:',
+    rangeIntro: 'Por lo que elegiste, ahorita te puedo dar este estimado:',
     included: 'Siempre incluye un mes de capacitación y soporte después de la entrega, para asegurar que todo funcione.',
     toQuote: {
       title: 'Por cotizar en videollamada',
@@ -331,7 +333,7 @@ export const quote: QuoteContent = {
       business: 'Negocio',
       project: 'Proyecto',
       data: 'Pasar tu información actual',
-      cost: 'Rango estimado',
+      cost: 'Precio estimado',
       toQuote: 'Por cotizar en videollamada',
       time: 'Tiempo normal',
       date: 'Lo necesitas para el',

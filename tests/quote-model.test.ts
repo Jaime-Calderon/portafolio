@@ -41,14 +41,14 @@ test('empleados, web básica, interno con juntas e inventario', () => {
       extras: ['meetings', 'inventory'],
     }),
   )
-  assert.deepEqual(quote, { status: 'range', missing: [], total: 8500, min: 8500, max: 11000, realMin: 8500, realMax: 11000, monthly: 0, weeks: { min: 4, max: 5 }, realWeeks: { min: 4, max: 5 } })
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 8500, min: 8500, max: 11000, isFrom: false, realMin: 8500, realMax: 11000, monthly: 0, weeks: { min: 4, max: 5 }, realWeeks: { min: 4, max: 5 } })
 })
 
 test('clientes, web con dominio propio y programa de clientes', () => {
   const quote = getQuote(
     pick({ users: ['clients'], platforms: ['web'], domain: 'own', focuses: ['loyalty'] }),
   )
-  assert.deepEqual(quote, { status: 'range', missing: [], total: 6500, min: 6500, max: 8500, realMin: 6500, realMax: 8500, monthly: 1000, weeks: { min: 3, max: 4 }, realWeeks: { min: 3, max: 4 } })
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 6500, min: 6500, max: 8500, isFrom: false, realMin: 6500, realMax: 8500, monthly: 1000, weeks: { min: 3, max: 4 }, realWeeks: { min: 3, max: 4 } })
 })
 
 test('clientes, las dos apps, programa de clientes, tienda y cobro', () => {
@@ -59,7 +59,7 @@ test('clientes, las dos apps, programa de clientes, tienda y cobro', () => {
       focuses: ['loyalty', 'store', 'payments'],
     }),
   )
-  assert.deepEqual(quote, { status: 'range', missing: [], total: 17000, min: 12500, max: 15500, realMin: 17000, realMax: 22000, monthly: 1000, weeks: { min: 7, max: 9 }, realWeeks: { min: 7, max: 9 } })
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 17000, min: 12500, max: 12500, isFrom: true, realMin: 17000, realMax: 22000, monthly: 1000, weeks: { min: 7, max: 9 }, realWeeks: { min: 7, max: 9 } })
 })
 
 // ─── Topes de lo que ve el cliente ───
@@ -77,21 +77,22 @@ const everything = pick({
 
 test('con todo elegido se ve el tope y queda el cálculo real', () => {
   const quote = getQuote(everything, ['sheets'])
-  assert.deepEqual([quote.min, quote.max], [12500, 15500])
+  assert.deepEqual([quote.min, quote.max, quote.isFrom], [12500, 12500, true])
   assert.deepEqual([quote.total, quote.realMin, quote.realMax], [54500, 54500, 71000])
   // El tiempo también se detiene, en 3 meses.
   assert.deepEqual([quote.weeks, quote.realWeeks], [{ min: 9, max: 12 }, { min: 22, max: 29 }])
 })
 
-test('cada punta se detiene en su propio tope', () => {
-  const base = pick({ users: ['clients'], platforms: ['ios'], focuses: ['loyalty', 'agenda'] })
+test('desde que el máximo llega a $12,500 se ve "Desde", y el mínimo sigue hasta el tope', () => {
+  const base = pick({ users: ['employees'], platforms: ['web'], focuses: ['internal'] })
   const rangeWith = (extras: Selection['extras']) => {
-    const { min, max, realMin, realMax } = getQuote({ ...base, extras }, ['sheets'])
-    return [min, max, realMin, realMax]
+    const { min, max, isFrom, realMin, realMax } = getQuote({ ...base, extras }, ['sheets'])
+    return [min, max, isFrom, realMin, realMax]
   }
-  assert.deepEqual(rangeWith([]), [12000, 15500, 12000, 15500])
-  assert.deepEqual(rangeWith(['promotions']), [12500, 15500, 12500, 16500])
-  assert.deepEqual(rangeWith(['promotions', 'birthday']), [12500, 15500, 13000, 17000])
+  assert.deepEqual(rangeWith(['inventory']), [8500, 11000, false, 8500, 11000])
+  assert.deepEqual(rangeWith(['meetings', 'inventory']), [9500, 12500, true, 9500, 12500])
+  assert.deepEqual(rangeWith(['inventory', 'gantt']), [11500, 12500, true, 11500, 15000])
+  assert.deepEqual(rangeWith(['inventory', 'gantt', 'whiteboard']), [12500, 12500, true, 14500, 19000])
 })
 
 test('ninguna combinación pasa de los topes ni se queda sin rango', () => {
@@ -105,8 +106,9 @@ test('ninguna combinación pasa de los topes ni se queda sin rango', () => {
           const quote = getQuote(pick({ users, platforms, domain: 'own', focuses, extras }), ['sheets'])
           if (quote.status !== 'range') continue
           count++
-          assert.ok(quote.min > 0 && quote.min < quote.max)
-          assert.ok(quote.min <= 12500 && quote.max <= 15500)
+          assert.ok(quote.min > 0 && (quote.isFrom || quote.min < quote.max))
+          assert.ok(quote.min <= 12500 && quote.max <= 12500)
+          assert.equal(quote.isFrom, quote.realMax >= 12500)
           assert.ok(quote.min <= quote.realMin && quote.max <= quote.realMax)
           assert.ok(quote.weeks && quote.weeks.min > 0 && quote.weeks.min < quote.weeks.max && quote.weeks.max <= 12)
         }
@@ -128,7 +130,7 @@ test('a Firestore llega todo lo elegido y lo real; el correo de respaldo lleva l
 
   const money = (value: number) => `$${value}`
   const mail = decodeURIComponent(buildMailto(message, quote, everything, answers, dictionaries.es, money))
-  assert.ok(mail.includes('$12500 a $15500 MXN'))
+  assert.ok(mail.includes('Desde $12500 MXN') && !mail.includes('15500'))
   assert.ok(!mail.includes('54500') && !mail.includes('71000'))
   assert.ok(mail.includes('De 9 a 12 semanas') && !mail.includes('29 semanas'))
 })
@@ -144,7 +146,7 @@ const workshop = pick({
 
 test('empleados, web básica, interno con juntas e inventario, y Excel', () => {
   const quote = getQuote(workshop, ['sheets'])
-  assert.deepEqual(quote, { status: 'range', missing: [], total: 9500, min: 9500, max: 12500, realMin: 9500, realMax: 12500, monthly: 0, weeks: { min: 4, max: 5 }, realWeeks: { min: 4, max: 5 } })
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 9500, min: 9500, max: 12500, isFrom: true, realMin: 9500, realMax: 12500, monthly: 0, weeks: { min: 4, max: 5 }, realWeeks: { min: 4, max: 5 } })
   assert.deepEqual(dataToQuote(['sheets'], true), [])
 })
 
@@ -159,7 +161,7 @@ test('clientes, las dos apps, programa, tienda y cobro, con Excel y otro sistema
     pick({ users: ['clients'], platforms: ['ios', 'android'], focuses: ['loyalty', 'store', 'payments'] }),
     ['sheets', 'system'],
   )
-  assert.deepEqual(quote, { status: 'range', missing: [], total: 18000, min: 12500, max: 15500, realMin: 18000, realMax: 23500, monthly: 1000, weeks: { min: 8, max: 10 }, realWeeks: { min: 8, max: 10 } })
+  assert.deepEqual(quote, { status: 'range', missing: [], total: 18000, min: 12500, max: 12500, isFrom: true, realMin: 18000, realMax: 23500, monthly: 1000, weeks: { min: 8, max: 10 }, realWeeks: { min: 8, max: 10 } })
   assert.deepEqual(dataToQuote(['sheets', 'system'], true), ['system'])
 })
 

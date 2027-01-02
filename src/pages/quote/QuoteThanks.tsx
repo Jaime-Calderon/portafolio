@@ -5,7 +5,7 @@ import { useFormatters } from '../../hooks/useFormatters.ts'
 import { useContent } from '../../i18n/useLanguage.ts'
 import { pageHref } from '../../lib/page-route.ts'
 import { fitOf, toPrepare, type Answers, type Quote, type Selection } from './quote-model.ts'
-import { dataLabel, dateLabel, shortProject, toQuoteLabels } from './quote-text.ts'
+import { dataLabel, dateLabel, priceLabel, shortProject, toQuoteLabels } from './quote-text.ts'
 
 /** Pantalla de gracias: a qué correo escribo, el resumen y qué tener listo para la videollamada. */
 export function QuoteThanks({
@@ -70,7 +70,7 @@ export function QuoteThanks({
             <Row label={t.labels.project}>{shortProject(answers, selection, content)}</Row>
             {data && <Row label={t.labels.data}>{data}</Row>}
             <Row label={t.labels.cost}>
-              {isRange ? `${money(quote.min)} ${total.to} ${money(quote.max)} MXN` : t.later}
+              {isRange ? priceLabel(quote, content, money) : t.later}
               {isRange && (
                 <span className="mt-1 block font-normal text-pretty text-ink-soft">
                   <strong className="font-bold text-ink">{total.disclaimer.title}</strong> {total.disclaimer.text}

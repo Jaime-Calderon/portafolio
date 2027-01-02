@@ -94,12 +94,15 @@ export function RollingRange({
   min,
   max,
   to,
+  from,
   className,
 }: {
   min: number
   max: number
   /** Palabra entre los dos números. */
   to: string
+  /** Si viene, se ve "Desde" y solo el primer número. */
+  from?: string
   className?: string
 }) {
   const [shownMin, shownMax] = useRollingPair(min, max)
@@ -108,9 +111,14 @@ export function RollingRange({
       aria-hidden="true"
       className={cn('inline-flex flex-wrap items-center gap-x-2 font-extrabold whitespace-nowrap', className)}
     >
+      {from && <span className="text-[0.6em] font-semibold opacity-85">{from}</span>}
       <RollingMoney value={shownMin} />
-      <span className="text-[0.6em] font-semibold opacity-85">{to}</span>
-      <RollingMoney value={shownMax} />
+      {!from && (
+        <>
+          <span className="text-[0.6em] font-semibold opacity-85">{to}</span>
+          <RollingMoney value={shownMax} />
+        </>
+      )}
     </span>
   )
 }

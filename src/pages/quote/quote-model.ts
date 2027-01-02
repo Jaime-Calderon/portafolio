@@ -246,9 +246,11 @@ export interface Quote {
   missing: readonly QuoteMissing[]
   /** Suma exacta de lo que sí tiene precio. No se muestra: llega solo en el mensaje. */
   total: number
-  /** El rango que se ve: redondeado y con los topes de `pricing.shownLimit`; 0 si todavía no hay. */
+  /** El rango que se ve: redondeado y con el tope de `pricing.shownLimit`; 0 si todavía no hay. */
   min: number
   max: number
+  /** El máximo llegó al tope: en pantalla dice "Desde" y el mínimo, sin máximo. */
+  isFrom: boolean
   /** El mismo rango sin topes. Tampoco se muestra: llega solo en el mensaje. */
   realMin: number
   realMax: number
@@ -314,8 +316,9 @@ export function getQuote(selection: Selection, sources: readonly DataSource[] = 
     status,
     missing,
     total,
-    min: Math.min(realMin, pricing.shownLimit.min),
-    max: Math.min(realMax, pricing.shownLimit.max),
+    min: Math.min(realMin, pricing.shownLimit),
+    max: Math.min(realMax, pricing.shownLimit),
+    isFrom: realMax >= pricing.shownLimit,
     realMin,
     realMax,
     monthly: selection.users.includes('clients') || hasApp(selection) ? pricing.monthly : 0,
