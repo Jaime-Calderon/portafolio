@@ -24,6 +24,9 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
+/** Clave pública de reCAPTCHA para App Check, que frena mensajes automáticos. Sin ella se guarda sin esa revisión. */
+const recaptchaKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+
 export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId)
 
 /** Lo que se guarda en la colección `mensajes`. Debe coincidir con firestore.rules. */
@@ -83,6 +86,14 @@ export async function saveContactMessage(data: ContactMessage): Promise<void> {
   const [{ getApps, initializeApp }, { addDoc, collection, getFirestore, serverTimestamp }] =
     await Promise.all([import('firebase/app'), import('firebase/firestore/lite')])
   const app = getApps()[0] ?? initializeApp(config)
+  if (recaptchaKey) {
+    // Si ya estaba iniciado (segundo intento), Firebase regresa el mismo.
+    const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import('firebase/app-check')
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(recaptchaKey),
+      isTokenAutoRefreshEnabled: false,
+    })
+  }
   await addDoc(collection(getFirestore(app), 'mensajes'), {
     ...data,
     createdAt: serverTimestamp(),

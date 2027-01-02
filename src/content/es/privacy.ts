@@ -9,7 +9,7 @@ export const privacy: PrivacyContent = {
   open: 'Aviso de privacidad',
   title: 'Aviso de privacidad',
   description: 'Qué datos te pido al cotizar, para qué los uso y cómo pedirme que los corrija o los borre.',
-  updated: 'Última actualización: 28 de diciembre de 2026.',
+  updated: 'Última actualización: 2 de enero de 2027.',
   sections: [
     {
       title: '¿Quién es responsable de tus datos?',
@@ -42,6 +42,7 @@ export const privacy: PrivacyContent = {
       body: [
         'No vendo tus datos ni los transfiero a nadie, salvo que una autoridad me los pida conforme a la ley.',
         'Para trabajar uso dos proveedores que los manejan por mi cuenta: Google, que guarda los mensajes (Firebase, con servidores en Estados Unidos) y mi correo (Gmail), y Cloudflare, que publica esta página.',
+        'Al enviar tu cotización, reCAPTCHA de Google revisa que no sea un mensaje automático. Para eso analiza datos de tu navegador y de tu conexión, según la política de privacidad (policies.google.com/privacy) y los términos (policies.google.com/terms) de Google.',
         'Si me dejas tu WhatsApp y te escribo por ahí, nuestra conversación también pasa por esa app.',
       ],
     },
@@ -75,7 +76,7 @@ export const privacy: PrivacyContent = {
     {
       title: '¿Qué se guarda en tu navegador?',
       body: [
-        'Solo el idioma y el tema que elegiste, para recordarlos la próxima vez. No uso cookies de publicidad ni de análisis.',
+        'Solo el idioma y el tema que elegiste, para recordarlos la próxima vez. Al enviar una cotización, reCAPTCHA puede guardar una cookie de seguridad. No uso cookies de publicidad ni de análisis.',
       ],
     },
     {
@@ -87,6 +88,6 @@ export const privacy: PrivacyContent = {
   ],
   emailCta: 'Escribirme sobre mis datos',
   emailSubject: 'Mis datos personales',
-  short: `${site.name}, con domicilio en ${site.legalAddress}, usa tu nombre, tu correo, tu teléfono (si lo dejas) y lo que cuentes de tu proyecto para responderte y preparar tu cotización, no para publicidad. Para limitar su uso, escribe a ${site.email}.`,
+  short: `${site.name}, con domicilio en ${site.legalAddress}, usa tu nombre, tu correo, tu teléfono (si lo dejas) y lo que cuentes de tu proyecto para responderte y preparar tu cotización, no para publicidad. Para limitar su uso, escribe a ${site.email}. El envío está protegido con reCAPTCHA de Google.`,
   shortLink: 'Ver el aviso de privacidad completo',
 }

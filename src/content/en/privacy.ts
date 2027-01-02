@@ -6,7 +6,7 @@ export const privacy: PrivacyContent = {
   open: 'Privacy notice',
   title: 'Privacy notice',
   description: 'What data I ask for in a quote, what I use it for and how to ask me to correct or delete it.',
-  updated: 'Last updated: December 28, 2026.',
+  updated: 'Last updated: January 2, 2027.',
   sections: [
     {
       title: 'Who is responsible for your data?',
@@ -39,6 +39,7 @@ export const privacy: PrivacyContent = {
       body: [
         'I don’t sell your data or transfer it to anyone, unless an authority requires it from me under the law.',
         'I work with two providers that handle it on my behalf: Google, which stores the messages (Firebase, with servers in the United States) and my email (Gmail), and Cloudflare, which publishes this site.',
+        'When you send your quote, Google’s reCAPTCHA checks that it isn’t an automated message. To do that, it analyzes data about your browser and connection, under Google’s privacy policy (policies.google.com/privacy) and terms (policies.google.com/terms).',
         'If you leave your WhatsApp and I write to you there, our conversation also goes through that app.',
       ],
     },
@@ -72,7 +73,7 @@ export const privacy: PrivacyContent = {
     {
       title: 'What is stored in your browser?',
       body: [
-        'Only the language and theme you picked, to remember them next time. I don’t use advertising or analytics cookies.',
+        'Only the language and theme you picked, to remember them next time. When you send a quote, reCAPTCHA may store a security cookie. I don’t use advertising or analytics cookies.',
       ],
     },
     {
@@ -84,6 +85,6 @@ export const privacy: PrivacyContent = {
   ],
   emailCta: 'Email me about my data',
   emailSubject: 'My personal data',
-  short: `${site.name}, with address in ${site.legalAddress}, uses your name, your email, your phone (if you leave it) and what you share about your project to reply to you and prepare your quote, not for advertising. To limit its use, write to ${site.email}.`,
+  short: `${site.name}, with address in ${site.legalAddress}, uses your name, your email, your phone (if you leave it) and what you share about your project to reply to you and prepare your quote, not for advertising. To limit its use, write to ${site.email}. Sending is protected by Google’s reCAPTCHA.`,
   shortLink: 'See the full privacy notice',
 }
